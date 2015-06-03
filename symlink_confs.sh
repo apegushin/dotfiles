@@ -9,6 +9,10 @@
 # setup:
 # chromium --new-window --incognito
 
+echo "setting up fonts"
+ln -s ~/dotfiles/.fonts ~/.fonts
+fc-cache -fv
+
 echo "creating symlinks for dotfiles"
 #ln -s ~/dotfiles/.bashrc ~/.bashrc
 ln -s ~/dotfiles/terminator_config ~/.config/terminator/config
