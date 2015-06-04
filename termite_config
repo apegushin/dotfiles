@@ -1,4 +1,5 @@
 [options]
+font = Ubuntu Mono 11
 font = DejaVu Sans Mono Book 10
 font = Droid Sans Mono 10
 [colors]
