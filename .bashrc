@@ -18,11 +18,8 @@ shopt -s histappend
 HISTSIZE=10000
 HISTFILESIZE=20000
 
-#PS1='\u@\h:\w\$ '
-export PROMPT_DIRTRIM=2
-
-if [ -f ~/.sh_aliases ]; then
-    . ~/.sh_aliases
+if [ -f ~/.aliases ]; then
+    . ~/.aliases
 fi
 
 # this is to ensure Ctrl-S is passed to the app (vim)

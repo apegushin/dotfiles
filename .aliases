@@ -1,0 +1,20 @@
+# ~/.aliases: all aliases definitions used from ~/.bashrc or ~/.zshrc
+
+# ls aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# SSH to known machines
+alias ssh='ssh -X'
+alias ssapws='ssh apegushin@apws.west.isilon.com'
+
+# screen utility aliases
+alias screen='screen -h 10000'
+
+# Development related aliases
+alias v="vim"
+alias make="make -j 8"
+alias make1="make -j 1"
+alias svnup="svn up --ignore-externals"
+

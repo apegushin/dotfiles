@@ -41,7 +41,6 @@ call vundle#begin()
 " vundle to manage vundle
 Bundle 'gmarik/Vundle.vim'
 Bundle 'bling/vim-airline'
-Bundle 'scrooloose/nerdtree.git'
 Bundle 'majutsushi/tagbar.git'
 Bundle 'kien/ctrlp.vim'
 
