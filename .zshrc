@@ -82,6 +82,15 @@ if [ -f ~/.aliases ]; then
     . ~/.aliases
 fi
 
+svn() {
+	if [ "$1" = "log" ]
+	then
+		command svn "$@" | less -FX
+	else
+		command svn "$@"
+	fi
+}
+
 # this is to ensure Ctrl-S is passed to the app (vim)
 stty -ixon
 
