@@ -4,10 +4,14 @@
 # install fonts, etc... should at least have a list of needed software.
 
 # install:
-# vim, terminator, chromium
+# vim, terminator, chromium, openssh
 
 # setup:
 # chromium --new-window --incognito
+
+#mkdir ~/.weechat
+#copy content/history, etc into ~/.weechat and backup the weechat.conf
+# ln -s ~/dotfiles/weechat.conf ~/.weechat/weechat.conf
 
 echo "setting up fonts"
 ln -s ~/dotfiles/.fonts ~/.fonts

@@ -1,7 +1,7 @@
 [options]
 font = Ubuntu Mono 11
-font = DejaVu Sans Mono Book 10
-font = Droid Sans Mono 10
+#font = DejaVu Sans Mono Book 10
+#font = Droid Sans Mono 10
 [colors]
 foreground = #444444
 background = #e4e4e4
