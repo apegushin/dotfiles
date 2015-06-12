@@ -3,9 +3,34 @@
 # SSH to known machines
 alias ssh='ssh -X'
 alias ssapws='ssh apegushin@apws.west.isilon.com'
+alias sspeon='ssh vonefs-peon01.prod.sea1.west.isilon.com'
 
 # screen utility aliases
 alias screen='screen -h 10000'
+alias screen='screen -T screen-256color'
+alias scn='screen -S'
+alias scr='screen -r'
+alias scl='screen -ls'
+alias scrd='screen -rd'
+alias scrx='screen -rx'
+
+# tmux stuff
+alias tma='tmux a -t'
+alias tmn='tmux new -s'
+
+# dev related aliases
+alias cs='cscope -Rbq'
+
+# utility functions
+function mkcd {
+  if [ ! -n "$1" ]; then
+    echo "Enter a directory name"
+  elif [ -d $1 ]; then
+    echo "\`$1' already exists"
+  else
+    mkdir $1 && cd $1
+  fi
+}
 
 # Development related aliases
 alias v="vim"
