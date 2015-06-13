@@ -8,12 +8,8 @@
   title_inactive_bg_color = "#eee8d5"
 [keybindings]
   cycle_prev = <Primary><Shift>p
-  go_up = <Alt>k
   group_tab = VoidSymbol
-  go_down = <Alt>j
   cycle_next = <Primary><Shift>n
-  go_right = <Alt>l
-  go_left = <Alt>h
 [profiles]
   [[default]]
     scrollbar_position = hidden
