@@ -17,6 +17,7 @@ alias scrx='screen -rx'
 # tmux stuff
 alias tma='tmux a -t'
 alias tmn='tmux new -s'
+alias tml='tmux list-sessions'
 
 # dev related aliases
 alias cs='cscope -Rbq'
