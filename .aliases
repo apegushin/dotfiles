@@ -1,7 +1,8 @@
 # ~/.aliases: all aliases definitions used from ~/.bashrc or ~/.zshrc
 
 # SSH to known machines
-alias ssh='ssh -X'
+# this is commented out due to ForwardX11Trusted gives out vim error.
+#alias ssh='ssh -X'
 alias ssapws='ssh apegushin@apws.west.isilon.com'
 alias sspeon='ssh vonefs-peon01.prod.sea1.west.isilon.com'
 
