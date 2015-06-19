@@ -40,7 +40,8 @@ call vundle#begin()
 
 " vundle to manage vundle
 Bundle 'gmarik/Vundle.vim'
-Bundle 'bling/vim-airline'
+Plugin 'scrooloose/nerdtree'
+Plugin 'bling/vim-airline'
 Bundle 'majutsushi/tagbar.git'
 Bundle 'kien/ctrlp.vim'
 
