@@ -2,10 +2,11 @@ backtick 1 5 5 true
 #termcapinfo rxvt* 'hs:ts=\E]2;:fs=\007:ds=\E]2;\007'
 #hardstatus string "screen (%n: %t)"
 #caption string "%{= gW}%Y-%m-%d;%c %{= db}%-Lw%{= dr}[%n %t]%{= db}%+Lw%1`"
-caption always "%{= dg}[ %=%{g}%?%-Lw%?%{b}[%{G}%n*%f %t%?(%u)%?%{b}]%{g}%?%+Lw%?%?%= %{b}][%{B} %H ][%{B} %d.%m.%Y %{C}%0c %{b}]"
+caption always "%{= Wg}[ %=%{g}%?%-Lw%?%{b}[%{G}%n*%f %t%?(%u)%?%{b}]%{g}%?%+Lw%?%?%= %{b}][%{B} %H ][%{B} %d.%m.%Y %{C}%0c %{b}]"
 #caption string "%w"
 caption always
 bind c screen 1
 bind ^c screen 1
 bind 0 select 10                                                            
+bind s caption splitonly
 screen 1
