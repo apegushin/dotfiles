@@ -20,6 +20,11 @@ alias tma='tmux a -t'
 alias tmn='tmux new -s'
 alias tml='tmux list-sessions'
 
+# switching between background processes
+alias f1='fg %1'
+alias f2='fg %2'
+alias f3='fg %3'
+
 # dev related aliases
 alias cs='cscope -Rbq'
 
