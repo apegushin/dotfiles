@@ -28,7 +28,6 @@
     show_titlebar = False
     font = Ubuntu Mono 10.2001953125
     background_color = "#ebebeb"
-    allow_bold = False
     scrollback_infinite = True
 [layouts]
   [[default]]

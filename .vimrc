@@ -85,7 +85,7 @@ let g:airline#extensions#tabline#tab_nr_type = 1
 let g:airline#extensions#tabline#show_tab_nr = 0
 
 " make quickfix window occupy the whole width
-au FileType qf wincmd J
+au FileType qf wincmd K
 
 " Save/save and close buffer/save and close vim shortcuts
 noremap <c-s> :update<CR>
@@ -135,7 +135,7 @@ nnoremap <leader>w :tabclose<CR>
 nnoremap <leader>e :e 
 nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
-nnoremap <leader>c :copen<CR>
+nnoremap <leader>c :copen 17<CR>
 nnoremap <leader>C :cclose<CR>
 nnoremap <leader><TAB> <C-w><C-w>
 "nnoremap <leader>m :make!<CR>
