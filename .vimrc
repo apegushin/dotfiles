@@ -102,8 +102,10 @@ nnoremap K i<CR><Esc>
 
 " Moving around
 nnoremap <C-T> :tabnew<CR> 
-nnoremap <silent> <C-Right> :tabnext<CR>
-nnoremap <silent> <C-Left> :tabprevious<CR>
+nnoremap <silent> <F2> :tabnext<CR>
+nnoremap <silent> <F3> :tabprevious<CR>
+nnoremap <silent> <F4> :bp<CR>
+nnoremap <silent> <F5> :bn<CR>
 
 " Show tabs and trailing whitespace.
 set list
@@ -123,8 +125,6 @@ map <silent> \ :let @/=""<cr>
 set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
 
 " buffer and Tagbar navigation
-nnoremap <leader>n :bn<CR>
-nnoremap <leader>p :bp<CR>
 nnoremap <leader>g :TagbarOpenAutoClose<CR>
 
 " Leader related convinience shortcuts
@@ -282,15 +282,17 @@ au BufRead,BufNewFile *py,*pyw,*.c,*.cxx,*.cpp,*.h set tabstop=8
 au BufRead,BufNewFile *.py,*pyw set shiftwidth=4
 au BufRead,BufNewFile *.py,*.pyw set expandtab
 fu Select_c_style()
-    if search('^\t', 'nw', 500)
-        set shiftwidth=8
-        set noexpandtab
-    el
-        set shiftwidth=4
-        set expandtab
-    en
+    set shiftwidth=8
+    set noexpandtab
+"    if search('^\t', 'nw', 500)
+"        set shiftwidth=8
+"        set noexpandtab
+"    el
+"        set shiftwidth=4
+"        set expandtab
+"    en
 endf
-au BufRead,BufNewFile *.c,*.cxx,*.cpp,*.h,*.hpp call Select_c_style()
+au BufRead,BufNewFile *.c,*.cxx,*.cpp,*.h,*.hpp,*.diff call Select_c_style()
 au BufRead,BufNewFile Makefile* set noexpandtab
 
 " Use the below highlight group when displaying bad whitespace is desired.

@@ -94,4 +94,7 @@ svn() {
 # this is to ensure Ctrl-S is passed to the app (vim)
 stty -ixon
 
+# add local ~/bin directory to PATH
+PATH=$PATH:~/bin
+
 ulimit -c unlimited
