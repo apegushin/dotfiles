@@ -1,5 +1,16 @@
-set background=light
-colorscheme peaksea
+if has("gui_running")
+    set background=dark
+    colorscheme codeschool
+    set guioptions-=m  "remove menu bar
+    set guioptions-=T  "remove toolbar
+    set guioptions-=r  "remove right-hand scroll bar
+    set guioptions-=L  "remove left-hand scroll bar
+    au InsertLeave * hi Cursor guibg=lightgreen
+    au InsertEnter * hi Cursor guibg=orange
+else
+    set background=light
+    colorscheme peaksea
+endif
 
 " to search without wrapping
 " set nowrapscan
@@ -44,6 +55,7 @@ Plugin 'scrooloose/nerdtree'
 Plugin 'bling/vim-airline'
 Bundle 'majutsushi/tagbar.git'
 Bundle 'kien/ctrlp.vim'
+Bundle 'godlygeek/csapprox'
 
 call vundle#end()
 filetype plugin indent on
@@ -293,6 +305,13 @@ fu Select_c_style()
 "    en
 endf
 au BufRead,BufNewFile *.c,*.cxx,*.cpp,*.h,*.hpp,*.diff call Select_c_style()
+" Add highlighting for function definition in C++
+function! EnhanceCppSyntax()
+    syn match cppFuncDef "::\~\?\zs\h\w*\ze([^)]*\()\s*\(const\)\?\)\?$"
+    hi def link cppFuncDef Special
+endfunction
+autocmd Syntax cpp call EnhanceCppSyntax()
+
 au BufRead,BufNewFile Makefile* set noexpandtab
 
 " Use the below highlight group when displaying bad whitespace is desired.

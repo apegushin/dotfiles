@@ -41,6 +41,7 @@ function mkcd {
 
 # Development related aliases
 alias v="vim"
+alias gv="gvim"
 alias make="make -j 8"
 alias make1="make -j 1"
 
