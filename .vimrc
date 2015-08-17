@@ -1,14 +1,38 @@
+" get vundle to install plugins
+filetype off
+set rtp+=~/.vim/bundle/Vundle.vim
+call vundle#begin()
+
+" vundle to manage vundle
+Bundle 'gmarik/Vundle.vim'
+Plugin 'scrooloose/nerdtree'
+Plugin 'bling/vim-airline'
+Bundle 'majutsushi/tagbar.git'
+Bundle 'kien/ctrlp.vim'
+Bundle 'godlygeek/csapprox'
+Plugin 'morhetz/gruvbox'
+Plugin 'Lokaltog/vim-distinguished'
+
+call vundle#end()
+filetype plugin indent on
+
 if has("gui_running")
-    set background=dark
-    colorscheme codeschool
+    set background=light
+    colorscheme peaksea
+    "set background=dark
+    "colorscheme gruvbox
+    "colorscheme codeschool
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    au InsertLeave * hi Cursor guibg=lightgreen
-    au InsertEnter * hi Cursor guibg=orange
+    set guifont=Ubuntu\ Mono\ 11
+    "hi Cursor guibg=lightgreen guifg=yellow
 else
+    "set background=dark
+    "colorscheme gruvbox
     set background=light
+    "colorscheme solarized
     colorscheme peaksea
 endif
 
@@ -43,22 +67,6 @@ set ttyfast
 inoremap jj <ESC>
 
 set backspace=indent,eol,start
-
-" get vundle to install plugins
-filetype off
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-
-" vundle to manage vundle
-Bundle 'gmarik/Vundle.vim'
-Plugin 'scrooloose/nerdtree'
-Plugin 'bling/vim-airline'
-Bundle 'majutsushi/tagbar.git'
-Bundle 'kien/ctrlp.vim'
-Bundle 'godlygeek/csapprox'
-
-call vundle#end()
-filetype plugin indent on
 
 " To ignore plugin indent changes, instead use:
 " filetype plugin on

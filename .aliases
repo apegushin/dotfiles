@@ -2,9 +2,9 @@
 
 # SSH to known machines
 # this is commented out due to ForwardX11Trusted gives out vim error.
-#alias ssh='ssh -X'
+alias ssh='ssh -X'
 alias ssapws='ssh apegushin@apws.west.isilon.com'
-alias sspeon='ssh vonefs-peon01.prod.sea1.west.isilon.com'
+alias sspeon='ssh peons.sea1.west.isilon.com'
 
 # screen utility aliases
 alias screen='screen -h 10000'
@@ -40,8 +40,8 @@ function mkcd {
 }
 
 # Development related aliases
-alias v="vim"
-alias gv="gvim"
+alias v="vim -O"
+alias gv="gvim -O"
 alias make="make -j 8"
 alias make1="make -j 1"
 
