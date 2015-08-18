@@ -19,6 +19,8 @@ filetype plugin indent on
 if has("gui_running")
     set background=light
     colorscheme earthburn
+    " to see if there are ones you like do :AirlineTheme
+    let g:airline_theme='lucius'
     "colorscheme peaksea
     "set background=dark
     "colorscheme gruvbox
@@ -36,6 +38,8 @@ else
     "colorscheme solarized
     "colorscheme earthburn
     colorscheme peaksea
+    " to see if there are ones you like do :AirlineTheme
+    let g:airline_theme='silver'
 endif
 
 " to search without wrapping
@@ -94,8 +98,6 @@ let g:ctrlp_working_path_mode = 'ra'
 set showtabline=2
 
 " vim airline (status line and tab(?) settings
-" to see if there are ones you like do :AirlineTheme
-let g:airline_theme='lucius'
 let g:airline_section_warning=0
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 0
