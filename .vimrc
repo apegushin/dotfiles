@@ -18,7 +18,8 @@ filetype plugin indent on
 
 if has("gui_running")
     set background=light
-    colorscheme peaksea
+    colorscheme earthburn
+    "colorscheme peaksea
     "set background=dark
     "colorscheme gruvbox
     "colorscheme codeschool
@@ -33,6 +34,7 @@ else
     "colorscheme gruvbox
     set background=light
     "colorscheme solarized
+    "colorscheme earthburn
     colorscheme peaksea
 endif
 
@@ -92,7 +94,8 @@ let g:ctrlp_working_path_mode = 'ra'
 set showtabline=2
 
 " vim airline (status line and tab(?) settings
-let g:airline_theme='sol'
+" to see if there are ones you like do :AirlineTheme
+let g:airline_theme='lucius'
 let g:airline_section_warning=0
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 0
@@ -158,6 +161,7 @@ nnoremap <leader>s :split<CR>
 nnoremap <leader>c :copen 17<CR>
 nnoremap <leader>C :cclose<CR>
 nnoremap <leader><TAB> <C-w><C-w>
+nnoremap <leader>y :cd %:p:h<CR>
 "nnoremap <leader>m :make!<CR>
 
 nnoremap <leader><Up> <C-w>-
@@ -375,3 +379,4 @@ au BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h set fileformat=unix
 
 endif " has("autocmd")
 
+hi ColorColumn guibg=#CFC8C8
