@@ -50,3 +50,4 @@ alias tempdiff="svn diff > tmp_svn_diff.diff; v tmp_svn_diff.diff; rm tmp_svn_di
 
 # some of the missing git aliases
 alias gfu='git fetch upstream'
+alias gfep='git fetch eng-perf'
