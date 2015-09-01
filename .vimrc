@@ -12,32 +12,37 @@ Bundle 'kien/ctrlp.vim'
 Bundle 'godlygeek/csapprox'
 Plugin 'morhetz/gruvbox'
 Plugin 'Lokaltog/vim-distinguished'
+Plugin 'tpope/vim-fugitive'
+Plugin 'NLKNguyen/papercolor-theme'
 
 call vundle#end()
 filetype plugin indent on
 
 if has("gui_running")
     set background=light
-    colorscheme earthburn
+    "set background=dark
     " to see if there are ones you like do :AirlineTheme
     let g:airline_theme='lucius'
+    colorscheme PaperColor
+    "colorscheme earthburn
     "colorscheme peaksea
-    "set background=dark
     "colorscheme gruvbox
     "colorscheme codeschool
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    set guifont=Ubuntu\ Mono\ 11
+    set guifont=Hack\ 10
+    "set guifont=Ubuntu\ Mono\ 11
     "hi Cursor guibg=lightgreen guifg=yellow
 else
     "set background=dark
     "colorscheme gruvbox
     set background=light
+    colorscheme PaperColor
     "colorscheme solarized
     "colorscheme earthburn
-    colorscheme peaksea
+    "colorscheme peaksea
     " to see if there are ones you like do :AirlineTheme
     let g:airline_theme='silver'
 endif
@@ -381,4 +386,4 @@ au BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h set fileformat=unix
 
 endif " has("autocmd")
 
-hi ColorColumn guibg=#CFC8C8
+"hi ColorColumn guibg=#CFC8C8

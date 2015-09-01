@@ -9,6 +9,9 @@
 # setup:
 # chromium --new-window --incognito
 
+# chromium sometimes uses 'standard' mouse cursor instead of selected one
+# in which case go to /usr/share/icons/default/index and change the name
+
 #mkdir ~/.weechat
 #copy content/history, etc into ~/.weechat and backup the weechat.conf
 # ln -s ~/dotfiles/weechat.conf ~/.weechat/weechat.conf

@@ -26,7 +26,7 @@
     foreground_color = "#252c31"
     update_records = False
     show_titlebar = False
-    font = Ubuntu Mono 11
+    font = Hack 10
     background_color = "#ebebeb"
     scrollback_infinite = True
 [layouts]
