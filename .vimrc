@@ -131,7 +131,7 @@ map <C-l> <C-w>l
 nnoremap K i<CR><Esc>
 
 " Moving around
-nnoremap <C-T> :tabnew<CR> 
+nnoremap <C-T> :tabnew<CR>
 nnoremap <silent> <F2> :tabnext<CR>
 nnoremap <silent> <F3> :tabprevious<CR>
 nnoremap <silent> <F4> :bp<CR>
@@ -139,8 +139,8 @@ nnoremap <silent> <F5> :bn<CR>
 
 " Show tabs and trailing whitespace.
 set list
-set listchars=tab:⤏\ ,extends:#,nbsp:.
-" possible tab symbols: → ⇢ → ↦ 
+set listchars=tab:⇢\ ,extends:#,nbsp:.
+" possible tab symbols: → ⇢ → ↦ ⤏
 
 " Automatically insert a closing brace if {<cr> is typed.
 "inoremap {<cr> {<cr>}<esc>O<tab>
@@ -165,7 +165,7 @@ nnoremap <leader>w :tabclose<CR>
 nnoremap <leader>e :e 
 nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
-nnoremap <leader>c :copen 17<CR>
+nnoremap <leader>c :copen 6<CR>
 nnoremap <leader>C :cclose<CR>
 nnoremap <leader><TAB> <C-w><C-w>
 nnoremap <leader>y :cd %:p:h<CR>
