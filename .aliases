@@ -49,5 +49,6 @@ alias svnup="svn up --ignore-externals"
 alias tempdiff="svn diff > tmp_svn_diff.diff; v tmp_svn_diff.diff; rm tmp_svn_diff.diff"
 
 # some of the missing git aliases
-alias gfu='git fetch upstream'
+alias gfi='git fetch isilon'
 alias gfep='git fetch eng-perf'
+alias gfap='git fetch apegushin'
