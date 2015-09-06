@@ -386,4 +386,10 @@ au BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h set fileformat=unix
 
 endif " has("autocmd")
 
+" works for peaksea theme:
 "hi ColorColumn guibg=#CFC8C8
+"hi SpecialKey guibg=#CFC8C8
+
+" works for PaperColor theme:
+hi ColorColumn guibg=#E9E9E9
+hi SpecialKey guibg=#E9E9E9

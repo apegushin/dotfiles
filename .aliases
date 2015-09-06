@@ -52,3 +52,4 @@ alias tempdiff="svn diff > tmp_svn_diff.diff; v tmp_svn_diff.diff; rm tmp_svn_di
 alias gfi='git fetch isilon'
 alias gfep='git fetch eng-perf'
 alias gfap='git fetch apegushin'
+alias gmim='git merge isilon/master'
