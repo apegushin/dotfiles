@@ -97,7 +97,11 @@ let g:netrw_list_hide= '.*\.d$,.*\.o$'
 
 "ctrlp settings
 set runtimepath^=~/.vim/bundle/ctrlp.vim
+" OneFS has 137000 files, see if they all can be scanned
+let g:ctrlp_by_filename = 1
+let g:ctrlp_max_files = 150000
 let g:ctrlp_working_path_mode = 'ra'
+let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:16'
 
 " tabline settings (always show, format)
 set showtabline=2
