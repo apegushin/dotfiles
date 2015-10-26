@@ -11,9 +11,10 @@ Bundle 'majutsushi/tagbar.git'
 Bundle 'kien/ctrlp.vim'
 Bundle 'godlygeek/csapprox'
 Plugin 'morhetz/gruvbox'
-Plugin 'Lokaltog/vim-distinguished'
 Plugin 'tpope/vim-fugitive'
 Plugin 'NLKNguyen/papercolor-theme'
+Plugin 'flazz/vim-colorschemes'
+Plugin 'kristijanhusak/vim-hybrid-material'
 
 call vundle#end()
 filetype plugin indent on
@@ -23,7 +24,8 @@ if has("gui_running")
     "set background=dark
     " to see if there are ones you like do :AirlineTheme
     let g:airline_theme='lucius'
-    colorscheme PaperColor
+    colorscheme hybrid-light
+    "colorscheme PaperColor
     "colorscheme earthburn
     "colorscheme peaksea
     "colorscheme gruvbox
@@ -32,14 +34,16 @@ if has("gui_running")
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    set guifont=Hack\ 10
+    set guifont=Inconsolata\ 10
+    "set guifont=Hack\ 10
     "set guifont=Ubuntu\ Mono\ 11
     "hi Cursor guibg=lightgreen guifg=yellow
 else
     "set background=dark
     "colorscheme gruvbox
     set background=light
-    colorscheme PaperColor
+    colorscheme hybrid-light
+    "colorscheme PaperColor
     "colorscheme solarized
     "colorscheme earthburn
     "colorscheme peaksea
@@ -140,6 +144,8 @@ nnoremap <silent> <F2> :tabnext<CR>
 nnoremap <silent> <F3> :tabprevious<CR>
 nnoremap <silent> <F4> :bp<CR>
 nnoremap <silent> <F5> :bn<CR>
+nnoremap <silent> <F6> :wincmd f<CR>
+nnoremap <silent> <F7> :vertical wincmd f<CR>
 
 " Show tabs and trailing whitespace.
 set list
@@ -164,9 +170,6 @@ nnoremap <leader>g :TagbarOpenAutoClose<CR>
 " Leader related convinience shortcuts
 let mapleader=" "
 nnoremap <leader>q :q<CR>
-nnoremap <leader>t :tabnew<CR>
-nnoremap <leader>w :tabclose<CR>
-nnoremap <leader>e :e 
 nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
 nnoremap <leader>c :copen 6<CR>
