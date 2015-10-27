@@ -20,36 +20,33 @@ call vundle#end()
 filetype plugin indent on
 
 if has("gui_running")
-    set background=light
-    "set background=dark
-    " to see if there are ones you like do :AirlineTheme
-    let g:airline_theme='hybrid'
-    "let g:airline_theme='lucius'
-    colorscheme hybrid-light
-    "colorscheme PaperColor
-    "colorscheme earthburn
-    "colorscheme peaksea
-    "colorscheme gruvbox
-    "colorscheme codeschool
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    set guifont=Inconsolata\ 10
-    "set guifont=Hack\ 10
-    "set guifont=Ubuntu\ Mono\ 11
-    "hi Cursor guibg=lightgreen guifg=yellow
-else
-    "set background=dark
-    "colorscheme gruvbox
+    set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11
     set background=light
     colorscheme hybrid-light
+    let g:airline_theme='hybrid'
+    "" alternatives:
+    "let g:airline_theme='lucius'
+    "colorscheme PaperColor
+    "colorscheme peaksea
+    "colorscheme gruvbox
+    "colorscheme codeschool
+    "set guifont=Inconsolata\ 10
+    "set guifont=Hack\ 10
+else
+    set background=light
+    colorscheme hybrid-light
+    let g:airline_theme='hybrid'
+    "" alternatives:
+    "let g:airline_theme='silver'
     "colorscheme PaperColor
     "colorscheme solarized
     "colorscheme earthburn
+    "colorscheme gruvbox
     "colorscheme peaksea
-    " to see if there are ones you like do :AirlineTheme
-    let g:airline_theme='silver'
 endif
 
 " to search without wrapping
@@ -84,16 +81,6 @@ inoremap jj <ESC>
 
 set backspace=indent,eol,start
 
-" To ignore plugin indent changes, instead use:
-" filetype plugin on
-"
-" Brief help
-" :PluginList       - lists configured plugins
-" :PluginInstall    - installs plugins; append `!` to update or just :PluginUpdate
-" :PluginSearch foo - searches for foo; append `!` to refresh local cache
-" :PluginClean      - confirms removal of unused plugins; append `!` to auto-approve removal
-"
-" see :h vundle for more details or wiki for FAQ
 " NERDtree options
 let NERDTreeIgnore = ['\.o$', '\.d$']
 
@@ -111,15 +98,7 @@ let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:16'
 " tabline settings (always show, format)
 set showtabline=2
 
-" vim airline (status line and tab(?) settings
-" vim-powerline symbols
-"let g:airline_left_sep          = '⮀'
-"let g:airline_left_alt_sep      = '⮁'
-"let g:airline_right_sep         = '⮂'
-"let g:airline_right_alt_sep     = '⮃'
-"let g:airline_branch_prefix     = '⭠'
-"let g:airline_readonly_symbol   = '⭤'
-"let g:airline_linecolumn_prefix = '⭡'
+" vim airline status line settings
 let g:airline_powerline_fonts = 1
 let g:airline_section_warning = 0
 let g:airline#extensions#tabline#enabled = 1
