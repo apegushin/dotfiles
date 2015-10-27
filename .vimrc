@@ -89,6 +89,7 @@ let g:netrw_list_hide= '.*\.d$,.*\.o$'
 
 "ctrlp settings
 set runtimepath^=~/.vim/bundle/ctrlp.vim
+let g:ctrlp_custom_ignore = {'dir':  '\.git$\|\.hg$\|\.svn$', 'file': '\.o$\|\.so$\|\.d$'}
 " OneFS has 137000 files, see if they all can be scanned
 let g:ctrlp_by_filename = 1
 let g:ctrlp_max_files = 150000
@@ -138,8 +139,8 @@ nnoremap <silent> <F7> :vertical wincmd f<CR>
 
 " Show tabs and trailing whitespace.
 set list
-set listchars=tab:⇢\ ,extends:#,nbsp:.
-" possible tab symbols: → ⇢ → ↦ ⤏
+set listchars=tab:»\ ,extends:#,nbsp:.
+" possible tab symbols: → ⇢ → ↦ ⤏ ⇢
 
 " Automatically insert a closing brace if {<cr> is typed.
 "inoremap {<cr> {<cr>}<esc>O<tab>
