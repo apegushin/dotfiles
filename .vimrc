@@ -23,7 +23,8 @@ if has("gui_running")
     set background=light
     "set background=dark
     " to see if there are ones you like do :AirlineTheme
-    let g:airline_theme='lucius'
+    let g:airline_theme='hybrid'
+    "let g:airline_theme='lucius'
     colorscheme hybrid-light
     "colorscheme PaperColor
     "colorscheme earthburn
@@ -111,7 +112,16 @@ let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:16'
 set showtabline=2
 
 " vim airline (status line and tab(?) settings
-let g:airline_section_warning=0
+" vim-powerline symbols
+"let g:airline_left_sep          = '⮀'
+"let g:airline_left_alt_sep      = '⮁'
+"let g:airline_right_sep         = '⮂'
+"let g:airline_right_alt_sep     = '⮃'
+"let g:airline_branch_prefix     = '⭠'
+"let g:airline_readonly_symbol   = '⭤'
+"let g:airline_linecolumn_prefix = '⭡'
+let g:airline_powerline_fonts = 1
+let g:airline_section_warning = 0
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 0
 " configure the formatting of filenames (see |filename-modifiers|)
