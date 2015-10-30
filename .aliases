@@ -58,8 +58,8 @@ alias gmim='git merge isilon/master'
 alias gmepm='git merge eng-perf/master'
 alias gmapm='git merge apegushin/master'
 
-alias SV='~/src/statview'
-alias SG='~/src/statgen'
-alias O='~/src/onefs'
-alias DF='~/dotfiles'
+alias -g SV='~/src/statview'
+alias -g SG='~/src/statgen'
+alias -g O='~/src/onefs'
+alias -g DF='~/dotfiles'
 
