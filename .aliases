@@ -55,3 +55,11 @@ alias gfi='git fetch isilon'
 alias gfep='git fetch eng-perf'
 alias gfap='git fetch apegushin'
 alias gmim='git merge isilon/master'
+alias gmepm='git merge eng-perf/master'
+alias gmapm='git merge apegushin/master'
+
+alias SV='~/src/statview'
+alias SG='~/src/statgen'
+alias O='~/src/onefs'
+alias DF='~/dotfiles'
+
