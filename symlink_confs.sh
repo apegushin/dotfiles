@@ -24,6 +24,12 @@ echo "creating symlinks for dotfiles"
 #ln -s ~/dotfiles/.bashrc ~/.bashrc
 ln -s ~/dotfiles/terminator_config ~/.config/terminator/config
 
+cp -r mouse/Breeze-Obsidian /usr/share/icons
+# and don't forget to change /usr/share/icons/default/index.theme file to name
+# the cursor theme of choice - to make it work correctly with Chromium
+
+ln -s ~/cinnamon_extensions/...maximus ~/.cinnamon/configs/...maximus
+
 echo "setting up .vim and .vimrc with vundle"
 git clone https://github.com/gmarik/Vundle.vim.git .vim/bundle/Vundle.vim
 ln -s ~/dotfiles/.vimrc ~/.vimrc
