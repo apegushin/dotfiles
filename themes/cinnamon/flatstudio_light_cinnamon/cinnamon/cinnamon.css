@@ -4,7 +4,8 @@
  * ###################################################################*/
 stage {
 	/*font-family: sans-serif;*/
-	font-family: DejaVu Sans;
+	/*font-family: DejaVu Sans;*/
+	font-family: Ubuntu;
 	font-size: 10pt;
 }
 .cinnamon-link {

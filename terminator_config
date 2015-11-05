@@ -27,7 +27,7 @@
     update_records = False
     show_titlebar = False
     font = Ubuntu Mono derivative Powerline 11
-    background_color = "#ebebeb"
+    background_color = "#e0e0e0"
     scrollback_infinite = True
 [layouts]
   [[default]]

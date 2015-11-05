@@ -15,6 +15,7 @@ Plugin 'tpope/vim-fugitive'
 Plugin 'NLKNguyen/papercolor-theme'
 Plugin 'flazz/vim-colorschemes'
 Plugin 'kristijanhusak/vim-hybrid-material'
+Plugin 'd11wtq/ctrlp_bdelete.vim'
 
 call vundle#end()
 filetype plugin indent on
@@ -88,13 +89,18 @@ let NERDTreeIgnore = ['\.o$', '\.d$']
 let g:netrw_list_hide= '.*\.d$,.*\.o$'
 
 "ctrlp settings
+nnoremap <C-B> :CtrlPBuffer<CR>
+nnoremap <C-P> :CtrlP<CR>
 set runtimepath^=~/.vim/bundle/ctrlp.vim
+let g:ctrlp_switch_buffer = 0
 let g:ctrlp_custom_ignore = {'dir':  '\.git$\|\.hg$\|\.svn$', 'file': '\.o$\|\.so$\|\.d$'}
 " OneFS has 137000 files, see if they all can be scanned
 let g:ctrlp_by_filename = 1
 let g:ctrlp_max_files = 150000
 let g:ctrlp_working_path_mode = 'ra'
-let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:16'
+let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:64'
+
+call ctrlp_bdelete#init()
 
 " tabline settings (always show, format)
 set showtabline=2
@@ -387,6 +393,6 @@ endif " has("autocmd")
 "hi ColorColumn guibg=#CFC8C8
 "hi SpecialKey guibg=#CFC8C8
 
-" works for PaperColor theme:
-hi ColorColumn guibg=#E9E9E9
-hi SpecialKey guibg=#E9E9E9
+" works for PaperColor, hybrid theme:
+hi ColorColumn guibg=#E7E7E7
+hi SpecialKey guibg=#D6D6D6
