@@ -78,9 +78,9 @@ set relativenumber
 " tmux slow scroll
 set ttyfast
 
-inoremap jj <ESC>
-
 set backspace=indent,eol,start
+
+inoremap jj <ESC>
 
 " NERDtree options
 let NERDTreeIgnore = ['\.o$', '\.d$']
@@ -394,5 +394,5 @@ endif " has("autocmd")
 "hi SpecialKey guibg=#CFC8C8
 
 " works for PaperColor, hybrid theme:
-hi ColorColumn guibg=#E7E7E7
-hi SpecialKey guibg=#D6D6D6
+hi ColorColumn guibg=#E8E8E8 ctermbg=255
+hi SpecialKey guibg=#EDEDED ctermbg=255
