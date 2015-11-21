@@ -84,9 +84,9 @@ set relativenumber
 " tmux slow scroll
 set ttyfast
 
-inoremap jj <ESC>
-
 set backspace=indent,eol,start
+
+inoremap jj <ESC>
 
 " NERDtree options
 let NERDTreeIgnore = ['\.o$', '\.d$']
