@@ -16,6 +16,8 @@ Plugin 'NLKNguyen/papercolor-theme'
 Plugin 'flazz/vim-colorschemes'
 Plugin 'kristijanhusak/vim-hybrid-material'
 Plugin 'd11wtq/ctrlp_bdelete.vim'
+Plugin 'daddye/soda.vim'
+Plugin 'jonathanfilip/vim-lucius'
 
 call vundle#end()
 filetype plugin indent on
@@ -27,8 +29,10 @@ if has("gui_running")
     set guioptions-=L  "remove left-hand scroll bar
     set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11
     set background=light
-    colorscheme hybrid-light
-    let g:airline_theme='hybrid'
+    "colorscheme hybrid-light
+    "colorscheme tango-morning
+    colorscheme lucius
+    let g:airline_theme='lucius'
     "" alternatives:
     "let g:airline_theme='lucius'
     "colorscheme PaperColor
@@ -39,8 +43,10 @@ if has("gui_running")
     "set guifont=Hack\ 10
 else
     set background=light
-    colorscheme hybrid-light
-    let g:airline_theme='hybrid'
+    colorscheme lucius
+    let g:airline_theme='lucius'
+    "colorscheme hybrid-light
+    "let g:airline_theme='hybrid'
     "" alternatives:
     "let g:airline_theme='silver'
     "colorscheme PaperColor
@@ -394,5 +400,5 @@ endif " has("autocmd")
 "hi SpecialKey guibg=#CFC8C8
 
 " works for PaperColor, hybrid theme:
-hi ColorColumn guibg=#E7E7E7
-hi SpecialKey guibg=#D6D6D6
+hi ColorColumn guibg=#E5E5E5
+hi SpecialKey guibg=#E5E5E5
