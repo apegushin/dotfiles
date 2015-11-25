@@ -30,6 +30,8 @@ cp -r mouse/Breeze-Obsidian /usr/share/icons
 
 ln -s ~/cinnamon_extensions/...maximus ~/.cinnamon/configs/...maximus
 
+tar zxf icons/clarity.tgz ~/.icons
+
 echo "setting up .vim and .vimrc with vundle"
 git clone https://github.com/gmarik/Vundle.vim.git .vim/bundle/Vundle.vim
 ln -s ~/dotfiles/.vimrc ~/.vimrc
