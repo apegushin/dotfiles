@@ -30,10 +30,10 @@ if has("gui_running")
     set guioptions-=L  "remove left-hand scroll bar
     set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.5
     set background=light
-    "colorscheme base16-google
     colorscheme base16-atelierforest
     let g:airline_theme='hybrid'
     "let g:airline_theme='hybrid'
+    "colorscheme base16-google
     "colorscheme hybrid_material
     "colorscheme peaksea
     "colorscheme gruvbox
@@ -57,19 +57,21 @@ if has("gui_running")
 
 else
     set background=light
-    colorscheme soda
+    colorscheme base16-atelierforest
     let g:airline_theme='hybrid'
     "colorscheme hybrid-light
-    "" alternatives:
-    "let g:airline_theme='silver'
-    "let g:airline_theme='hybrid'
-    "let g:airline_theme='kalisi'
-    "let g:airline_theme='lucius'
+    "colorscheme base16-google
+    "colorscheme soda
     "colorscheme lucius
     "colorscheme solarized
     "colorscheme earthburn
     "colorscheme gruvbox
     "colorscheme peaksea
+    "" alternatives:
+    "let g:airline_theme='silver'
+    "let g:airline_theme='hybrid'
+    "let g:airline_theme='kalisi'
+    "let g:airline_theme='lucius'
 endif
 
 " highlight all strings that match search pattern
