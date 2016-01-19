@@ -618,16 +618,16 @@ overview {
  * Notifications
  * ===================================================================*/
 #notification {
-	font-size: 8.5pt;
-	border-radius: 0px;
+	font-size: 10pt;
+	border-radius: 4px;
 	border: 1px #bababa;
 	background-color: #e7e7e7;
 	box-shadow: 0px 0px 9px rgb(100,100,100);
 	padding: 8px 8px 8px 8px;
 	spacing-rows: 10px;
 	spacing-columns: 10px;
-	margin-from-right-edge-of-screen: 20px;
-	margin-from-top-edge-of-screen: 30px;
+	margin-from-right-edge-of-screen: 40px;
+	margin-from-top-edge-of-screen: 50px;
 	width: 34em;
 	color: #2e2e2e;
 }

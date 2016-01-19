@@ -17,8 +17,10 @@ Plugin 'kristijanhusak/vim-hybrid-material'
 Plugin 'd11wtq/ctrlp_bdelete.vim'
 Plugin 'daddye/soda.vim'
 Plugin 'jonathanfilip/vim-lucius'
+Plugin 'chriskempson/base16-vim'
 
 call vundle#end()
+filetype plugin on
 filetype plugin indent on
 
 if has("gui_running")
@@ -26,35 +28,54 @@ if has("gui_running")
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11
+    set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.5
     set background=light
-    "colorscheme hybrid-light
-    "colorscheme tango-morning
-    colorscheme lucius
-    let g:airline_theme='lucius'
-    "" alternatives:
-    "let g:airline_theme='lucius'
-    "colorscheme PaperColor
+    "colorscheme base16-google
+    colorscheme base16-atelierforest
+    let g:airline_theme='hybrid'
+    "let g:airline_theme='hybrid'
+    "colorscheme hybrid_material
     "colorscheme peaksea
     "colorscheme gruvbox
     "colorscheme codeschool
+    "colorscheme lucius
+    "colorscheme soda
+    "" alternatives:
+    "let g:airline_theme='lucius'
     "set guifont=Inconsolata\ 10
     "set guifont=Hack\ 10
+
+    " works for peaksea theme:
+    "hi ColorColumn guibg=#CFC8C8
+    "hi SpecialKey guibg=#CFC8C8
+
+    " works for PaperColor, hybrid theme:
+    "hi ColorColumn guibg=#E5E5E5
+    "hi SpecialKey guibg=#E0E0E5
+    " for dark themes use this color
+    "hi SpecialKey guibg=#212D32
+
 else
     set background=light
-    colorscheme lucius
-    let g:airline_theme='lucius'
+    colorscheme soda
+    let g:airline_theme='hybrid'
     "colorscheme hybrid-light
-    "let g:airline_theme='hybrid'
     "" alternatives:
     "let g:airline_theme='silver'
-    "colorscheme PaperColor
+    "let g:airline_theme='hybrid'
+    "let g:airline_theme='kalisi'
+    "let g:airline_theme='lucius'
+    "colorscheme lucius
     "colorscheme solarized
     "colorscheme earthburn
     "colorscheme gruvbox
     "colorscheme peaksea
 endif
 
+" highlight all strings that match search pattern
+set hlsearch
+" to move to the first occurence of search pattern
+set incsearch
 " to search without wrapping
 " set nowrapscan
 set nocompatible
@@ -88,6 +109,7 @@ set backspace=indent,eol,start
 inoremap jj <ESC>
 
 " NERDtree options
+map <F8> <Esc>:NERDTree<CR><Esc>
 let NERDTreeIgnore = ['\.o$', '\.d$']
 
 " netrw hide .d and .o files from the explorer
@@ -154,7 +176,7 @@ set listchars=tab:»\ ,extends:#,nbsp:.
 " possible tab symbols: → ⇢ → ↦ ⤏ ⇢
 
 " Automatically insert a closing brace if {<cr> is typed.
-"inoremap {<cr> {<cr>}<esc>O<tab>
+inoremap {<cr> {<cr>}<esc>O<tab>
 
 " Always show the status bar, and use a particular format.
 set laststatus=2
@@ -194,6 +216,11 @@ nmap <leader>so :Se.<CR>
 nmap <leader>vo :Vex.<CR>
 nmap <leader>b :Bclose<CR>
 
+" 'quote' a word
+nnoremap '' :silent! normal mpea'<Esc>bi'<Esc>`pl<Esc><Esc>
+" double "quote" a word
+nnoremap "" :silent! normal mpea"<Esc>bi"<Esc>`pl<Esc><Esc>
+
 " Open my vimrc file to quickly edit it
 nnoremap <silent> <leader>ev :e $MYVIMRC<CR>
 nnoremap <silent> <leader>m :source $MYVIMRC<CR>
@@ -208,138 +235,21 @@ set wildmode=list:longest,full
 nnoremap <tab> %
 vnoremap <tab> %
 
-" The default vimrc file for Isilon IQ nodes.
+set nobackup
+set history=500
 
-" When started as "evim", evim.vim will already have done these settings.
-if v:progname =~? "evim"
-  finish
-endif
+set ts=8
+set sw=4
+set cin
+"set ai
+syntax enable
 
-" Use Vim settings, rather then Vi settings (much better!).
-" This must be first, because it changes other options as a side effect.
-set bs=2
-set autoindent		" always set autoindenting on
-
-" allow backspacing over everything in insert mode
-set backspace=indent,eol,start
-
-if has("vms")
-  set nobackup		" do not keep a backup file, use versions instead
-else
-"  set backup		" keep a backup file
-  set nobackup		" keep a backup file
-endif
-set history=50		" keep 50 lines of command line history
-set ruler		" show the cursor position all the time
-set showcmd		" display incomplete commands
-set incsearch		" do incremental searching
-
-let loaded_matchparen=1 " do not highlight matching parenthesis
-set showmatch           " but jump from one to another to see which one gets closed
-
-" For Win32 GUI: remove 't' flag from 'guioptions': no tearoff menu entries
-" let &guioptions = substitute(&guioptions, "t", "", "g")
-
-" Don't use Ex mode, use Q for formatting
-" map Q gq
-
-" This is an alternative that also works in block mode, but the deleted
-" text is lost and it only works for putting the current register.
-"vnoremap p "_dp
-
-if &t_Co > 1
-  syntax on
-  syntax enable
-  set hlsearch
-endif
-fixdel
-
-" Switch syntax highlighting on, when the terminal has colors
-" Also switch on highlighting the last used search pattern.
-if &t_Co > 2 || has("gui_running")
-  syntax on
-  set hlsearch
-endif
-
-if &term ==? "xterm"
-  set t_Sb=^[4%dm
-  set t_Sf=^[3%dm
-  set ttymouse=xterm2
-endif
-
-" Only do this part when compiled with support for autocommands.
-if has("autocmd")
-
-  " Enable file type detection.
-  " Use the default filetype settings, so that mail gets 'tw' set to 72,
-  " 'cindent' is on in C files, etc.
-  " Also load indent files, to automatically do language-dependent indenting.
-  " Put these in an autocmd group, so that we can delete them easily.
-  augroup vimrcEx
-  au!
-
-  " For all text files set 'textwidth' to 78 characters.
-  autocmd FileType text setlocal textwidth=78
-
-  " When editing a file, always jump to the last known cursor position.
-  " Don't do it when the position is invalid or when inside an event handler
-  " (happens when dropping a file on gvim).
-  autocmd BufReadPost *
-    \ if line("'\"") > 0 && line("'\"") <= line("$") |
-    \   exe "normal g`\"" |
-    \ endif
-
-  augroup END
-
-" -- Isilon: From http://svn.python.org/projects/python/trunk/Misc/Vim/vimrc
-
-" vimrc file for following the coding standards specified in PEP 7 & 8.
-"
-" To use this file, source it in your own personal .vimrc file (``source
-" <filename>``) or, if you don't have a .vimrc file, you can just symlink to it
-" (``ln -s <this file> ~/.vimrc``).  All options are protected by autocmds
-" (read below for an explanation of the command) so blind sourcing of this file
-" is safe and will not affect your settings for non-Python or non-C files.
-"
-"
-" All setting are protected by 'au' ('autocmd') statements.  Only files ending
-" in .py or .pyw will trigger the Python settings while files ending in *.c or
-" *.h will trigger the C settings.  This makes the file "safe" in terms of only
-" adjusting settings for Python and C files.
-"
-" Only basic settings needed to enforce the style guidelines are set.
-" Some suggested options are listed but commented out at the end of this file.
-
-" Number of spaces that a pre-existing tab is equal to.
-" For the amount of space used for a new tab use shiftwidth.
-au BufRead,BufNewFile *py,*pyw,*.c,*.cxx,*.cpp,*.h set tabstop=8
-
-" What to use for an indent.
-" This will affect Ctrl-T and 'autoindent'.
-" Python: 4 spaces
-" C: tabs (pre-existing files) or 4 spaces (new files)
-au BufRead,BufNewFile *.py,*pyw set shiftwidth=4
-au BufRead,BufNewFile *.py,*.pyw set expandtab
-fu Select_c_style()
-    set shiftwidth=8
-    set noexpandtab
-"    if search('^\t', 'nw', 500)
-"        set shiftwidth=8
-"        set noexpandtab
-"    el
-"        set shiftwidth=4
-"        set expandtab
-"    en
-endf
-au BufRead,BufNewFile *.c,*.cxx,*.cpp,*.h,*.hpp,*.diff call Select_c_style()
 " Add highlighting for function definition in C++
 function! EnhanceCppSyntax()
     syn match cppFuncDef "::\~\?\zs\h\w*\ze([^)]*\()\s*\(const\)\?\)\?$"
     hi def link cppFuncDef Special
 endfunction
 autocmd Syntax cpp call EnhanceCppSyntax()
-
-au BufRead,BufNewFile Makefile* set noexpandtab
 
 " Use the below highlight group when displaying bad whitespace is desired.
 highlight BadWhitespace ctermbg=red guibg=#A70606
@@ -349,55 +259,5 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 " Make trailing whitespace be flagged as bad.
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
-" Wrap text after a certain number of characters
-" Python: 79
-" C: 79
-au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h set textwidth=79
-
-" Turn off settings in 'formatoptions' relating to comment formatting.
-" - c : do not automatically insert the comment leader when wrapping based on
-"    'textwidth'
-" - o : do not insert the comment leader when using 'o' or 'O' from command mode
-" - r : do not insert the comment leader when hitting <Enter> in insert mode
-" Python: not needed
-" C: prevents insertion of '*' at the beginning of every line in a comment
-au BufRead,BufNewFile *.c,*.cxx,*.cpp,*.h set formatoptions-=c formatoptions-=o formatoptions-=r
-
-" Use UNIX (\n) line endings.
-" Only used for new files so as to not force existing files to change their
-" line endings.
-" Python: yes
-" C: yes
-au BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h set fileformat=unix
-
-
-" ----------------------------------------------------------------------------
-" The following section contains suggested settings.  While in no way required
-" to meet coding standards, they are helpful.
-
-" Set the default file encoding to UTF-8: ``set encoding=utf-8``
-
-" Puts a marker at the beginning of the file to differentiate between UTF and
-" UCS encoding (WARNING: can trick shells into thinking a text file is actually
-" a binary file when executing the text file): ``set bomb``
-
-" For full syntax highlighting:
-"``let python_highlight_all=1``
-"``syntax on``
-
-" Automatically indent based on file type: ``filetype indent on``
-" Keep indentation level from previous line: ``set autoindent``
-
-" Folding based on indentation: ``set foldmethod=indent``
-
-" -- END Isilon
-
-endif " has("autocmd")
-
-" works for peaksea theme:
-"hi ColorColumn guibg=#CFC8C8
-"hi SpecialKey guibg=#CFC8C8
-
-" works for PaperColor, hybrid theme:
-hi ColorColumn guibg=#E5E5E5
-hi SpecialKey guibg=#E5E5E5
+"hi ColorColumn guibg=#FAFAFA
+"hi SpecialKey guibg=#FAFAFA

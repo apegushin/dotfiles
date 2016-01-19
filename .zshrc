@@ -94,6 +94,8 @@ svn() {
 	fi
 }
 
+TERM=xterm-256color
+
 # this is to ensure Ctrl-S is passed to the app (vim)
 stty -ixon
 

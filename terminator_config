@@ -26,7 +26,7 @@
     foreground_color = "#252c31"
     update_records = False
     show_titlebar = False
-    font = Ubuntu Mono derivative Powerline 11
+    font = Ubuntu Mono derivative Powerline 11.5
     background_color = "#e0e0e0"
     scrollback_infinite = True
 [layouts]
@@ -38,4 +38,5 @@
     [[[window0]]]
       type = Window
       parent = ""
+      size = 1100, 1000
 [plugins]
