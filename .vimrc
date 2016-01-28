@@ -262,4 +262,6 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 "hi ColorColumn guibg=#FAFAFA
-"hi SpecialKey guibg=#FAFAFA
+" this special symbol color works with base16-...forest colorschem
+hi SpecialKey guibg=#E9E6E4
+hi Search guibg=#FFEF73 guifg=#555753
