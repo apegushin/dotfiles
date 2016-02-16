@@ -26,7 +26,7 @@
     foreground_color = "#252c31"
     update_records = False
     show_titlebar = False
-    font = Ubuntu Mono derivative Powerline 11.5
+    font = Source Code Pro for Powerline Medium 10
     background_color = "#e0e0e0"
     scrollback_infinite = True
 [layouts]

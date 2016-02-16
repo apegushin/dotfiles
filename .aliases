@@ -6,6 +6,8 @@ alias ssh='ssh -X'
 alias ssapws='ssh apegushin@apws.west.isilon.com'
 alias sspeon='ssh peons.sea1.west.isilon.com'
 
+alias list_vnodes='sspeon ~/bin/list_resources'
+
 alias engrds='remmina -c ~/.remmina/eng-rds.remmina'
 
 # screen utility aliases

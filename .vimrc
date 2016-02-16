@@ -28,7 +28,11 @@ if has("gui_running")
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.5
+    "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
+    "set guifont=Inconsolata\ for\ Powerline\ 11.2
+    "set guifont=Source\ Code\ Pro\ for\ Powerline\ 9.4
+    set guifont=Source\ Code\ Pro\ for\ Powerline\ Medium\ 10
+    "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
     set background=light
     colorscheme base16-atelierforest
     let g:airline_theme='hybrid'
