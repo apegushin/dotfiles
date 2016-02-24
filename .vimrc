@@ -31,7 +31,8 @@ if has("gui_running")
     "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
     "set guifont=Inconsolata\ for\ Powerline\ 11.2
     "set guifont=Source\ Code\ Pro\ for\ Powerline\ 9.4
-    set guifont=Source\ Code\ Pro\ for\ Powerline\ Medium\ 10
+    "set guifont=Source\ Code\ Pro\ for\ Powerline\ Medium\ 10
+    set guifont=Menlo:h13
     "set guifont=Meslo\ LG\ S\ DZ\ for\ Powerline\ 9.8
     "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
     set background=light

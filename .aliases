@@ -3,7 +3,7 @@
 # SSH to known machines
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X'
-alias ssapws='ssh apegushin@apws.west.isilon.com'
+alias ssapws='ssh -i ~/.ssh/id_rsa apegushin@apws.west.isilon.com'
 alias sspeon='ssh peons.sea1.west.isilon.com'
 
 alias list_vnodes='sspeon ~/bin/list_resources'
