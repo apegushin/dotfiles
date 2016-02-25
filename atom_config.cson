@@ -1,0 +1,23 @@
+"*":
+  core:
+    disabledPackages: [
+      "minimap"
+    ]
+    projectHome: "/Users/pegusa/src"
+    themes: [
+      "one-light-ui"
+      "one-light-syntax"
+    ]
+  editor:
+    fontSize: 13
+    invisibles: {}
+    showInvisibles: true
+    softTabs: false
+    tabLength: 8
+    tabType: "hard"
+  "exception-reporting":
+    userId: "805b28c2-b2ac-d91e-b00b-e2757cb40ba5"
+  "hide-tree": {}
+  "tree-view": {}
+  welcome:
+    showOnStartup: false
