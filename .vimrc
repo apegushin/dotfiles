@@ -6,8 +6,10 @@ call vundle#begin()
 " vundle to manage vundle
 Bundle 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
-Plugin 'bling/vim-airline'
+Plugin 'vim-airline/vim-airline'
+Plugin 'vim-airline/vim-airline-themes'
 "Bundle 'majutsushi/tagbar.git'
+Bundle 'JazzCore/ctrlp-cmatcher'
 Bundle 'kien/ctrlp.vim'
 Bundle 'godlygeek/csapprox'
 "Plugin 'morhetz/gruvbox'
@@ -32,7 +34,9 @@ if has("gui_running")
     "set guifont=Inconsolata\ for\ Powerline\ 11.2
     "set guifont=Source\ Code\ Pro\ for\ Powerline\ 9.4
     "set guifont=Source\ Code\ Pro\ for\ Powerline\ Medium\ 10
-    set guifont=Menlo:h13
+    "set guifont=Menlo:h13
+    "set guifont=Consolas:h13
+    set guifont=PT\ Mono:h13
     "set guifont=Meslo\ LG\ S\ DZ\ for\ Powerline\ 9.8
     "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
     set background=light
