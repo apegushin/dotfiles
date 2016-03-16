@@ -4,7 +4,7 @@
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X'
 alias ssapws='ssh -i ~/.ssh/id_rsa apegushin@apws.west.isilon.com'
-alias sspeon='ssh peons.sea1.west.isilon.com'
+alias sspeon='ssh -i ~/.ssh/id_rsa apegushin@peons.sea1.west.isilon.com'
 
 alias list_vnodes='sspeon ~/bin/list_resources'
 
@@ -55,7 +55,9 @@ alias tempdiff="svn diff > tmp_svn_diff.diff; v tmp_svn_diff.diff; rm tmp_svn_di
 # some of the missing git aliases
 alias gfi='git fetch isilon'
 alias gfep='git fetch eng-perf'
+alias gfepp='git fetch eng-perf-playground'
 alias gfap='git fetch apegushin'
+alias gpfap='git push -f apegushin'
 alias gmim='git merge isilon/master'
 alias gmepm='git merge eng-perf/master'
 alias gmapm='git merge apegushin/master'

@@ -9,17 +9,23 @@ Plugin 'scrooloose/nerdtree'
 Plugin 'vim-airline/vim-airline'
 Plugin 'vim-airline/vim-airline-themes'
 "Bundle 'majutsushi/tagbar.git'
-Bundle 'JazzCore/ctrlp-cmatcher'
-Bundle 'kien/ctrlp.vim'
-Bundle 'godlygeek/csapprox'
-"Plugin 'morhetz/gruvbox'
 "Plugin 'tpope/vim-fugitive'
+Bundle 'kien/ctrlp.vim'
+Bundle 'JazzCore/ctrlp-cmatcher'
+Plugin 'd11wtq/ctrlp_bdelete.vim'
+Bundle 'godlygeek/csapprox'
+Bundle 'vim-scripts/saturn.vim'
+Bundle 'chriskempson/vim-tomorrow-theme'
+Bundle 'vim-scripts/donbass.vim'
+"Bundle 'atelierbram/vim-colors_atelier-schemes'
+Bundle 'reedes/vim-colors-pencil'
+Bundle 'therubymug/vim-pyte'
+"Plugin 'morhetz/gruvbox'
 Plugin 'NLKNguyen/papercolor-theme'
 Plugin 'kristijanhusak/vim-hybrid-material'
-Plugin 'd11wtq/ctrlp_bdelete.vim'
 Plugin 'daddye/soda.vim'
 Plugin 'jonathanfilip/vim-lucius'
-Plugin 'chriskempson/base16-vim'
+"Plugin 'chriskempson/base16-vim'
 
 call vundle#end()
 filetype plugin on
@@ -36,11 +42,14 @@ if has("gui_running")
     "set guifont=Source\ Code\ Pro\ for\ Powerline\ Medium\ 10
     "set guifont=Menlo:h13
     "set guifont=Consolas:h13
-    set guifont=PT\ Mono:h13
+    "set guifont=PT\ Mono:h13
+    set guifont=Consolas:h13
     "set guifont=Meslo\ LG\ S\ DZ\ for\ Powerline\ 9.8
     "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
     set background=light
-    colorscheme base16-atelierforest
+    colorscheme Tomorrow
+    "colorscheme donbass
+    "colorscheme base16-atelierforest
     let g:airline_theme='hybrid'
     "let g:airline_theme='hybrid'
     "colorscheme base16-google
@@ -67,7 +76,9 @@ if has("gui_running")
 
 else
     set background=light
-    colorscheme base16-atelierforest
+    "colorscheme donbass
+    colorscheme Tomorrow
+    "colorscheme base16-atelierforest
     let g:airline_theme='hybrid'
     "colorscheme hybrid-light
     "colorscheme base16-google
@@ -145,7 +156,7 @@ call ctrlp_bdelete#init()
 set showtabline=2
 
 " vim airline status line settings
-let g:airline_powerline_fonts = 1
+let g:airline_powerline_fonts = 0
 let g:airline_section_warning = 0
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 0
@@ -188,7 +199,7 @@ set listchars=tab:»\ ,extends:#,nbsp:.
 " possible tab symbols: → ⇢ → ↦ ⤏ ⇢
 
 " Automatically insert a closing brace if {<cr> is typed.
-inoremap {<cr> {<cr>}<esc>O<tab>
+inoremap {<cr> {<cr>}<esc>O
 
 " Always show the status bar, and use a particular format.
 set laststatus=2
@@ -251,7 +262,7 @@ set nobackup
 set history=500
 
 set ts=8
-set sw=4
+set sw=8
 set cin
 "set ai
 syntax enable
@@ -271,7 +282,6 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 " Make trailing whitespace be flagged as bad.
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
-"hi ColorColumn guibg=#FAFAFA
-" this special symbol color works with base16-...forest colorschem
-hi SpecialKey guibg=#E9E6E4
-hi Search guibg=#FFEF73 guifg=#555753
+hi ColorColumn guibg=#F0F0F0
+hi SpecialKey guibg=#F0F0F0 guifg=#999999
+hi Search guibg=#CBE82A guifg=#4D4D4D
