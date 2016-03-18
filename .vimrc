@@ -43,14 +43,17 @@ if has("gui_running")
     "set guifont=Menlo:h13
     "set guifont=Consolas:h13
     "set guifont=PT\ Mono:h13
-    set guifont=Consolas:h13
+    "set guifont=Consolas:h13
+    set guifont=DejaVu\ Sans\ Mono:h12
+    "set guifont=Source\ Code\ Pro:h13
     "set guifont=Meslo\ LG\ S\ DZ\ for\ Powerline\ 9.8
     "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
     set background=light
-    colorscheme Tomorrow
+    "colorscheme Tomorrow
+    colorscheme soda
     "colorscheme donbass
     "colorscheme base16-atelierforest
-    let g:airline_theme='hybrid'
+    let g:airline_theme='kalisi'
     "let g:airline_theme='hybrid'
     "colorscheme base16-google
     "colorscheme hybrid_material
@@ -58,7 +61,6 @@ if has("gui_running")
     "colorscheme gruvbox
     "colorscheme codeschool
     "colorscheme lucius
-    "colorscheme soda
     "" alternatives:
     "let g:airline_theme='lucius'
     "set guifont=Inconsolata\ 10
@@ -102,7 +104,7 @@ set incsearch
 " to search without wrapping
 " set nowrapscan
 set nocompatible
-set cc=79
+set cc=80
 set noswapfile
 " autosave on :make, etc.
 set autowrite
@@ -123,6 +125,8 @@ set nohidden
 " line numbers
 set number
 set relativenumber
+"set nonumber
+"set norelativenumber
 
 " tmux slow scroll
 set ttyfast
@@ -186,8 +190,8 @@ nnoremap K i<CR><Esc>
 
 " Moving around
 nnoremap <C-T> :tabnew<CR>
-nnoremap <silent> <F2> :tabnext<CR>
-nnoremap <silent> <F3> :tabprevious<CR>
+nnoremap <silent> <F2> :tabprevious<CR>
+nnoremap <silent> <F3> :tabnext<CR>
 nnoremap <silent> <F4> :bp<CR>
 nnoremap <silent> <F5> :bn<CR>
 nnoremap <silent> <F6> :wincmd f<CR>
@@ -231,8 +235,7 @@ nnoremap <leader><Right> <C-w>>
 nnoremap <leader>= <C-w>=
 
 nnoremap <leader><Tab> :bn<CR>
-nnoremap <leader>ls :set cc=79<CR>
-nnoremap <leader>lh :set cc=800<CR>
+nnoremap <leader>ls :set cc=80<CR>
 
 nmap <leader>o :E.<CR>
 nmap <leader>so :Se.<CR>
