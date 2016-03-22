@@ -44,7 +44,8 @@ if has("gui_running")
     "set guifont=Consolas:h13
     "set guifont=PT\ Mono:h13
     "set guifont=Consolas:h13
-    set guifont=DejaVu\ Sans\ Mono:h12
+    "set guifont=DejaVu\ Sans\ Mono:h12
+    set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 8.6
     "set guifont=Source\ Code\ Pro:h13
     "set guifont=Meslo\ LG\ S\ DZ\ for\ Powerline\ 9.8
     "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
@@ -160,7 +161,7 @@ call ctrlp_bdelete#init()
 set showtabline=2
 
 " vim airline status line settings
-let g:airline_powerline_fonts = 0
+let g:airline_powerline_fonts = 1
 let g:airline_section_warning = 0
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 0

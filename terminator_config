@@ -26,8 +26,8 @@
     foreground_color = "#252c31"
     update_records = False
     show_titlebar = False
-    font = Source Code Pro for Powerline Medium 10
-    background_color = "#e0e0e0"
+    font = DejaVu Sans Mono for Powerline 8.599609375
+    background_color = "#e6e6e6"
     scrollback_infinite = True
 [layouts]
   [[default]]
