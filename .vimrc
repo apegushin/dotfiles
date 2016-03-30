@@ -81,7 +81,9 @@ else
     set background=light
     "colorscheme donbass
     colorscheme Tomorrow
+    "colorscheme soda
     "colorscheme base16-atelierforest
+    "let g:airline_theme='kalisi'
     let g:airline_theme='hybrid'
     "colorscheme hybrid-light
     "colorscheme base16-google
@@ -286,6 +288,15 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 " Make trailing whitespace be flagged as bad.
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
-hi ColorColumn guibg=#F0F0F0
-hi SpecialKey guibg=#F0F0F0 guifg=#999999
-hi Search guibg=#CBE82A guifg=#4D4D4D
+if has("gui_running")
+    hi ColorColumn guibg=#F0F0F0
+    hi SpecialKey guibg=#EBEBEB guifg=#999999
+    hi Search guibg=#CBE82A guifg=#4D4D4D
+    hi Normal guibg=#F8F8F8
+else
+    hi ColorColumn ctermbg=254
+    hi SpecialKey ctermbg=253 ctermfg=248
+"    hi Search guibg=#CBE82A guifg=#4D4D4D
+"    hi Normal guibg=#F8F8F8
+endif
+

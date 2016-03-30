@@ -27,7 +27,7 @@
     update_records = False
     show_titlebar = False
     font = DejaVu Sans Mono for Powerline 8.599609375
-    background_color = "#e6e6e6"
+    background_color = "#eeeeee"
     scrollback_infinite = True
 [layouts]
   [[default]]
