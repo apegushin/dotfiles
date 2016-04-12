@@ -8,11 +8,10 @@ Bundle 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
 Plugin 'vim-airline/vim-airline'
 Plugin 'vim-airline/vim-airline-themes'
-"Bundle 'majutsushi/tagbar.git'
+Bundle 'majutsushi/tagbar.git'
 "Plugin 'tpope/vim-fugitive'
 Bundle 'ctrlpvim/ctrlp.vim'
 Bundle 'JazzCore/ctrlp-cmatcher'
-Plugin 'd11wtq/ctrlp_bdelete.vim'
 Bundle 'godlygeek/csapprox'
 Bundle 'vim-scripts/saturn.vim'
 Bundle 'chriskempson/vim-tomorrow-theme'
@@ -149,6 +148,7 @@ let g:netrw_list_hide= '.*\.d$,.*\.o$'
 nnoremap <C-B> :CtrlPBuffer<CR>
 nnoremap <C-P> :CtrlP<CR>
 set runtimepath^=~/.vim/bundle/ctrlp.vim
+let g:ctrlp_match_func = {'match' : 'matcher#cmatch' }
 let g:ctrlp_switch_buffer = 0
 let g:ctrlp_custom_ignore = {'dir':  '\.git$\|\.hg$\|\.svn$', 'file': '\.o$\|\.so$\|\.d$'}
 " OneFS has 137000 files, see if they all can be scanned
@@ -156,8 +156,6 @@ let g:ctrlp_by_filename = 1
 let g:ctrlp_max_files = 150000
 let g:ctrlp_working_path_mode = 'ra'
 let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:64'
-
-call ctrlp_bdelete#init()
 
 " tabline settings (always show, format)
 set showtabline=2
