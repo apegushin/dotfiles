@@ -18,7 +18,7 @@
 [profiles]
   [[default]]
     scrollbar_position = hidden
-    palette = "#000000:#a70606:#3b7800:#a28815:#294f80:#5c3463:#1e6566:#a9afa3:#555753:#c50000:#55a10b:#d9c840:#3d6fa5:#8e5688:#2aa3a3:#cfcfcf"
+    palette = "#000000:#a70606:#3d7409:#a28815:#294f80:#5c3463:#1e6566:#a9afa3:#555753:#c50000:#55a10b:#d9c840:#3d6fa5:#8e5688:#2aa3a3:#cfcfcf"
     background_image = None
     background_darkness = 1.1
     use_system_font = False
