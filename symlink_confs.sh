@@ -38,3 +38,4 @@ ln -s ~/dotfiles/.vimrc ~/.vimrc
 ln -s ~/dotfiles/.vim ~/.vim
 vim +PluginInstall +qall
 
+# for ctrlp-cmatcher plugin follow https://github.com/JazzCore/ctrlp-cmatcher
