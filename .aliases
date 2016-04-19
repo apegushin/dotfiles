@@ -6,6 +6,8 @@ alias ssh='ssh -X'
 alias ssapws='ssh -i ~/.ssh/id_rsa apegushin@apws.west.isilon.com'
 alias sspeon='ssh -i ~/.ssh/id_rsa apegushin@peons.sea1.west.isilon.com'
 
+alias vpnconn='cd ~ ; sudo openconnect -b --csd-wrapper=./csd-fake.sh -s ./vpnc-script -u pegusa https://vpn-usa-west.emc.com/; cd -'
+
 alias list_vnodes='sspeon ~/bin/list_resources'
 
 alias engrds='remmina -c ~/.remmina/eng-rds.remmina'

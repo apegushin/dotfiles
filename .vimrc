@@ -8,23 +8,25 @@ Bundle 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
 Plugin 'vim-airline/vim-airline'
 Plugin 'vim-airline/vim-airline-themes'
-"Bundle 'majutsushi/tagbar.git'
+Bundle 'majutsushi/tagbar.git'
 "Plugin 'tpope/vim-fugitive'
 Bundle 'ctrlpvim/ctrlp.vim'
 Bundle 'JazzCore/ctrlp-cmatcher'
-Plugin 'd11wtq/ctrlp_bdelete.vim'
-Bundle 'godlygeek/csapprox'
-Bundle 'vim-scripts/saturn.vim'
+"Plugin 'd11wtq/ctrlp_bdelete.vim'
+"Bundle 'godlygeek/csapprox'
+"Bundle 'vim-scripts/saturn.vim'
 Bundle 'chriskempson/vim-tomorrow-theme'
-Bundle 'vim-scripts/donbass.vim'
+"Bundle 'vim-scripts/donbass.vim'
 "Bundle 'atelierbram/vim-colors_atelier-schemes'
-Bundle 'reedes/vim-colors-pencil'
-Bundle 'therubymug/vim-pyte'
+"Bundle 'therubymug/vim-pyte'
 "Plugin 'morhetz/gruvbox'
-Plugin 'NLKNguyen/papercolor-theme'
+Plugin 'mkarmona/materialbox'
+"Plugin 'NLKNguyen/papercolor-theme'
 Plugin 'kristijanhusak/vim-hybrid-material'
 Plugin 'daddye/soda.vim'
 Plugin 'jonathanfilip/vim-lucius'
+"Plugin 'vim-scripts/beauty256'
+Plugin 'reedes/vim-colors-pencil'
 "Plugin 'chriskempson/base16-vim'
 
 call vundle#end()
@@ -32,10 +34,16 @@ filetype plugin on
 filetype plugin indent on
 
 if has("gui_running")
+    set background=light
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
+    set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 8.6
+    colorscheme soda
+    let g:airline_theme='kalisi'
+
+    "" alternatives:
     "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
     "set guifont=Inconsolata\ for\ Powerline\ 11.2
     "set guifont=Source\ Code\ Pro\ for\ Powerline\ 9.4
@@ -45,27 +53,22 @@ if has("gui_running")
     "set guifont=PT\ Mono:h13
     "set guifont=Consolas:h13
     "set guifont=DejaVu\ Sans\ Mono:h12
-    set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 8.6
     "set guifont=Source\ Code\ Pro:h13
     "set guifont=Meslo\ LG\ S\ DZ\ for\ Powerline\ 9.8
     "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
-    set background=light
+    "set guifont=Inconsolata\ 10
+    "set guifont=Hack\ 10
     "colorscheme Tomorrow
-    colorscheme soda
     "colorscheme donbass
     "colorscheme base16-atelierforest
-    let g:airline_theme='kalisi'
-    "let g:airline_theme='hybrid'
     "colorscheme base16-google
     "colorscheme hybrid_material
     "colorscheme peaksea
     "colorscheme gruvbox
     "colorscheme codeschool
     "colorscheme lucius
-    "" alternatives:
     "let g:airline_theme='lucius'
-    "set guifont=Inconsolata\ 10
-    "set guifont=Hack\ 10
+    "let g:airline_theme='hybrid'
 
     " works for peaksea theme:
     "hi ColorColumn guibg=#CFC8C8
@@ -79,12 +82,13 @@ if has("gui_running")
 
 else
     set background=light
-    "colorscheme donbass
-    colorscheme Tomorrow
+    colorscheme hybrid_material
+    let g:airline_theme='hybrid'
+
+    "" alternatives:
+    "colorscheme Tomorrow
     "colorscheme soda
     "colorscheme base16-atelierforest
-    "let g:airline_theme='kalisi'
-    let g:airline_theme='hybrid'
     "colorscheme hybrid-light
     "colorscheme base16-google
     "colorscheme soda
@@ -93,9 +97,8 @@ else
     "colorscheme earthburn
     "colorscheme gruvbox
     "colorscheme peaksea
-    "" alternatives:
     "let g:airline_theme='silver'
-    "let g:airline_theme='hybrid'
+    "let g:airline_theme='PaperColor'
     "let g:airline_theme='kalisi'
     "let g:airline_theme='lucius'
 endif
@@ -157,7 +160,7 @@ let g:ctrlp_max_files = 150000
 let g:ctrlp_working_path_mode = 'ra'
 let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:64'
 
-call ctrlp_bdelete#init()
+"call ctrlp_bdelete#init()
 
 " tabline settings (always show, format)
 set showtabline=2
@@ -294,7 +297,7 @@ if has("gui_running")
     hi Search guibg=#CBE82A guifg=#4D4D4D
     hi Normal guibg=#F8F8F8
 else
-    hi ColorColumn ctermbg=254
+    hi ColorColumn ctermbg=253
     hi SpecialKey ctermbg=253 ctermfg=248
 "    hi Search guibg=#CBE82A guifg=#4D4D4D
 "    hi Normal guibg=#F8F8F8
