@@ -103,6 +103,8 @@ else
     "let g:airline_theme='lucius'
 endif
 
+set mouse=a
+
 " highlight all strings that match search pattern
 set hlsearch
 " to move to the first occurence of search pattern
@@ -222,7 +224,9 @@ map <silent> \ :let @/=""<cr>
 set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
 
 " buffer and Tagbar navigation
-nnoremap <leader>g :TagbarOpenAutoClose<CR>
+let g:tagbar_compact = 1
+let g:tagbar_left = 1
+nnoremap <leader>g :TagbarOpen fj<CR>
 
 " Leader related convinience shortcuts
 let mapleader=" "
