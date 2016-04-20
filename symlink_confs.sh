@@ -39,3 +39,8 @@ ln -s ~/dotfiles/.vim ~/.vim
 vim +PluginInstall +qall
 
 # for ctrlp-cmatcher plugin follow https://github.com/JazzCore/ctrlp-cmatcher
+
+# install urxvt and after that install tabbedex:
+git clone https://github.com/shaggytwodope/tabbedex-urxvt.git
+cd tabbedex-urxvt
+sudo cp tabbedex /usr/lib/urxvt/perl/tabbedex
