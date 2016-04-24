@@ -1,3 +1,32 @@
+set nobackup
+set history=500
+
+" Ignore indents caused by parentheses in FreeBSD style.
+function! IgnoreParenIndent()
+    let indent = cindent(v:lnum)
+
+    if indent > 4000
+        if cindent(v:lnum - 1) > 4000
+            return indent(v:lnum - 1)
+        else
+            return indent(v:lnum - 1) + 4
+        endif
+    else
+        return (indent)
+    endif
+endfun
+
+set cindent
+set cinoptions=(4200,u4200,+0.5s,*500,:0,t0,U4200
+set indentexpr=IgnoreParenIndent()
+set indentkeys=0{,0},0),:,0#,!^F,o,O,e
+set noexpandtab
+set shiftwidth=8
+set tabstop=8
+"set autoindent
+syntax on
+syntax enable
+
 " get vundle to install plugins
 filetype off
 set rtp+=~/.vim/bundle/Vundle.vim
@@ -8,6 +37,7 @@ Bundle 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
 Plugin 'vim-airline/vim-airline'
 Plugin 'vim-airline/vim-airline-themes'
+Plugin 'octol/vim-cpp-enhanced-highlight'
 Bundle 'majutsushi/tagbar.git'
 "Plugin 'tpope/vim-fugitive'
 Bundle 'ctrlpvim/ctrlp.vim'
@@ -109,35 +139,38 @@ set mouse=a
 
 " highlight all strings that match search pattern
 set hlsearch
+
 " to move to the first occurence of search pattern
 set incsearch
+
 " to search without wrapping
 " set nowrapscan
 set nocompatible
 set cc=80
 set noswapfile
+
 " autosave on :make, etc.
 set autowrite
 set splitright
 set splitbelow
 set nowrap
-"
+
 " global is the default for replace
 set gdefault
-"
+
 " ignore case during search, but not if one of the letters is upper case
 set ignorecase
 set smartcase
-"
+
 " when closing tab, remove the buffer
 set nohidden
-"
+
 " line numbers
 "set number
 "set relativenumber
 "set nonumber
 "set norelativenumber
-"
+
 " tmux slow scroll
 set ttyfast
 
@@ -156,7 +189,7 @@ let g:netrw_list_hide= '.*\.d$,.*\.o$'
 nnoremap <C-B> :CtrlPBuffer<CR>
 nnoremap <C-P> :CtrlP<CR>
 set runtimepath^=~/.vim/bundle/ctrlp.vim
-let g:ctrlp_match_func = {'match' : 'matcher#cmatch' }
+"let g:ctrlp_match_func = {'match' : 'matcher#cmatch' }
 let g:ctrlp_switch_buffer = 0
 let g:ctrlp_custom_ignore = {'dir':  '\.git$\|\.hg$\|\.svn$', 'file': '\.o$\|\.so$\|\.d$'}
 " OneFS has 137000 files, see if they all can be scanned
@@ -164,8 +197,6 @@ let g:ctrlp_by_filename = 1
 let g:ctrlp_max_files = 150000
 let g:ctrlp_working_path_mode = 'ra'
 let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:64'
-
-"call ctrlp_bdelete#init()
 
 " tabline settings (always show, format)
 set showtabline=2
@@ -223,6 +254,7 @@ set ruler
 " Clear highlighting done by search.
 map <silent> \ :let @/=""<cr>
 
+source ~/.vim/plugin/cscope_maps.vim
 set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
 
 " buffer and Tagbar navigation
@@ -265,6 +297,7 @@ nnoremap <silent> <leader>m :source $MYVIMRC<CR>
 
 " remove trailing whitespaces with leader+rw
 nnoremap <silent> <leader>rw :let _s=@/<Bar>:%s/\s\+$//e<Bar>:let @/=_s<Bar>:nohl<CR>
+
 " Cool tab completion stuff
 set wildmenu
 set wildmode=list:longest,full
@@ -272,15 +305,6 @@ set wildmode=list:longest,full
 " In normal and visual mode use Tab to move around
 nnoremap <tab> %
 vnoremap <tab> %
-
-set nobackup
-set history=500
-
-set ts=8
-set sw=8
-set cin
-"set ai
-syntax enable
 
 " Add highlighting for function definition in C++
 function! EnhanceCppSyntax()
@@ -308,4 +332,3 @@ au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 "    hi Search guibg=#CBE82A guifg=#4D4D4D
 "    hi Normal guibg=#F8F8F8
 "endif
-
