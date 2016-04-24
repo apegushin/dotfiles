@@ -41,7 +41,8 @@ if has("gui_running")
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 8.6
 
     set background=dark
-    colorscheme hybrid_material
+    "colorscheme hybrid_material
+    colorscheme materialbox
     let g:airline_theme='hybrid'
 
     "" alternatives:
