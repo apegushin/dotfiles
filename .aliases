@@ -70,3 +70,8 @@ alias -g SG='~/src/statgen'
 alias -g O='~/src/onefs'
 alias -g DF='~/dotfiles'
 
+alias -g SVv='~/src/statview;v'
+alias -g SGv='~/src/statgen;v'
+alias -g Ov='~/src/onefs;v'
+alias -g DFv='~/dotfiles;v'
+
