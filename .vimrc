@@ -34,14 +34,15 @@ filetype plugin on
 filetype plugin indent on
 
 if has("gui_running")
-    set background=light
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 8.6
-    colorscheme soda
-    let g:airline_theme='kalisi'
+
+    set background=dark
+    colorscheme hybrid_material
+    let g:airline_theme='hybrid'
 
     "" alternatives:
     "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
@@ -119,23 +120,23 @@ set autowrite
 set splitright
 set splitbelow
 set nowrap
-
+"
 " global is the default for replace
 set gdefault
-
+"
 " ignore case during search, but not if one of the letters is upper case
 set ignorecase
 set smartcase
-
+"
 " when closing tab, remove the buffer
 set nohidden
-
+"
 " line numbers
-set number
-set relativenumber
+"set number
+"set relativenumber
 "set nonumber
 "set norelativenumber
-
+"
 " tmux slow scroll
 set ttyfast
 
@@ -237,7 +238,6 @@ nnoremap <leader>c :copen 6<CR>
 nnoremap <leader>C :cclose<CR>
 nnoremap <leader><TAB> <C-w><C-w>
 nnoremap <leader>y :cd %:p:h<CR>
-"nnoremap <leader>m :make!<CR>
 
 nnoremap <leader><Up> <C-w>-
 nnoremap <leader><Down> <C-w>+
@@ -296,15 +296,15 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 " Make trailing whitespace be flagged as bad.
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
-if has("gui_running")
-    hi ColorColumn guibg=#F0F0F0
-    hi SpecialKey guibg=#EBEBEB guifg=#999999
-    hi Search guibg=#CBE82A guifg=#4D4D4D
-    hi Normal guibg=#F8F8F8
-else
-    hi ColorColumn ctermbg=253
-    hi SpecialKey ctermbg=253 ctermfg=248
+"if has("gui_running")
+"    hi ColorColumn guibg=#F0F0F0
+"    hi SpecialKey guibg=#EBEBEB guifg=#999999
 "    hi Search guibg=#CBE82A guifg=#4D4D4D
 "    hi Normal guibg=#F8F8F8
-endif
+"else
+"    hi ColorColumn ctermbg=253
+"    hi SpecialKey ctermbg=253 ctermfg=248
+"    hi Search guibg=#CBE82A guifg=#4D4D4D
+"    hi Normal guibg=#F8F8F8
+"endif
 
