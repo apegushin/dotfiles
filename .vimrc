@@ -189,7 +189,7 @@ let g:netrw_list_hide= '.*\.d$,.*\.o$'
 nnoremap <C-B> :CtrlPBuffer<CR>
 nnoremap <C-P> :CtrlP<CR>
 set runtimepath^=~/.vim/bundle/ctrlp.vim
-"let g:ctrlp_match_func = {'match' : 'matcher#cmatch' }
+let g:ctrlp_match_func = {'match' : 'matcher#cmatch' }
 let g:ctrlp_switch_buffer = 0
 let g:ctrlp_custom_ignore = {'dir':  '\.git$\|\.hg$\|\.svn$', 'file': '\.o$\|\.so$\|\.d$'}
 " OneFS has 137000 files, see if they all can be scanned
