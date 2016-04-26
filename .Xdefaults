@@ -30,10 +30,12 @@ URxvt*color15 : #CFCFCF
 
 !urxvt fonts: 
 
-URxvt*font: xft:DejaVu Sans Mono for Powerline:size=8.6
-URxvt*boldFont: xft:DejaVu Sans Mono for Powerline:size=8.6
+URxvt*font: xft:DejaVu Sans Mono for Powerline:size=9
+URxvt*boldFont: xft:DejaVu Sans Mono for Powerline:size=9
+!URxvt*font: xft:Iosevka Term:size=10
+!URxvt*boldFont: xft:Iosevka Term Medium:size=10
 
-URxvt.letterSpace: -1
+URxvt.letterSpace: -2
 
 !urxvt scrolling options and cursor style:
 
@@ -44,9 +46,13 @@ URxvt*cursorBlink: true
 URxvt*cursorUnderline: false
 
 ! urxvt plugins options
-URxvt.perl-ext-common:  default,matcher,tabbedex
-URxvt.url-launcher:     dwb
-URxvt.matcher.button:   1
+URxvt.perl-ext-common: ...,url-select,default,tabbedex,...
+URxvt.keysym.M-u: perl:url-select:select_next
+URxvt.url-select.launcher: /usr/bin/google-chrome 
+URvxt.url-select.button: 2
+URxvt.url-select.underline: true
+!URxvt.url-select.launcher: /usr/bin/google-chrome
+!URxvt.matcher.button:   1
 URxvt.colorUL: #4682B4
 URxvt.tabbed.tabbar-fg: 2
 URxvt.tabbed.tabbar-bg: 7

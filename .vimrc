@@ -33,29 +33,30 @@ set rtp+=~/.vim/bundle/Vundle.vim
 call vundle#begin()
 
 " vundle to manage vundle
-Bundle 'gmarik/Vundle.vim'
+Plugin 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
 Plugin 'vim-airline/vim-airline'
 Plugin 'vim-airline/vim-airline-themes'
 Plugin 'octol/vim-cpp-enhanced-highlight'
-Bundle 'majutsushi/tagbar.git'
+Plugin 'majutsushi/tagbar.git'
 "Plugin 'tpope/vim-fugitive'
-Bundle 'ctrlpvim/ctrlp.vim'
-Bundle 'JazzCore/ctrlp-cmatcher'
+Plugin 'ctrlpvim/ctrlp.vim'
+Plugin 'JazzCore/ctrlp-cmatcher'
 "Plugin 'd11wtq/ctrlp_bdelete.vim'
-"Bundle 'godlygeek/csapprox'
-"Bundle 'vim-scripts/saturn.vim'
-Bundle 'chriskempson/vim-tomorrow-theme'
-"Bundle 'vim-scripts/donbass.vim'
-"Bundle 'atelierbram/vim-colors_atelier-schemes'
-"Bundle 'therubymug/vim-pyte'
-"Plugin 'morhetz/gruvbox'
+"Plugin 'godlygeek/csapprox'
+"Plugin 'vim-scripts/saturn.vim'
+Plugin 'chriskempson/vim-tomorrow-theme'
+"Plugin 'vim-scripts/donbass.vim'
+"Plugin 'atelierbram/vim-colors_atelier-schemes'
+Plugin 'therubymug/vim-pyte'
+Plugin 'vim-scripts/bclear'
+Plugin 'morhetz/gruvbox'
 Plugin 'mkarmona/materialbox'
 "Plugin 'NLKNguyen/papercolor-theme'
 Plugin 'kristijanhusak/vim-hybrid-material'
+Plugin 'scwood/vim-hybrid'
 Plugin 'daddye/soda.vim'
 Plugin 'jonathanfilip/vim-lucius'
-"Plugin 'vim-scripts/beauty256'
 Plugin 'reedes/vim-colors-pencil'
 "Plugin 'chriskempson/base16-vim'
 
@@ -68,12 +69,14 @@ if has("gui_running")
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 8.6
+    "set guifont=Iosevka\ Term\ 10
+    set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
 
-    set background=dark
+    set background=light
     "colorscheme hybrid_material
     colorscheme materialbox
     let g:airline_theme='hybrid'
+    let g:materialbox_contrast_light='medium'
 
     "" alternatives:
     "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
