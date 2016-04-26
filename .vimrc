@@ -49,10 +49,9 @@ Plugin 'chriskempson/vim-tomorrow-theme'
 "Plugin 'vim-scripts/donbass.vim'
 "Plugin 'atelierbram/vim-colors_atelier-schemes'
 Plugin 'therubymug/vim-pyte'
-Plugin 'vim-scripts/bclear'
 Plugin 'morhetz/gruvbox'
 Plugin 'mkarmona/materialbox'
-"Plugin 'NLKNguyen/papercolor-theme'
+Plugin 'NLKNguyen/papercolor-theme'
 Plugin 'kristijanhusak/vim-hybrid-material'
 Plugin 'scwood/vim-hybrid'
 Plugin 'daddye/soda.vim'
@@ -73,10 +72,15 @@ if has("gui_running")
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
 
     set background=light
-    "colorscheme hybrid_material
-    colorscheme materialbox
+    colorscheme lucius
     let g:airline_theme='hybrid'
-    let g:materialbox_contrast_light='medium'
+    "colorscheme hybrid_material
+    "colorscheme materialbox
+    "let g:airline_theme='hybrid'
+    "let g:materialbox_contrast_light='soft'
+
+    " XXX need to check if the background is actually light
+    highlight Cursor guibg=#2C3D4C guifg=#CFCFCF
 
     "" alternatives:
     "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
@@ -117,7 +121,8 @@ if has("gui_running")
 
 else
     set background=light
-    colorscheme hybrid_material
+    colorscheme lucius
+    "colorscheme hybrid_material
     let g:airline_theme='hybrid'
 
     "" alternatives:
@@ -309,12 +314,12 @@ set wildmode=list:longest,full
 nnoremap <tab> %
 vnoremap <tab> %
 
-" Add highlighting for function definition in C++
-function! EnhanceCppSyntax()
-    syn match cppFuncDef "::\~\?\zs\h\w*\ze([^)]*\()\s*\(const\)\?\)\?$"
-    hi def link cppFuncDef Special
-endfunction
-autocmd Syntax cpp call EnhanceCppSyntax()
+"" Add highlighting for function definition in C++
+"function! EnhanceCppSyntax()
+"    syn match cppFuncDef "::\~\?\zs\h\w*\ze([^)]*\()\s*\(const\)\?\)\?$"
+"    hi def link cppFuncDef Special
+"endfunction
+"autocmd Syntax cpp call EnhanceCppSyntax()
 
 " Use the below highlight group when displaying bad whitespace is desired.
 highlight BadWhitespace ctermbg=red guibg=#A70606
@@ -324,14 +329,14 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 " Make trailing whitespace be flagged as bad.
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
-"if has("gui_running")
-"    hi ColorColumn guibg=#F0F0F0
-"    hi SpecialKey guibg=#EBEBEB guifg=#999999
-"    hi Search guibg=#CBE82A guifg=#4D4D4D
-"    hi Normal guibg=#F8F8F8
-"else
-"    hi ColorColumn ctermbg=253
-"    hi SpecialKey ctermbg=253 ctermfg=248
-"    hi Search guibg=#CBE82A guifg=#4D4D4D
-"    hi Normal guibg=#F8F8F8
-"endif
+if has("gui_running")
+    "hi ColorColumn guibg=#F0F0F0
+    hi SpecialKey guibg=#E4E4E4 guifg=#999999
+    "hi Search guibg=#CBE82A guifg=#4D4D4D
+    "hi Normal guibg=#F8F8F8
+else
+    "hi ColorColumn ctermbg=253
+    hi SpecialKey ctermbg=254 ctermfg=248
+    "hi Search guibg=#CBE82A guifg=#4D4D4D
+    "hi Normal guibg=#F8F8F8
+endif
