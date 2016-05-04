@@ -65,6 +65,9 @@ alias gmim='git merge isi/master'
 alias gmepm='git merge ep/master'
 alias gmapm='git merge ap/master'
 
+# git log graph with dates and branches
+alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
+
 alias -g SV='~/src/statview'
 alias -g SG='~/src/statgen'
 alias -g O='~/src/onefs'
