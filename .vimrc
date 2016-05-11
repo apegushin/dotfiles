@@ -23,7 +23,7 @@ set indentkeys=0{,0},0),:,0#,!^F,o,O,e
 set noexpandtab
 set shiftwidth=8
 set tabstop=8
-"set autoindent
+
 syntax on
 syntax enable
 
@@ -32,7 +32,6 @@ filetype off
 set rtp+=~/.vim/bundle/Vundle.vim
 call vundle#begin()
 
-" vundle to manage vundle
 Plugin 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
 Plugin 'vim-airline/vim-airline'
@@ -42,12 +41,9 @@ Plugin 'majutsushi/tagbar.git'
 "Plugin 'tpope/vim-fugitive'
 Plugin 'ctrlpvim/ctrlp.vim'
 Plugin 'JazzCore/ctrlp-cmatcher'
-"Plugin 'd11wtq/ctrlp_bdelete.vim'
-"Plugin 'godlygeek/csapprox'
 "Plugin 'vim-scripts/saturn.vim'
 Plugin 'chriskempson/vim-tomorrow-theme'
 "Plugin 'vim-scripts/donbass.vim'
-"Plugin 'atelierbram/vim-colors_atelier-schemes'
 Plugin 'therubymug/vim-pyte'
 Plugin 'morhetz/gruvbox'
 Plugin 'mkarmona/materialbox'
@@ -68,7 +64,6 @@ if has("gui_running")
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    "set guifont=Iosevka\ Term\ 10
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
 
     set background=light
@@ -83,6 +78,7 @@ if has("gui_running")
     highlight Cursor guibg=#2C3D4C guifg=#CFCFCF
 
     "" alternatives:
+    "set guifont=Iosevka\ Term\ 10
     "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
     "set guifont=Inconsolata\ for\ Powerline\ 11.2
     "set guifont=Source\ Code\ Pro\ for\ Powerline\ 9.4
@@ -289,7 +285,7 @@ nnoremap <leader>= <C-w>=
 nnoremap <leader><Tab> :bn<CR>
 nnoremap <leader>ls :set cc=80<CR>
 
-nmap <leader>o :E.<CR>
+nmap <leader>o :Explore<CR>
 nmap <leader>so :Se.<CR>
 nmap <leader>vo :Vex.<CR>
 nmap <leader>b :Bclose<CR>
@@ -314,13 +310,6 @@ set wildmode=list:longest,full
 nnoremap <tab> %
 vnoremap <tab> %
 
-"" Add highlighting for function definition in C++
-"function! EnhanceCppSyntax()
-"    syn match cppFuncDef "::\~\?\zs\h\w*\ze([^)]*\()\s*\(const\)\?\)\?$"
-"    hi def link cppFuncDef Special
-"endfunction
-"autocmd Syntax cpp call EnhanceCppSyntax()
-
 " Use the below highlight group when displaying bad whitespace is desired.
 highlight BadWhitespace ctermbg=red guibg=#A70606
 
@@ -338,5 +327,5 @@ else
     "hi ColorColumn ctermbg=253
     hi SpecialKey ctermbg=254 ctermfg=248
     "hi Search guibg=#CBE82A guifg=#4D4D4D
-    "hi Normal guibg=#F8F8F8
+    hi Normal ctermbg=none
 endif
