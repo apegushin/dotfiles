@@ -45,6 +45,7 @@ Plug 'daddye/soda.vim'
 Plug 'jonathanfilip/vim-lucius'
 Plug 'reedes/vim-colors-pencil'
 Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
+Plug 'junegunn/fzf.vim'
 
 call plug#end()
 
