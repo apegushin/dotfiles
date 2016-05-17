@@ -12,7 +12,7 @@ autoload -Uz compinit
 compinit
 # End of lines added by compinstall
 # Path to your oh-my-zsh installation.
-export ZSH=~/.oh-my-zsh
+export ZSH=~/oh-my-zsh
 
 # Set name of the theme to load.
 # Look in ~/.oh-my-zsh/themes/
@@ -103,3 +103,5 @@ stty -ixon
 PATH=$PATH:~/bin
 
 ulimit -c unlimited
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
