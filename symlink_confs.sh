@@ -69,6 +69,10 @@ ln -s ~/dotfiles/.vimrc ~/.vimrc
 ln -s ~/dotfiles/.vim ~/.vim
 vim +PluginInstall +qall
 
+# in vim gui FZF will use xterm to display the list of files. change font in:
+# /etc/X11/app-defaults/XTerm to
+xterm*faceName: Dejavu Sans Mono for Powerline:size=10
+
 # setup neovim
 curl -fLo ~/.config/nvim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
