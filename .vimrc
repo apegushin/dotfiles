@@ -182,9 +182,6 @@ inoremap {<cr> {<cr>}<esc>O
 " Clear highlighting done by search.
 map <silent> \ :let @/=""<cr>
 
-source ~/.vim/plugin/cscope_maps.vim
-set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
-
 " Leader related convinience shortcuts
 let mapleader=" "
 nnoremap <leader>q :q<CR>
@@ -207,7 +204,15 @@ nnoremap <leader>ls :set cc=80<CR>
 nmap <leader>o :Explore<CR>
 nmap <leader>so :Se.<CR>
 nmap <leader>vo :Vex.<CR>
-nmap <leader>b :Bclose<CR>
+nmap <leader>b :Bdelete<CR>
+
+" dev specific leader based keys
+nmap <leader>O :cd ~/src/onefs<CR>
+nmap <leader>SG :cd ~/src/statgen<CR>
+nmap <leader>SV :cd ~/src/statview<CR>
+
+" add cscope db
+nmap <leader>cs :cs add cscope.out<CR>
 
 " buffer and Tagbar navigation
 let g:tagbar_compact = 1
