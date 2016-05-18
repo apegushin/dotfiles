@@ -33,7 +33,6 @@ Plug 'simplyzhao/cscope_maps.vim'
 Plug 'moll/vim-bbye'
 "Plug 'Valloric/YouCompleteMe', { 'do': './install.py' }
 "Plug 'tpope/vim-fugitive'
-Plug 'ctrlpvim/ctrlp.vim'
 Plug 'chriskempson/vim-tomorrow-theme'
 Plug 'therubymug/vim-pyte'
 Plug 'morhetz/gruvbox'
@@ -73,6 +72,7 @@ set background=light
 colorscheme lucius
 let g:airline_theme='hybrid'
 hi SpecialKey ctermbg=254 ctermfg=248
+hi Cursor ctermbg=18 ctermfg=254
 hi Normal ctermbg=none
 
 set cc=80
@@ -102,7 +102,7 @@ let g:airline#extensions#tabline#show_tab_nr = 0
 
 " key bindings
 nnoremap <c-t> :FZF<CR>
-nnoremap <c-b> :CtrlPBuffer<CR>
+nnoremap <c-b> :Buffers<CR>
 
 inoremap jj <ESC>
 
@@ -139,6 +139,7 @@ nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
 nnoremap <leader>c :copen 6<CR>
 nnoremap <leader>C :cclose<CR>
+nnoremap <leader>if :e ~/.config/nvim/init.vim<CR>
 nnoremap <leader><TAB> <C-w><C-w>
 nnoremap <leader>y :cd %:p:h<CR>
 

@@ -1,6 +1,3 @@
-set nobackup
-set history=500
-
 " Ignore indents caused by parentheses in FreeBSD style.
 function! IgnoreParenIndent()
     let indent = cindent(v:lnum)
@@ -38,12 +35,10 @@ Plugin 'vim-airline/vim-airline'
 Plugin 'vim-airline/vim-airline-themes'
 Plugin 'octol/vim-cpp-enhanced-highlight'
 Plugin 'majutsushi/tagbar.git'
+Plugin 'simplyzhao/cscope_maps.vim'
+Plugin 'moll/vim-bbye'
 "Plugin 'tpope/vim-fugitive'
-Plugin 'ctrlpvim/ctrlp.vim'
-Plugin 'JazzCore/ctrlp-cmatcher'
-"Plugin 'vim-scripts/saturn.vim'
 Plugin 'chriskempson/vim-tomorrow-theme'
-"Plugin 'vim-scripts/donbass.vim'
 Plugin 'therubymug/vim-pyte'
 Plugin 'morhetz/gruvbox'
 Plugin 'mkarmona/materialbox'
@@ -53,7 +48,8 @@ Plugin 'scwood/vim-hybrid'
 Plugin 'daddye/soda.vim'
 Plugin 'jonathanfilip/vim-lucius'
 Plugin 'reedes/vim-colors-pencil'
-"Plugin 'chriskempson/base16-vim'
+Plugin 'junegunn/fzf'
+Plugin 'junegunn/fzf.vim'
 
 call vundle#end()
 filetype plugin on
@@ -69,102 +65,51 @@ if has("gui_running")
     set background=light
     colorscheme lucius
     let g:airline_theme='hybrid'
-    "colorscheme hybrid_material
-    "colorscheme materialbox
-    "let g:airline_theme='hybrid'
-    "let g:materialbox_contrast_light='soft'
-
-    " XXX need to check if the background is actually light
     highlight Cursor guibg=#2C3D4C guifg=#CFCFCF
 
-    "" alternatives:
-    "set guifont=Iosevka\ Term\ 10
-    "set guifont=Ubuntu\ Mono\ derivative\ Powerline\ 11.24
-    "set guifont=Inconsolata\ for\ Powerline\ 11.2
-    "set guifont=Source\ Code\ Pro\ for\ Powerline\ 9.4
-    "set guifont=Source\ Code\ Pro\ for\ Powerline\ Medium\ 10
-    "set guifont=Menlo:h13
-    "set guifont=Consolas:h13
-    "set guifont=PT\ Mono:h13
-    "set guifont=Consolas:h13
-    "set guifont=DejaVu\ Sans\ Mono:h12
-    "set guifont=Source\ Code\ Pro:h13
-    "set guifont=Meslo\ LG\ S\ DZ\ for\ Powerline\ 9.8
-    "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9.3
-    "set guifont=Inconsolata\ 10
-    "set guifont=Hack\ 10
-    "colorscheme Tomorrow
-    "colorscheme donbass
-    "colorscheme base16-atelierforest
-    "colorscheme base16-google
-    "colorscheme hybrid_material
-    "colorscheme peaksea
-    "colorscheme gruvbox
-    "colorscheme codeschool
-    "colorscheme lucius
-    "let g:airline_theme='lucius'
-    "let g:airline_theme='hybrid'
-
-    " works for peaksea theme:
-    "hi ColorColumn guibg=#CFC8C8
-    "hi SpecialKey guibg=#CFC8C8
-
-    " works for PaperColor, hybrid theme:
-    "hi ColorColumn guibg=#E5E5E5
-    "hi SpecialKey guibg=#E0E0E5
-    " for dark themes use this color
-    "hi SpecialKey guibg=#212D32
-
 else
+
     set background=light
     colorscheme lucius
-    "colorscheme hybrid_material
     let g:airline_theme='hybrid'
 
-    "" alternatives:
-    "colorscheme Tomorrow
-    "colorscheme soda
-    "colorscheme base16-atelierforest
-    "colorscheme hybrid-light
-    "colorscheme base16-google
-    "colorscheme soda
-    "colorscheme lucius
-    "colorscheme solarized
-    "colorscheme earthburn
-    "colorscheme gruvbox
-    "colorscheme peaksea
-    "let g:airline_theme='silver'
-    "let g:airline_theme='PaperColor'
-    "let g:airline_theme='kalisi'
-    "let g:airline_theme='lucius'
 endif
+
+" general settings
+set nobackup
+set nocompatible
+set noswapfile
+set history=500
+
+" Always show the status bar, and use a particular format.
+set laststatus=2
+set ruler
+
+" global is the default for replace
+set gdefault
+" ignore case during search, but not if one of the letters is upper case
+set ignorecase
+set smartcase
 
 set mouse=a
 
 " highlight all strings that match search pattern
 set hlsearch
-
 " to move to the first occurence of search pattern
 set incsearch
 
+" make quickfix window occupy the whole width
+au FileType qf wincmd K
+
 " to search without wrapping
 " set nowrapscan
-set nocompatible
 set cc=80
-set noswapfile
 
 " autosave on :make, etc.
 set autowrite
 set splitright
 set splitbelow
 set nowrap
-
-" global is the default for replace
-set gdefault
-
-" ignore case during search, but not if one of the letters is upper case
-set ignorecase
-set smartcase
 
 " when closing tab, remove the buffer
 set nohidden
@@ -175,10 +120,11 @@ set nohidden
 "set nonumber
 "set norelativenumber
 
-" tmux slow scroll
-set ttyfast
-
 set backspace=indent,eol,start
+
+" key bindings
+nnoremap <c-t> :FZF<CR>
+nnoremap <c-b> :Buffers<CR>
 
 inoremap jj <ESC>
 
@@ -188,19 +134,6 @@ let NERDTreeIgnore = ['\.o$', '\.d$']
 
 " netrw hide .d and .o files from the explorer
 let g:netrw_list_hide= '.*\.d$,.*\.o$'
-
-"ctrlp settings
-nnoremap <C-B> :CtrlPBuffer<CR>
-nnoremap <C-P> :CtrlP<CR>
-set runtimepath^=~/.vim/bundle/ctrlp.vim
-let g:ctrlp_match_func = {'match' : 'matcher#cmatch' }
-let g:ctrlp_switch_buffer = 0
-let g:ctrlp_custom_ignore = {'dir':  '\.git$\|\.hg$\|\.svn$', 'file': '\.o$\|\.so$\|\.d$'}
-" OneFS has 137000 files, see if they all can be scanned
-let g:ctrlp_by_filename = 1
-let g:ctrlp_max_files = 150000
-let g:ctrlp_working_path_mode = 'ra'
-let g:ctrlp_match_window = 'bottom,order:ttb,min:1,max:16,results:64'
 
 " tabline settings (always show, format)
 set showtabline=2
@@ -218,9 +151,6 @@ let g:airline#extensions#tabline#tab_nr_type = 1
 " so ask for tab number but then specify that you don't want it :)
 let g:airline#extensions#tabline#show_tab_nr = 0
 
-" make quickfix window occupy the whole width
-au FileType qf wincmd K
-
 " Save/save and close buffer/save and close vim shortcuts
 noremap <c-s> :update<CR>
 vnoremap <c-s> <C-C>:update<CR>
@@ -235,13 +165,11 @@ map <C-l> <C-w>l
 nnoremap K i<CR><Esc>
 
 " Moving around
-nnoremap <C-T> :tabnew<CR>
-nnoremap <silent> <F2> :tabprevious<CR>
-nnoremap <silent> <F3> :tabnext<CR>
-nnoremap <silent> <F4> :bp<CR>
-nnoremap <silent> <F5> :bn<CR>
-nnoremap <silent> <F6> :wincmd f<CR>
-nnoremap <silent> <F7> :vertical wincmd f<CR>
+nnoremap <silent> <F2> :tabnew<CR>
+nnoremap <silent> <F3> :tabprevious<CR>
+nnoremap <silent> <F5> :tabnext<CR>
+nnoremap <silent> <F8> :bp<CR>
+nnoremap <silent> <F9> :bn<CR>
 
 " Show tabs and trailing whitespace.
 set list
@@ -251,20 +179,11 @@ set listchars=tab:»\ ,extends:#,nbsp:.
 " Automatically insert a closing brace if {<cr> is typed.
 inoremap {<cr> {<cr>}<esc>O
 
-" Always show the status bar, and use a particular format.
-set laststatus=2
-set ruler
-
 " Clear highlighting done by search.
 map <silent> \ :let @/=""<cr>
 
 source ~/.vim/plugin/cscope_maps.vim
 set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
-
-" buffer and Tagbar navigation
-let g:tagbar_compact = 1
-let g:tagbar_left = 1
-nnoremap <leader>g :TagbarOpen fj<CR>
 
 " Leader related convinience shortcuts
 let mapleader=" "
@@ -289,6 +208,11 @@ nmap <leader>o :Explore<CR>
 nmap <leader>so :Se.<CR>
 nmap <leader>vo :Vex.<CR>
 nmap <leader>b :Bclose<CR>
+
+" buffer and Tagbar navigation
+let g:tagbar_compact = 1
+let g:tagbar_left = 1
+nnoremap <leader>g :TagbarOpen fj<CR>
 
 " 'quote' a word
 nnoremap '' :silent! normal mpea'<Esc>bi'<Esc>`pl<Esc><Esc>

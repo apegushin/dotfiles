@@ -38,6 +38,9 @@ k
 # git clone https://github.com/shaggytwodope/tabbedex-urxvt.git
 # sudo mv tabbedex-urxvt/tabbedex /usr/lib/urxvt/perl/
 
+# graphics drivers
+# first install hardinfo sw to learn what you have in the box
+# sudo apt-get install hardinfo
 # in which case go to /usr/share/icons/default/index and change the name
 
 #mkdir ~/.weechat
