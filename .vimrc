@@ -214,6 +214,8 @@ nmap <leader>SV :cd ~/src/statview<CR>
 " add cscope db
 nmap <leader>cs :cs add cscope.out<CR>
 
+set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
+
 " buffer and Tagbar navigation
 let g:tagbar_compact = 1
 let g:tagbar_left = 1
