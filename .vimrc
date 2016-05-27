@@ -67,11 +67,14 @@ if has("gui_running")
     let g:airline_theme='hybrid'
     highlight Cursor guibg=#2C3D4C guifg=#CFCFCF
 
+    let g:airline_powerline_fonts = 1
+
 else
 
     set background=light
     colorscheme lucius
     let g:airline_theme='hybrid'
+    let g:airline_powerline_fonts = 0
 
 endif
 
@@ -139,7 +142,6 @@ let g:netrw_list_hide= '.*\.d$,.*\.o$'
 set showtabline=2
 
 " vim airline status line settings
-let g:airline_powerline_fonts = 1
 let g:airline_section_warning = 0
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 0
