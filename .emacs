@@ -41,6 +41,7 @@
         (evil-leader/set-key "s" 'split-window-below)
         (evil-leader/set-key "e" 'pp-eval-last-sexp)
         (evil-leader/set-key "x" 'helm-M-x)
+        (evil-leader/set-key "g" 'magit-status)
         )
       )
 
@@ -77,13 +78,19 @@
    (quote
     ("3b24f986084001ae46aa29ca791d2bc7f005c5c939646d2b800143526ab4d323" default))))
 
-(powerline-center-theme)
-(setq powerline-arrow-shape 'arrow14) ;; best for small fonts
+(require 'powerline)
+; these colors follow this pallette - http://flatuicolors.com/
+; borrow yellow, red and green from it for vim theme
+(powerline-default-theme)
 (custom-set-faces
- '(mode-line ((t (:foreground "#030303" :background "#95a5a6" :box nil))))
- '(mode-line-inactive ((t (:foreground "#f9f9f9" :background "#7f8c8d" :box nil)))))
+ '(mode-line ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
+ '(powerline-active1 ((t (:foreground "#ecf0f1" :background "#2980b9" :box nil))))
+ '(powerline-active2 ((t (:foreground "#ecf0f1" :background "#16a085" :box nil))))
+ '(powerline-inactive1 ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
+ '(powerline-inactive2((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
+ '(mode-line-inactive ((t (:foreground "#ecf0f1" :background "#34495e" :box nil)))))
 
-;(setq powerline-default-separator 'wave)
+(setq powerline-default-separator 'arrow-fade)
 
 
 ; key mappings
