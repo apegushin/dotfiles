@@ -76,19 +76,24 @@
  '(custom-enabled-themes (quote (flatui)))
  '(custom-safe-themes
    (quote
-    ("3b24f986084001ae46aa29ca791d2bc7f005c5c939646d2b800143526ab4d323" default))))
+    ("3b24f986084001ae46aa29ca791d2bc7f005c5c939646d2b800143526ab4d323" default)))
+ '(magit-commit-arguments (quote ("--verbose"))))
 
 (require 'powerline)
 ; these colors follow this pallette - http://flatuicolors.com/
 ; borrow yellow, red and green from it for vim theme
 (powerline-default-theme)
 (custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
  '(mode-line ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
+ '(mode-line-inactive ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
  '(powerline-active1 ((t (:foreground "#ecf0f1" :background "#2980b9" :box nil))))
  '(powerline-active2 ((t (:foreground "#ecf0f1" :background "#16a085" :box nil))))
  '(powerline-inactive1 ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
- '(powerline-inactive2((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
- '(mode-line-inactive ((t (:foreground "#ecf0f1" :background "#34495e" :box nil)))))
+ '(powerline-inactive2 ((t (:foreground "#ecf0f1" :background "#34495e" :box nil)))))
 
 (setq powerline-default-separator 'arrow-fade)
 
