@@ -7,6 +7,8 @@
 (column-number-mode)
 (show-paren-mode)
 (global-hl-line-mode)
+(fringe-mode 1)
+(setq-default truncate-lines 1)
 
 ;; packages
 (require 'package)
@@ -97,6 +99,10 @@
 
 (setq powerline-default-separator 'arrow-fade)
 
+(require 'fill-column-indicator)
+(setq-default fci-rule-column 80)
+(setq fci-rule-color "gray")
+(add-hook 'after-change-major-mode-hook 'fci-mode)
 
 ; key mappings
 (define-key evil-insert-state-map (kbd "jj") 'evil-force-normal-state)
