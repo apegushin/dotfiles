@@ -56,6 +56,35 @@
 ; Display the current function name in the modeline.
 (which-function-mode 0)
 
+;;;;;;;;;;;;;;;;;;; ISILON specific settings
+ (defun bsd-mode () (interactive)
+   (c-set-style "bsd")
+   (setq indent-tabs-mode t)
+   (c-set-offset 'defun-block-intro 8)
+   (c-set-offset 'statement-block-intro 8)
+   (c-set-offset 'statement-case-intro 8)
+   (c-set-offset 'substatement-open 4)
+   (c-set-offset 'substatement 8)
+   (c-set-offset 'inclass 8)
+   (c-set-offset 'knr-argdecl-intro 0)
+   (c-set-offset 'arglist-close 0)
+   (c-set-offset 'arglist-cont-nonempty 4)
+   (c-set-offset 'inline-open 0)
+   (c-set-offset 'case-label 0)
+   (c-set-offset 'statement-cont 4)
+   (c-set-offset 'label 1)
+   (setq c-cleanup-list
+     (append c-cleanup-list
+       (list 'brace-else-brace 'brace-elseif-brace)))
+   (define-key c-mode-map "\C-m" 'newline-and-indent)
+   (cscope-bind-keys))
+
+ (add-hook 'c-mode-common-hook
+ 	    '(lambda() (progn
+ 		         (bsd-mode)
+ 		         (setq fill-column 78)
+ 		         (auto-fill-mode))))
+
 ;;;;;;;;;;;;;;;;;;; packages
 (require 'package)
 
@@ -94,6 +123,14 @@
         (evil-leader/set-key "Q" 'evil-quit-all)
         )
       )
+
+(use-package highlight-chars
+  :ensure highlight-chars
+  :config
+  (progn
+    (add-hook 'c-mode-common-hook 'hc-highlight-tabs)
+    (add-hook 'c-mode-common-hook 'hc-toggle-highlight-trailing-whitespace)
+))
 
 (use-package magit
   :ensure magit
@@ -207,6 +244,7 @@
 
     ; map '-' to deleting an entire line
     (define-key evil-normal-state-map (kbd "-") (kbd "dd"))
+    (define-key evil-normal-state-map (kbd "TAB") (kbd "%"))
 
     (define-key evil-normal-state-map "a"           'evil-append)
     (define-key evil-normal-state-map "A"           'evil-append-line)
@@ -236,4 +274,3 @@
    (quote
     ("3b24f986084001ae46aa29ca791d2bc7f005c5c939646d2b800143526ab4d323" default)))
  '(magit-commit-arguments (quote ("--verbose"))))
-
