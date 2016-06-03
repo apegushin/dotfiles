@@ -13,6 +13,10 @@
 
 ; show matching/unmatching parens
 (show-paren-mode)
+; TODO figure out how to change matching parens from making the line higher.
+;(set-face-background 'show-paren-match "#ecf0f1")
+;(set-face-foreground 'show-paren-match "#def")
+;(set-face-attribute 'show-paren-match nil :weight 'normal)
 
 ; highlight the line I'm on
 (global-hl-line-mode)
@@ -170,11 +174,6 @@
 
 (setq powerline-default-separator 'arrow-fade)
 
-(require 'fill-column-indicator)
-(setq-default fci-rule-column 80)
-(setq fci-rule-color "gray")
-(add-hook 'after-change-major-mode-hook 'fci-mode)
-
 (use-package evil
   :ensure evil
   :config
@@ -274,3 +273,8 @@
    (quote
     ("3b24f986084001ae46aa29ca791d2bc7f005c5c939646d2b800143526ab4d323" default)))
  '(magit-commit-arguments (quote ("--verbose"))))
+
+(require 'fill-column-indicator)
+(setq-default fci-rule-column 80)
+(setq fci-rule-color "#bdc3c7")
+(add-hook 'after-change-major-mode-hook 'fci-mode)
