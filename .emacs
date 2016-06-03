@@ -1,24 +1,70 @@
-;; general settings
-; TODO need to make sure flatui theme is installed from melpa or gnu
-;(load-theme 'flatui)
+;;;;;;;;;;;;;;;;; general settings
+; no menu bar
 (menu-bar-mode -1)
+
+; no tool bar
 (tool-bar-mode -1)
+
+; no scrollbars anywhere
 (scroll-bar-mode -1)
+
+; show column number in the status/powerline
 (column-number-mode)
+
+; show matching/unmatching parens
 (show-paren-mode)
+
+; highlight the line I'm on
 (global-hl-line-mode)
+
+; follow symlinks without prompt
+(setq vc-follow-symlinks t)
+
+; show a single pixel fringe (border) around emacs windows
 (fringe-mode 1)
+
+; don't wrap lines
 (setq-default truncate-lines 1)
 
-;; packages
+;;;;;;;;;;;;; some of it is borrowed from
+;;; https://github.com/nathantypanski/emacs.d/blob/master/config/my-core.el
+
+; don't put intitial text in scratch buffer
+(setq initial-scratch-message nil)
+
+; hide startup messages
+(setq inhibit-splash-screen t
+      inhibit-startup-echo-area-message t
+      inhibit-startup-message t)
+
+; Only scroll one line when near the bottom of the screen
+(setq scroll-conservatively 9999
+      scroll-preserve-screen-position t)
+
+; accept 'y' and 'n' for 'yes' and 'no' questions
+(defalias 'yes-or-no-p 'y-or-n-p)
+
+; UTF-8 everything
+(set-terminal-coding-system 'utf-8)
+(set-keyboard-coding-system 'utf-8)
+(set-selection-coding-system 'utf-8)
+(prefer-coding-system 'utf-8)
+
+; one space after sentences,
+(setq sentence-end-double-space nil)
+
+; Display the current function name in the modeline.
+(which-function-mode 0)
+
+;;;;;;;;;;;;;;;;;;; packages
 (require 'package)
 
 (package-initialize)
 (setq package-enable-at-startup nil)
 
-(setq package-archives '(("melpa" . "http://melpa.milkbox.net/packages/")
-                         ("org" . "http://orgmode.org/elpa/")
-                         ("gnu" . "http://elpa.gnu.org/packages/")
+(setq package-archives '(("melpa" .     "http://melpa.milkbox.net/packages/")
+                         ("org" .       "http://orgmode.org/elpa/")
+                         ("gnu" .       "http://elpa.gnu.org/packages/")
 			 ("marmalade" . "http://marmalade-repo.org/packages/")))
 
 (unless (package-installed-p 'use-package)
@@ -44,6 +90,8 @@
         (evil-leader/set-key "e" 'pp-eval-last-sexp)
         (evil-leader/set-key "x" 'helm-M-x)
         (evil-leader/set-key "g" 'magit-status)
+        (evil-leader/set-key "a" 'ag)
+        (evil-leader/set-key "Q" 'evil-quit-all)
         )
       )
 
@@ -65,21 +113,7 @@
         "j" 'magit-goto-next-section
         "k" 'magit-goto-previous-section)))
 
-(require 'evil)
-(evil-mode 1)
-
 (require 'evil-magit)
-
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(custom-enabled-themes (quote (flatui)))
- '(custom-safe-themes
-   (quote
-    ("3b24f986084001ae46aa29ca791d2bc7f005c5c939646d2b800143526ab4d323" default)))
- '(magit-commit-arguments (quote ("--verbose"))))
 
 (require 'powerline)
 ; these colors follow this pallette - http://flatuicolors.com/
@@ -104,13 +138,102 @@
 (setq fci-rule-color "gray")
 (add-hook 'after-change-major-mode-hook 'fci-mode)
 
-; key mappings
-(define-key evil-insert-state-map (kbd "jj") 'evil-force-normal-state)
+(use-package evil
+  :ensure evil
+  :config
+  (progn
+    (evil-mode 1)
+    (setq evil-want-C-u-scroll         t)
+    (setq evil-want-C-w-in-emacs-state t)
+    (setq evil-search-module           'isearch)
+    (setq evil-magic                   'very-magic)
+    (setq evil-want-fine-undo          t)
+    (setq evil-want-change-word-to-end t)
 
-(define-key evil-normal-state-map (kbd "C-b") 'helm-buffers-list)
+    ; M-; to comment/uncomment line or visually selected lines of code
+    (use-package evil-nerd-commenter
+      :ensure evil-nerd-commenter
+      :commands (evilnc-comment-or-uncomment-lines))
 
-; move between windows using ctrl+vim movement keys
-(define-key evil-normal-state-map (kbd "C-h") 'evil-window-left)
-(define-key evil-normal-state-map (kbd "C-j") 'evil-window-down)
-(define-key evil-normal-state-map (kbd "C-k") 'evil-window-up)
-(define-key evil-normal-state-map (kbd "C-l") 'evil-window-right)
+    ; go between any two matching tags
+    (use-package evil-matchit
+      :ensure evil-matchit
+      :commands evilmi-jump-items
+      :init
+      (progn
+        (setq global-evil-matchit-mode t)
+        (define-key evil-normal-state-map "%" 'evilmi-jump-items)))
+
+    ; use ysiw" to surround a word with " or do cs"' to change to '
+    (use-package evil-surround
+      :ensure evil-surround
+      :config
+      (progn
+        (global-evil-surround-mode 1)))
+
+    (evil-set-initial-state 'flycheck-error-list-mode 'normal)
+    (evil-set-initial-state 'git-commit-mode 'insert)
+    (evil-set-initial-state 'shell-mode 'emacs)
+    (evil-set-initial-state 'esup-mode 'emacs)
+    (evil-set-initial-state 'diff-mode 'emacs)
+    (evil-set-initial-state 'term-mode 'emacs)
+    (evil-set-initial-state 'multi-term-mode 'emacs)
+
+    (use-package key-chord
+      :ensure key-chord
+      :config
+      (progn
+        (key-chord-mode 1)))
+
+    ; vim-like key definitions
+    (define-key evil-insert-state-map (kbd "<S-backspace>") 'backward-delete-char-untabify)
+    (define-key evil-insert-state-map (kbd "<S-return>")    'electric-indent-just-newline)
+    (define-key evil-normal-state-map (kbd "<S-return>")    'electric-indent-just-newline)
+
+    ; map "jj" to <ESC>
+    (setq key-chord-two-keys-delay 0.3)
+    (key-chord-define evil-insert-state-map "jj" 'evil-normal-state)
+    (key-chord-mode 1)
+    ;(define-key evil-insert-state-map (kbd "jj")    'evil-force-normal-state)
+
+    (define-key evil-normal-state-map (kbd "C-b")   'helm-buffers-list)
+
+    (define-key evil-normal-state-map (kbd "C-q")   'universal-argument)
+
+    (define-key evil-normal-state-map (kbd "C-h")   'evil-window-left)
+    (define-key evil-normal-state-map (kbd "C-j")   'evil-window-down)
+    (define-key evil-normal-state-map (kbd "C-k")   'evil-window-up)
+    (define-key evil-normal-state-map (kbd "C-l")   'evil-window-right)
+
+    ; map '-' to deleting an entire line
+    (define-key evil-normal-state-map (kbd "-") (kbd "dd"))
+
+    (define-key evil-normal-state-map "a"           'evil-append)
+    (define-key evil-normal-state-map "A"           'evil-append-line)
+    (define-key evil-normal-state-map "$"           'my-smart-end)
+    (define-key evil-normal-state-map "0"           'my-smart-home)
+
+    (define-key evil-motion-state-map "h"           'evil-backward-char)
+    (define-key evil-motion-state-map "j"           'evil-next-visual-line)
+    (define-key evil-motion-state-map "k"           'evil-previous-visual-line)
+    (define-key evil-motion-state-map "l"           'evil-forward-char)
+    (define-key evil-motion-state-map "$"           'evil-end-of-line)
+    (define-key evil-motion-state-map "0"           'evil-beginning-of-line)
+
+    (define-key evil-normal-state-map "/"           'evil-search-forward)
+    (define-key evil-normal-state-map (kbd "SPC /") 'helm-swoop)
+    (define-key evil-motion-state-map "/"           'evil-search-forward)
+    (define-key evil-normal-state-map (kbd "Y") (kbd "y$"))
+    ))
+
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(custom-enabled-themes (quote (flatui)))
+ '(custom-safe-themes
+   (quote
+    ("3b24f986084001ae46aa29ca791d2bc7f005c5c939646d2b800143526ab4d323" default)))
+ '(magit-commit-arguments (quote ("--verbose"))))
+
