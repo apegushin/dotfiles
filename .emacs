@@ -125,7 +125,7 @@
     (evil-leader/set-key "e" 'pp-eval-last-sexp)
     (evil-leader/set-key "x" 'helm-M-x)
     (evil-leader/set-key "g" 'magit-status)
-    (evil-leader/set-key "a" 'ag)
+    (evil-leader/set-key "a" 'ag-git)
     (evil-leader/set-key "Q" 'evil-quit-all)
     (evil-leader/set-key "c" 'ace-jump-buffer)
     (evil-leader/set-key "j" 'ace-jump-mode)
@@ -177,6 +177,44 @@
  '(powerline-inactive2 ((t (:foreground "#ecf0f1" :background "#34495e" :box nil)))))
 
 (setq powerline-default-separator 'arrow-fade)
+
+;;;;;;;;;;;;;;;;;;; functions to make fzf and ag work within local git repo
+
+;; Functions to get the fuzzy directory location
+(defun chomp (str)
+  "Chomp leading and tailing whitespace from STR."
+  (while (string-match "\\`\n+\\|^\\s-+\\|\\s-+$\\|\n+\\'"
+                       str)
+    (setq str (replace-match "" t t str)))
+  str)
+
+(defun get_git_dir ()
+  "Gets the root directory of a git repo"
+  (defvar gitout)
+  (setq gitout (chomp (shell-command-to-string "git rev-parse --show-toplevel")))
+  (if (file-exists-p gitout)
+      gitout
+    nil))
+
+(defun get_fuzzy_dir ()
+  "Gets the directory to start fuzzy file search from"
+  (defvar gitout)
+  (setq gitout (get_git_dir))
+  (if (gitout)
+      gitout
+    "~/"))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Functions to provide ag search with a default directory
+(require 'ag)
+(defun ag-git ()
+  (interactive)
+  (setq directory (get_git_dir))
+  (if directory
+      (setq string (read-from-minibuffer "Search string: "))
+    (error "Cannot determine git directory"))
+  (ag string directory))
 
 (use-package evil
   :ensure evil
