@@ -3,3 +3,5 @@
 icons/clarity/scalable
 icons/clarity/
 
+.saves.*
+.gitignore
