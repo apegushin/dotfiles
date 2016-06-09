@@ -283,6 +283,7 @@ you should place your code here."
                          (c-set-offset 'statement-cont 4)
                          (c-set-offset 'label 1)
                          (turn-on-fci-mode)
+                         (setq whitespace-style (quote (faces tabs)))
                          (setq tab-width 8))))
   (add-hook 'c-mode-common-hook 'hc-toggle-highlight-trailing-whitespace)
   (spaceline-compile))
