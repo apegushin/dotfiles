@@ -59,27 +59,22 @@ filetype plugin on
 filetype plugin indent on
 
 " favorite schemes are: gruvbox, codeschool, lucius, soda, kalisi
+" biogoo, blueshift, cascadia, colorsbox-faff, hybrid-light, ironman
+" kaltex, kalt, lightning, louver, moria, osx_like, simpleandfriendly
+" simplon
 if has("gui_running")
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
-
-    set background=dark
-    colorscheme gruvbox
-    let g:airline_theme='kalisi'
-
+    colorscheme kalt
+    let g:airline_theme='sol'
     let g:airline_powerline_fonts = 1
-
 else
-    highlight Cursor ctermbg=254 ctermfg=254
-
-    set background=dark
-    colorscheme gruvbox
-    let g:airline_theme='kalisi'
+    colorscheme kalt
+    let g:airline_theme='sol'
     let g:airline_powerline_fonts = 0
-
 endif
 
 " general settings
@@ -266,10 +261,11 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 if has("gui_running")
-    hi ColorColumn guibg=#383838
-    hi SpecialKey guibg=#383838 guifg=#999999
+    hi ColorColumn guibg=#DADADA
+    hi SpecialKey guibg=#DADADA guifg=#999999
+    hi VertSplit guibg=#B0B0B0 guifg=#333333
     "hi Search guibg=#CBE82A guifg=#4D4D4D
-    hi Normal guibg=#2D2D2D
+    "hi Normal guibg=#2D2D2D
 else
     "hi ColorColumn ctermbg=253
     hi SpecialKey ctermbg=254 ctermfg=248
