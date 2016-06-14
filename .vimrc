@@ -63,7 +63,8 @@ if has("gui_running")
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
 
     set background=light
-    colorscheme lucius
+    "colorscheme lucius
+    colorscheme soda
     let g:airline_theme='hybrid'
     highlight Cursor guibg=#2C3D4C guifg=#CFCFCF
 
@@ -253,7 +254,7 @@ au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 if has("gui_running")
     "hi ColorColumn guibg=#F0F0F0
-    hi SpecialKey guibg=#E4E4E4 guifg=#999999
+    hi SpecialKey guibg=#F8F8F8 guifg=#999999
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#F8F8F8
 else
