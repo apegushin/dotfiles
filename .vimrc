@@ -37,8 +37,7 @@ Plugin 'octol/vim-cpp-enhanced-highlight'
 Plugin 'majutsushi/tagbar.git'
 Plugin 'simplyzhao/cscope_maps.vim'
 Plugin 'moll/vim-bbye'
-"Plugin 'tpope/vim-fugitive'
-Plugin 'chriskempson/vim-tomorrow-theme'
+Plugin 'tpope/vim-fugitive'
 Plugin 'therubymug/vim-pyte'
 Plugin 'morhetz/gruvbox'
 Plugin 'mkarmona/materialbox'
@@ -50,6 +49,10 @@ Plugin 'jonathanfilip/vim-lucius'
 Plugin 'reedes/vim-colors-pencil'
 Plugin 'junegunn/fzf'
 Plugin 'junegunn/fzf.vim'
+Plugin 'rking/ag.vim'
+Plugin 'tpope/vim-surround'
+Plugin 'tpope/vim-repeat'
+Plugin 'flazz/vim-colorschemes'
 
 call vundle#end()
 filetype plugin on
@@ -62,19 +65,21 @@ if has("gui_running")
     set guioptions-=L  "remove left-hand scroll bar
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
 
-    set background=light
+    set background=dark
     "colorscheme lucius
-    colorscheme soda
-    let g:airline_theme='hybrid'
+    colorscheme gruvbox
+    let g:airline_theme='kalisi'
     highlight Cursor guibg=#2C3D4C guifg=#CFCFCF
 
     let g:airline_powerline_fonts = 1
 
 else
-
-    set background=light
-    colorscheme lucius
-    let g:airline_theme='hybrid'
+    set background=dark
+    colorscheme gruvbox
+    let g:airline_theme='kalisi'
+    "set background=light
+    "colorscheme lucius
+    "let g:airline_theme='lucius'
     let g:airline_powerline_fonts = 0
 
 endif
@@ -143,7 +148,11 @@ let g:netrw_list_hide= '.*\.d$,.*\.o$'
 set showtabline=2
 
 " vim airline status line settings
+let g:airline_left_sep=''
+let g:airline_right_sep=''
 let g:airline_section_warning = 0
+let g:airline_section_c = '%t'
+let g:airline#extensions#branch#enabled = 1
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 0
 " configure the formatting of filenames (see |filename-modifiers|)
@@ -153,11 +162,16 @@ let g:airline#extensions#tabline#show_buffers = 1
 let g:airline#extensions#tabline#tab_nr_type = 1
 " so ask for tab number but then specify that you don't want it :)
 let g:airline#extensions#tabline#show_tab_nr = 0
+let g:airline#extensions#tabline#left_sep = ' '
+let g:airline#extensions#tabline#left_alt_sep = '|'
 
 " Save/save and close buffer/save and close vim shortcuts
-noremap <c-s> :update<CR>
-vnoremap <c-s> <C-C>:update<CR>
-inoremap <c-s> <C-O>:update<CR>
+noremap <C-s> :update<CR>
+vnoremap <C-s> <C-C>:update<CR>
+inoremap <C-s> <C-O>:update<CR>
+
+nnoremap <M-p> "0p
+vnoremap <M-p> "0p
 
 map <C-h> <C-w>h
 map <C-j> <C-w>j
@@ -187,6 +201,7 @@ map <silent> \ :let @/=""<cr>
 
 " Leader related convinience shortcuts
 let mapleader=" "
+nnoremap <leader>a :Ag 
 nnoremap <leader>q :q<CR>
 nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
@@ -254,12 +269,12 @@ au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 if has("gui_running")
     "hi ColorColumn guibg=#F0F0F0
-    hi SpecialKey guibg=#F8F8F8 guifg=#999999
+    hi SpecialKey guibg=#383838 guifg=#999999
     "hi Search guibg=#CBE82A guifg=#4D4D4D
-    "hi Normal guibg=#F8F8F8
+    hi Normal guibg=#2D2D2D
 else
     "hi ColorColumn ctermbg=253
     hi SpecialKey ctermbg=254 ctermfg=248
     "hi Search guibg=#CBE82A guifg=#4D4D4D
-    hi Normal ctermbg=none
+    "hi Normal ctermbg=none
 endif
