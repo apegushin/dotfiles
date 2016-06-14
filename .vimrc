@@ -58,6 +58,7 @@ call vundle#end()
 filetype plugin on
 filetype plugin indent on
 
+" favorite schemes are: gruvbox, codeschool, lucius, soda, kalisi
 if has("gui_running")
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
@@ -66,20 +67,17 @@ if has("gui_running")
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
 
     set background=dark
-    "colorscheme lucius
     colorscheme gruvbox
     let g:airline_theme='kalisi'
-    highlight Cursor guibg=#2C3D4C guifg=#CFCFCF
 
     let g:airline_powerline_fonts = 1
 
 else
+    highlight Cursor ctermbg=254 ctermfg=254
+
     set background=dark
     colorscheme gruvbox
     let g:airline_theme='kalisi'
-    "set background=light
-    "colorscheme lucius
-    "let g:airline_theme='lucius'
     let g:airline_powerline_fonts = 0
 
 endif
@@ -268,7 +266,7 @@ au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
 au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 if has("gui_running")
-    "hi ColorColumn guibg=#F0F0F0
+    hi ColorColumn guibg=#383838
     hi SpecialKey guibg=#383838 guifg=#999999
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     hi Normal guibg=#2D2D2D
