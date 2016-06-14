@@ -72,7 +72,7 @@ if has("gui_running")
     let g:airline_theme='sol'
     let g:airline_powerline_fonts = 1
 else
-    colorscheme kalt
+    colorscheme osx_like
     let g:airline_theme='sol'
     let g:airline_powerline_fonts = 0
 endif
@@ -267,8 +267,9 @@ if has("gui_running")
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
-    "hi ColorColumn ctermbg=253
-    hi SpecialKey ctermbg=254 ctermfg=248
+    hi ColorColumn ctermbg=254
+    hi SpecialKey ctermbg=254 ctermfg=254
+    hi VertSplit ctermbg=238 ctermfg=251
     "hi Search guibg=#CBE82A guifg=#4D4D4D
-    "hi Normal ctermbg=none
+    hi Normal ctermbg=none
 endif
