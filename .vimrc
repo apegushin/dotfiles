@@ -38,21 +38,23 @@ Plugin 'majutsushi/tagbar.git'
 Plugin 'simplyzhao/cscope_maps.vim'
 Plugin 'moll/vim-bbye'
 Plugin 'tpope/vim-fugitive'
-Plugin 'therubymug/vim-pyte'
-Plugin 'morhetz/gruvbox'
-Plugin 'mkarmona/materialbox'
-Plugin 'NLKNguyen/papercolor-theme'
-Plugin 'kristijanhusak/vim-hybrid-material'
-Plugin 'scwood/vim-hybrid'
-Plugin 'daddye/soda.vim'
-Plugin 'jonathanfilip/vim-lucius'
-Plugin 'reedes/vim-colors-pencil'
+Plugin 'ctrlpvim/ctrlp.vim'
 Plugin 'junegunn/fzf'
 Plugin 'junegunn/fzf.vim'
 Plugin 'rking/ag.vim'
 Plugin 'tpope/vim-surround'
 Plugin 'tpope/vim-repeat'
 Plugin 'flazz/vim-colorschemes'
+" these are all superseeded by the vim-colorschemes plugin above
+"Plugin 'therubymug/vim-pyte'
+"Plugin 'morhetz/gruvbox'
+"Plugin 'mkarmona/materialbox'
+"Plugin 'NLKNguyen/papercolor-theme'
+"Plugin 'kristijanhusak/vim-hybrid-material'
+"Plugin 'scwood/vim-hybrid'
+"Plugin 'daddye/soda.vim'
+"Plugin 'jonathanfilip/vim-lucius'
+"Plugin 'reedes/vim-colors-pencil'
 
 call vundle#end()
 filetype plugin on
@@ -126,7 +128,7 @@ set backspace=indent,eol,start
 
 " key bindings
 nnoremap <c-t> :FZF<CR>
-nnoremap <c-b> :Buffers<CR>
+nnoremap <c-b> :CtrlPBuffer<CR>
 
 inoremap jj <ESC>
 
@@ -157,6 +159,9 @@ let g:airline#extensions#tabline#tab_nr_type = 1
 let g:airline#extensions#tabline#show_tab_nr = 0
 let g:airline#extensions#tabline#left_sep = ' '
 let g:airline#extensions#tabline#left_alt_sep = '|'
+" don't want a function name at expense of a git branch or filename
+let g:airline#extensions#tagbar#enabled = 0
+
 
 " Save/save and close buffer/save and close vim shortcuts
 noremap <C-s> :update<CR>
