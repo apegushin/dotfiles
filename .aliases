@@ -74,6 +74,7 @@ alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold 
 alias -g SV='~/src/statview'
 alias -g SG='~/src/statgen'
 alias -g O='~/src/onefs'
+alias -g Ob='~/src/build/onefs'
 alias -g DF='~/dotfiles'
 alias -g N='~/notes'
 

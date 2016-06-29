@@ -27,8 +27,9 @@
     foreground_color = "#252c31"
     update_records = False
     show_titlebar = False
-    font = DejaVu Sans Mono for Powerline 9
-    background_color = "#f8f8f8"
+    font = Ubuntu Mono derivative Powerline 11
+    background_color = "#eaeaea"
+    cursor_blink = False
     scrollback_infinite = True
 [layouts]
   [[default]]

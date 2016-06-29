@@ -29,7 +29,7 @@ values."
      c-c++
      emacs-lisp
      themes-megapack
-     meacupla-theme
+     ;meacupla-theme
      pastelmac-theme
      ;; markdown
      org
@@ -44,7 +44,7 @@ values."
    ;; wrapped in a layer. If you need some configuration for these
    ;; packages, then consider creating a layer. You can also put the
    ;; configuration in `dotspacemacs/user-config'.
-   dotspacemacs-additional-packages '(highlight-chars)
+   dotspacemacs-additional-packages '()
    ;; A list of packages and/or extensions that will not be install and loaded.
    dotspacemacs-excluded-packages '()
    ;; If non-nil spacemacs will delete any orphan packages, i.e. packages that
@@ -86,7 +86,7 @@ values."
    ;; directory. A string value must be a path to an image format supported
    ;; by your Emacs build.
    ;; If the value is nil then no banner is displayed. (default 'official)
-   dotspacemacs-startup-banner 'nil
+   dotspacemacs-startup-banner nil
    ;; List of items to show in the startup buffer. If nil it is disabled.
    ;; Possible values are: `recents' `bookmarks' `projects'.
    ;; (default '(recents projects))
@@ -99,7 +99,8 @@ values."
    ;; List of themes, the first of the list is loaded when spacemacs starts.
    ;; Press <SPC> T n to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
-   dotspacemacs-themes '(pastelmac
+   dotspacemacs-themes '(tango-plus
+                         pastelmac
                          tango-plus
                          meacupla
                          spacemacs-light
@@ -257,9 +258,8 @@ layers configuration.
 This is the place where most of your configurations should be done. Unless it is
 explicitly specified that a variable should be set before a package is loaded,
 you should place your code here."
-  (setq powerline-default-separator 'nil)
+  (setq powerline-default-separator nil)
   (setq vc-follow-symlinks t)
-  (setq initial-scratch-message nil)
   (setq inhibit-splash-screen t)
   (setq inhibit-startup-echo-area-message t)
   (setq inhibit-startup-message t)
@@ -283,9 +283,9 @@ you should place your code here."
                          (c-set-offset 'statement-cont 4)
                          (c-set-offset 'label 1)
                          (turn-on-fci-mode)
-                         (setq whitespace-style (quote (faces tabs)))
+                         (setq whitespace-style '(face tabs trailing))
+                         (global-whitespace-mode t)
                          (setq tab-width 8))))
-  (add-hook 'c-mode-common-hook 'hc-toggle-highlight-trailing-whitespace)
   (spaceline-compile))
 
 ;; Do not write anything past this comment. This is where Emacs will
@@ -296,9 +296,20 @@ you should place your code here."
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(company-tooltip-common ((t (:inherit company-tooltip :weight bold :underline nil))))
+ '(company-tooltip-common-selection ((t (:inherit company-tooltip-selection :weight bold :underline nil))))
  '(mode-line ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
  '(mode-line-inactive ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
  '(powerline-active1 ((t (:foreground "#ecf0f1" :background "#2980b9" :box nil))))
  '(powerline-active2 ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
  '(powerline-inactive1 ((t (:foreground "#ecf0f1" :background "#34495e" :box nil))))
  '(powerline-inactive2 ((t (:foreground "#ecf0f1" :background "#34495e" :box nil)))))
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(custom-enabled-themes (quote (tango-plus)))
+ '(custom-safe-themes
+   (quote
+    ("9cb6358979981949d1ae9da907a5d38fb6cde1776e8956a1db150925f2dad6c1" "5999e12c8070b9090a2a1bbcd02ec28906e150bb2cdce5ace4f965c76cf30476" default))))

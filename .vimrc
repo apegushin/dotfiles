@@ -45,6 +45,7 @@ Plugin 'rking/ag.vim'
 Plugin 'tpope/vim-surround'
 Plugin 'tpope/vim-repeat'
 Plugin 'flazz/vim-colorschemes'
+Plugin 'scrooloose/nerdcommenter'
 " these are all superseeded by the vim-colorschemes plugin above
 "Plugin 'therubymug/vim-pyte'
 "Plugin 'morhetz/gruvbox'
@@ -79,9 +80,20 @@ else
     let g:airline_powerline_fonts = 0
 endif
 
+" highlight the active split/window
+augroup BgHighlight
+    autocmd!
+    autocmd WinEnter * set cursorline
+    autocmd WinEnter * set cc=80
+    autocmd WinLeave * set nocursorline
+    autocmd WinLeave * set cc=0
+augroup END
+
 " general settings
 set nobackup
 set nocompatible
+set ttyfast
+set lazyredraw
 set noswapfile
 set history=500
 
@@ -162,6 +174,8 @@ let g:airline#extensions#tabline#left_alt_sep = '|'
 " don't want a function name at expense of a git branch or filename
 let g:airline#extensions#tagbar#enabled = 0
 
+" ctrlp extension settings
+let g:ctrlp_match_window = 'bottom,order:btt,min:3,max:30,results:50'
 
 " Save/save and close buffer/save and close vim shortcuts
 noremap <C-s> :update<CR>
@@ -267,13 +281,13 @@ au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 if has("gui_running")
     hi ColorColumn guibg=#DADADA
-    hi SpecialKey guibg=#DADADA guifg=#999999
+    hi SpecialKey guibg=#DADADA guifg=#A8A8A8
     hi VertSplit guibg=#B0B0B0 guifg=#333333
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
     hi ColorColumn ctermbg=254
-    hi SpecialKey ctermbg=254 ctermfg=254
+    hi SpecialKey ctermbg=254 ctermfg=248
     hi VertSplit ctermbg=238 ctermfg=251
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     hi Normal ctermbg=none
