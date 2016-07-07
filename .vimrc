@@ -176,6 +176,7 @@ let g:airline#extensions#tagbar#enabled = 0
 
 " ctrlp extension settings
 let g:ctrlp_match_window = 'bottom,order:btt,min:3,max:30,results:50'
+let g:ctrlp_switch_buffer = 0
 
 " Save/save and close buffer/save and close vim shortcuts
 noremap <C-s> :update<CR>
@@ -286,9 +287,9 @@ if has("gui_running")
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
-    hi ColorColumn ctermbg=254
-    hi SpecialKey ctermbg=254 ctermfg=248
-    hi VertSplit ctermbg=238 ctermfg=251
+    hi ColorColumn ctermbg=253
+    hi SpecialKey ctermbg=253 ctermfg=248
+    hi VertSplit ctermbg=238 ctermfg=250
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     hi Normal ctermbg=none
 endif
