@@ -19,7 +19,7 @@
 [profiles]
   [[default]]
     scrollbar_position = hidden
-    palette = "#000000:#a70606:#3d7409:#a28815:#294f80:#5c3463:#1e6566:#a9afa3:#555753:#c50000:#55a10b:#d9c840:#3d6fa5:#8e5688:#2aa3a3:#cfcfcf"
+    palette = "#000000:#a70606:#006633:#a28815:#2a5db0:#5c3463:#269294:#b3b6af:#aaaaaa:#c50000:#46aa64:#d9c840:#4c92ff:#8e5688:#2aa3a3:#cfcfcf"
     background_image = None
     background_darkness = 1.1
     use_system_font = False
@@ -27,8 +27,8 @@
     foreground_color = "#252c31"
     update_records = False
     show_titlebar = False
-    font = Ubuntu Mono derivative Powerline 11
-    background_color = "#e8e8e8"
+    font = Ubuntu Mono derivative Powerline 10.7998046875
+    background_color = "#ffffff"
     cursor_blink = False
     scrollback_infinite = True
 [layouts]

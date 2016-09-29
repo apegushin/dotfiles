@@ -46,6 +46,8 @@ Plugin 'tpope/vim-surround'
 Plugin 'tpope/vim-repeat'
 Plugin 'flazz/vim-colorschemes'
 Plugin 'scrooloose/nerdcommenter'
+Plugin 'xolox/vim-colorscheme-switcher'
+Plugin 'xolox/vim-misc'
 " these are all superseeded by the vim-colorschemes plugin above
 "Plugin 'therubymug/vim-pyte'
 "Plugin 'morhetz/gruvbox'
@@ -71,7 +73,7 @@ if has("gui_running")
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
     set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
-    colorscheme kalt
+    colorscheme google
     let g:airline_theme='sol'
     let g:airline_powerline_fonts = 1
 else
@@ -287,8 +289,8 @@ if has("gui_running")
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
-    hi ColorColumn ctermbg=253
-    hi SpecialKey ctermbg=253 ctermfg=248
+    hi ColorColumn ctermbg=255
+    hi SpecialKey ctermbg=255 ctermfg=248
     hi VertSplit ctermbg=238 ctermfg=250
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     hi Normal ctermbg=none
