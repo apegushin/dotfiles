@@ -16,6 +16,7 @@
   go_right = <Alt>l
   go_up = <Alt>k
   group_tab = VoidSymbol
+  layout_launcher = None
 [layouts]
   [[default]]
     [[[child1]]]
@@ -29,13 +30,14 @@
 [plugins]
 [profiles]
   [[default]]
-    background_color = "#f8f8f8"
+    allow_bold = False
+    background_color = "#d0d0d0"
     background_darkness = 1.1
     background_image = None
     cursor_color = "#009bff"
-    font = DejaVu Sans Mono for Powerline 9
-    foreground_color = "#252c31"
-    palette = "#000000:#a70606:#3d7409:#a28815:#294f80:#5c3463:#1e6566:#a9afa3:#555753:#c50000:#55a10b:#d9c840:#3d6fa5:#8e5688:#2aa3a3:#cfcfcf"
+    font = Hack 9
+    foreground_color = "#000000"
+    palette = "#000000:#800000:#008000:#808000:#000080:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#cece56:#0000ff:#9d1e9d:#038c8c:#ffffff"
     scrollback_infinite = True
     scrollbar_position = hidden
     show_titlebar = False

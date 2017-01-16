@@ -21,6 +21,8 @@ set noexpandtab
 set shiftwidth=8
 set tabstop=8
 
+set cursorline
+
 syntax on
 syntax enable
 
@@ -48,6 +50,8 @@ Plugin 'flazz/vim-colorschemes'
 Plugin 'scrooloose/nerdcommenter'
 Plugin 'xolox/vim-colorscheme-switcher'
 Plugin 'xolox/vim-misc'
+Plugin 'morhetz/gruvbox'
+
 " these are all superseeded by the vim-colorschemes plugin above
 "Plugin 'therubymug/vim-pyte'
 "Plugin 'morhetz/gruvbox'
@@ -72,13 +76,19 @@ if has("gui_running")
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
-    set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
-    colorscheme google
-    let g:airline_theme='sol'
+    set guifont=Droid\ Sans\ Mono\ for\ Powerline\ 9
+    "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
+    colorscheme donbass
+    "colorscheme seoul256-light
+    "colorscheme colorzone
+    "colorscheme google
+    let g:airline_theme='papercolor'
     let g:airline_powerline_fonts = 1
 else
-    colorscheme osx_like
-    let g:airline_theme='sol'
+    colorscheme donbass
+    "let g:airline_theme='gruvbox'
+    "colorscheme osx_like
+    let g:airline_theme='papercolor'
     let g:airline_powerline_fonts = 0
 endif
 
@@ -109,7 +119,7 @@ set gdefault
 set ignorecase
 set smartcase
 
-set mouse=a
+"set mouse=a
 
 " highlight all strings that match search pattern
 set hlsearch
@@ -217,6 +227,8 @@ map <silent> \ :let @/=""<cr>
 " Leader related convinience shortcuts
 let mapleader=" "
 nnoremap <leader>a :Ag 
+nnoremap <leader>f :file<CR>
+nnoremap <leader>l /\%>80v.\+<CR>
 nnoremap <leader>q :q<CR>
 nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
@@ -286,12 +298,14 @@ if has("gui_running")
     hi ColorColumn guibg=#DADADA
     hi SpecialKey guibg=#DADADA guifg=#A8A8A8
     hi VertSplit guibg=#B0B0B0 guifg=#333333
+    hi CursorLine guibg=#FFFFD7
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
-    hi ColorColumn ctermbg=255
-    hi SpecialKey ctermbg=255 ctermfg=248
-    hi VertSplit ctermbg=238 ctermfg=250
-    "hi Search guibg=#CBE82A guifg=#4D4D4D
-    hi Normal ctermbg=none
+    hi ColorColumn ctermbg=251
+    hi CursorLine ctermbg=230 ctermfg=none cterm=none
+"    hi SpecialKey ctermbg=255 ctermfg=248
+"    hi VertSplit ctermbg=238 ctermfg=250
+"    hi Search guibg=#CBE82A guifg=#4D4D4D
+"    hi Normal ctermbg=none
 endif

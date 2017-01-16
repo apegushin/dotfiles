@@ -18,18 +18,19 @@
   go_left = <Alt>h
 [profiles]
   [[default]]
-    scrollbar_position = hidden
-    palette = "#000000:#a70606:#006633:#a28815:#2a5db0:#5c3463:#269294:#b3b6af:#aaaaaa:#c50000:#46aa64:#d9c840:#4c92ff:#8e5688:#2aa3a3:#cfcfcf"
+    foreground_color = "#000000"
+    palette = "#000000:#800000:#126812:#71712e:#000080:#800080:#286868:#c0c0c0:#808080:#ff0000:#128f12:#a8a831:#0000ff:#ff00ff:#1aa3a3:#ffffff"
     background_image = None
     background_darkness = 1.1
     use_system_font = False
     cursor_color = "#009bff"
-    foreground_color = "#252c31"
-    update_records = False
-    show_titlebar = False
-    font = Ubuntu Mono derivative Powerline 10.7998046875
-    background_color = "#ffffff"
     cursor_blink = False
+    update_records = False
+    scrollbar_position = hidden
+    show_titlebar = False
+    font = Droid Sans Mono for Powerline 9
+    background_color = "#d0d0d0"
+    allow_bold = False
     scrollback_infinite = True
 [layouts]
   [[default]]
