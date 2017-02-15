@@ -11,10 +11,10 @@
 [keybindings]
   cycle_next = <Primary><Shift>n
   cycle_prev = <Primary><Shift>p
-  go_down = <Alt>j
-  go_left = <Alt>h
-  go_right = <Alt>l
-  go_up = <Alt>k
+  go_down = None
+  go_left = None
+  go_right = None
+  go_up = None
   group_tab = VoidSymbol
   layout_launcher = None
 [layouts]
