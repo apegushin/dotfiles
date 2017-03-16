@@ -88,7 +88,7 @@ else
     colorscheme donbass
     "let g:airline_theme='gruvbox'
     "colorscheme osx_like
-    let g:airline_theme='papercolor'
+    let g:airline_theme='silver'
     let g:airline_powerline_fonts = 0
 endif
 
@@ -101,6 +101,11 @@ augroup BgHighlight
     autocmd WinLeave * set cc=0
 augroup END
 
+" highlight system.types/stat files as C-files
+augroup StatTypesHighlight
+	au BufRead,BufNewFile *.stat setfiletype cpp
+	au BufRead,BufNewFile *.types setfiletype cpp
+augroup END
 " general settings
 set nobackup
 set nocompatible
@@ -302,7 +307,7 @@ if has("gui_running")
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
-    hi ColorColumn ctermbg=251
+    hi ColorColumn ctermbg=253
     hi CursorLine ctermbg=230 ctermfg=none cterm=none
 "    hi SpecialKey ctermbg=255 ctermfg=248
 "    hi VertSplit ctermbg=238 ctermfg=250

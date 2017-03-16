@@ -4,7 +4,8 @@
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X'
 alias ssapws='ssh apegushin@apws.west.isilon.com'
-alias sspeon='ssh apegushin@peons.sea1.west.isilon.com'
+alias sspeon='echo "you wanted to say ssduct"'
+alias ssduct='ssh apegushin@ducttape.sea1.west.isilon.com'
 
 alias vpnconn='cd ~/emcvpn; sudo openconnect -b --csd-wrapper=./csd-fake.sh -s ./vpnc-script -u pegusa https://vpn-usa-west.emc.com/; cd -'
 
@@ -66,6 +67,7 @@ alias gwtl='git worktree list'
 # git log graph with dates and branches
 alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
 
+alias -g FEF='find . -type f -name "*.o"; find . -type f -name "*.d"; find . -type f -name "*.a"'
 alias -g SV='~/src/statview'
 alias -g SVM='~/src/statview/main'
 alias -g SVMv='~/src/statview/main; v'

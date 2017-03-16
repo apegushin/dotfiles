@@ -29,9 +29,8 @@ URxvt*color7  : #A9AFA3
 URxvt*color15 : #CFCFCF
 
 !urxvt fonts: 
-
-URxvt*font: xft:DejaVu Sans Mono for Powerline:size=9
-URxvt*boldFont: xft:DejaVu Sans Mono for Powerline:size=9
+URxvt*font: xft:Droid Sans Mono for Powerline:size=9
+URxvt*boldFont: xft:Droid Sans Mono for Powerline:size=9
 
 URxvt.letterSpace: -2
 
