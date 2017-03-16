@@ -31,11 +31,11 @@
 [profiles]
   [[default]]
     allow_bold = False
-    background_color = "#d0d0d0"
+    background_color = "#eeeeee"
     background_darkness = 1.1
     background_image = None
     cursor_color = "#009bff"
-    font = Hack 9
+    font = Droid Sans Mono for Powerline 9
     foreground_color = "#000000"
     palette = "#000000:#800000:#008000:#808000:#000080:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#cece56:#0000ff:#9d1e9d:#038c8c:#ffffff"
     scrollback_infinite = True
