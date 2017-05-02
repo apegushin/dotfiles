@@ -85,7 +85,9 @@ if has("gui_running")
     let g:airline_theme='papercolor'
     let g:airline_powerline_fonts = 1
 else
-    colorscheme donbass
+    "colorscheme donbass
+    "colorscheme DevC++
+    colorscheme reliable
     "let g:airline_theme='gruvbox'
     "colorscheme osx_like
     let g:airline_theme='silver'
@@ -256,10 +258,7 @@ nmap <leader>so :Se.<CR>
 nmap <leader>vo :Vex.<CR>
 nmap <leader>b :Bdelete<CR>
 
-" dev specific leader based keys
-nmap <leader>O :cd ~/src/onefs<CR>
-nmap <leader>SG :cd ~/src/statgen<CR>
-nmap <leader>SV :cd ~/src/statview<CR>
+nnoremap <leader>ic i/*  */<ESC>hhi
 
 " add cscope db
 nmap <leader>cs :cs add cscope.out<CR>
@@ -301,7 +300,7 @@ au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 if has("gui_running")
     hi ColorColumn guibg=#DADADA
-    hi SpecialKey guibg=#DADADA guifg=#A8A8A8
+    "hi SpecialKey guibg=#DADADA guifg=#A8A8A8
     hi VertSplit guibg=#B0B0B0 guifg=#333333
     hi CursorLine guibg=#FFFFD7
     "hi Search guibg=#CBE82A guifg=#4D4D4D
@@ -309,8 +308,9 @@ if has("gui_running")
 else
     hi ColorColumn ctermbg=253
     hi CursorLine ctermbg=230 ctermfg=none cterm=none
-"    hi SpecialKey ctermbg=255 ctermfg=248
-"    hi VertSplit ctermbg=238 ctermfg=250
+    "hi SpecialKey ctermbg=253 ctermfg=248
+    hi SpecialKey ctermfg=248
+    hi VertSplit ctermbg=238 ctermfg=250
 "    hi Search guibg=#CBE82A guifg=#4D4D4D
 "    hi Normal ctermbg=none
 endif
