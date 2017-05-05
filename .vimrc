@@ -88,7 +88,8 @@ else
     "colorscheme donbass
     "colorscheme DevC++
     "colorscheme reliable
-    colorscheme doriath
+    "colorscheme doriath
+    colorscheme eclipse
     "let g:airline_theme='gruvbox'
     "colorscheme osx_like
     let g:airline_theme='sol'
@@ -307,11 +308,11 @@ if has("gui_running")
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
+    hi Normal ctermfg=250
     hi ColorColumn ctermbg=23
     hi CursorLine ctermbg=24 ctermfg=none cterm=none
-    "hi SpecialKey ctermbg=253 ctermfg=248
-    hi SpecialKey ctermfg=248
-    hi VertSplit ctermbg=238 ctermfg=250
-"    hi Search guibg=#CBE82A guifg=#4D4D4D
+    hi SpecialKey ctermfg=244
+    hi VertSplit ctermbg=none ctermfg=250
+    hi Search ctermbg=180 ctermfg=239
 "    hi Normal ctermbg=none
 endif
