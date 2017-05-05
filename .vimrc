@@ -309,8 +309,9 @@ if has("gui_running")
     "hi Normal guibg=#2D2D2D
 else
     hi Normal ctermfg=250
-    hi ColorColumn ctermbg=23
-    hi CursorLine ctermbg=24 ctermfg=none cterm=none
+    hi ColorColumn ctermbg=66
+    hi CursorLine ctermbg=0 ctermfg=none cterm=none
+    hi Special ctermfg=13
     hi SpecialKey ctermfg=244
     hi VertSplit ctermbg=none ctermfg=250
     hi Search ctermbg=180 ctermfg=239
