@@ -30,16 +30,26 @@
 [plugins]
 [profiles]
   [[default]]
-    allow_bold = False
     background_color = "#eeeeee"
     background_darkness = 1.1
     background_image = None
     cursor_color = "#009bff"
-    font = Droid Sans Mono for Powerline 9
+    font = Ubuntu Mono derivative Powerline 10.7998046875
     foreground_color = "#000000"
     palette = "#000000:#800000:#008000:#808000:#000080:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#cece56:#0000ff:#9d1e9d:#038c8c:#ffffff"
     scrollback_infinite = True
     scrollbar_position = hidden
     show_titlebar = False
     update_records = False
+    use_system_font = False
+  [[dark bg]]
+    background_color = "#455f65"
+    background_image = None
+    cursor_color = "#fafba7"
+    font = Ubuntu Mono derivative Powerline 10.7998046875
+    foreground_color = "#c7d7d9"
+    palette = "#000000:#c55b5b:#7cab50:#d5be58:#467cc0:#75507b:#20a5a7:#c8c9c7:#8a8a8a:#e57d7d:#abe177:#f9f0a4:#a3c3e5:#ad7fa8:#87e8e8:#ffffff"
+    scrollback_infinite = True
+    scrollbar_position = hidden
+    show_titlebar = False
     use_system_font = False

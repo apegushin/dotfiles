@@ -87,10 +87,11 @@ if has("gui_running")
 else
     "colorscheme donbass
     "colorscheme DevC++
-    colorscheme reliable
+    "colorscheme reliable
+    colorscheme doriath
     "let g:airline_theme='gruvbox'
     "colorscheme osx_like
-    let g:airline_theme='silver'
+    let g:airline_theme='sol'
     let g:airline_powerline_fonts = 0
 endif
 
@@ -306,8 +307,8 @@ if has("gui_running")
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
-    hi ColorColumn ctermbg=253
-    hi CursorLine ctermbg=230 ctermfg=none cterm=none
+    hi ColorColumn ctermbg=23
+    hi CursorLine ctermbg=24 ctermfg=none cterm=none
     "hi SpecialKey ctermbg=253 ctermfg=248
     hi SpecialKey ctermfg=248
     hi VertSplit ctermbg=238 ctermfg=250
