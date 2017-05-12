@@ -18,8 +18,8 @@ export ZSH=~/oh-my-zsh
 # Look in ~/.oh-my-zsh/themes/
 # Optionally, if you set this to "random", it'll load a random theme each
 # time that oh-my-zsh is loaded.
-ZSH_THEME="agnoster"
-#ZSH_THEME="gentoo"
+#ZSH_THEME="agnoster"
+ZSH_THEME="frisk"
 #ZSH_THEME="jreese"
 #ZSH_THEME="maran"
 #ZSH_THEME="apegushin-maran"

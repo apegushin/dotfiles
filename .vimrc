@@ -87,9 +87,9 @@ if has("gui_running")
 else
     "colorscheme donbass
     "colorscheme DevC++
-    "colorscheme reliable
+    colorscheme reliable
     "colorscheme doriath
-    colorscheme eclipse
+    "colorscheme eclipse
     "let g:airline_theme='gruvbox'
     "colorscheme osx_like
     let g:airline_theme='sol'
@@ -308,12 +308,21 @@ if has("gui_running")
     "hi Search guibg=#CBE82A guifg=#4D4D4D
     "hi Normal guibg=#2D2D2D
 else
-    hi Normal ctermfg=250
-    hi ColorColumn ctermbg=66
-    hi CursorLine ctermbg=0 ctermfg=none cterm=none
+" light background schemes additional settings
+    hi Normal ctermfg=238 ctermbg=none
+    hi ColorColumn ctermbg=253
+    hi CursorLine ctermbg=253 ctermfg=none cterm=none
     hi Special ctermfg=13
     hi SpecialKey ctermfg=244
-    hi VertSplit ctermbg=none ctermfg=250
-    hi Search ctermbg=180 ctermfg=239
+    hi VertSplit ctermbg=238 ctermfg=255
+    "hi Search ctermbg=180 ctermfg=239
+" for dark backgrounds use the following settings:
+"    hi Normal ctermfg=250
+"    hi ColorColumn ctermbg=66
+"    hi CursorLine ctermbg=0 ctermfg=none cterm=none
+"    hi Special ctermfg=13
+"    hi SpecialKey ctermfg=244
+"    hi VertSplit ctermbg=none ctermfg=250
+"    hi Search ctermbg=180 ctermfg=239
 "    hi Normal ctermbg=none
 endif
