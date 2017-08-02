@@ -55,6 +55,9 @@ alias make1="make -j 1"
 alias svnup="svn up --ignore-externals"
 alias tempdiff="svn diff > tmp_svn_diff.diff; v tmp_svn_diff.diff; rm tmp_svn_diff.diff"
 
+# DuctTape by default goes to seattle server
+alias dt='dt --api-server ducttape-api.prod.sea1.west.isilon.com'
+
 # some of the missing git aliases
 #alias gfall=
 alias gpfap='git push -f ap'

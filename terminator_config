@@ -1,37 +1,22 @@
 [global_config]
   enabled_plugins = LaunchpadCodeURLHandler, APTURLHandler, LaunchpadBugURLHandler
-  title_transmit_fg_color = "#d9c283"
-  title_inactive_fg_color = "#6f6f6c"
-  suppress_multiple_term_dialog = True
-  title_receive_bg_color = "#09518b"
-  title_transmit_bg_color = "#839496"
-  title_receive_fg_color = "#a3a3a3"
   inactive_color_offset = 1.0
+  suppress_multiple_term_dialog = True
   title_inactive_bg_color = "#cab573"
+  title_inactive_fg_color = "#6f6f6c"
+  title_receive_bg_color = "#09518b"
+  title_receive_fg_color = "#a3a3a3"
+  title_transmit_bg_color = "#839496"
+  title_transmit_fg_color = "#d9c283"
 [keybindings]
-  cycle_prev = <Primary><Shift>p
-  go_up = <Alt>k
-  group_tab = VoidSymbol
-  go_down = <Alt>j
   cycle_next = <Primary><Shift>n
-  go_right = <Alt>l
-  go_left = <Alt>h
-[profiles]
-  [[default]]
-    foreground_color = "#000000"
-    palette = "#000000:#800000:#126812:#71712e:#000080:#800080:#286868:#c0c0c0:#808080:#ff0000:#128f12:#a8a831:#0000ff:#ff00ff:#1aa3a3:#ffffff"
-    background_image = None
-    background_darkness = 1.1
-    use_system_font = False
-    cursor_color = "#009bff"
-    cursor_blink = False
-    update_records = False
-    scrollbar_position = hidden
-    show_titlebar = False
-    font = Droid Sans Mono for Powerline 9
-    background_color = "#d0d0d0"
-    allow_bold = False
-    scrollback_infinite = True
+  cycle_prev = <Primary><Shift>p
+  go_down = None
+  go_left = None
+  go_right = None
+  go_up = None
+  group_tab = VoidSymbol
+  layout_launcher = None
 [layouts]
   [[default]]
     [[[child1]]]
@@ -43,3 +28,18 @@
       size = 1100, 1000
       type = Window
 [plugins]
+[profiles]
+  [[default]]
+    allow_bold = False
+    background_color = "#e7e7e7"
+    background_darkness = 1.0
+    background_image = None
+    cursor_blink = False
+    cursor_color = "#009bff"
+    font = DejaVu Sans Mono 10
+    foreground_color = "#000000"
+    palette = "#000000:#800000:#126812:#71712e:#000080:#800080:#286868:#c0c0c0:#808080:#ff0000:#128f12:#a8a831:#0000ff:#ff00ff:#1aa3a3:#ffffff"
+    scrollback_infinite = True
+    scrollbar_position = hidden
+    show_titlebar = False
+    use_system_font = False
