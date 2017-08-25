@@ -270,6 +270,8 @@ set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
 " buffer and Tagbar navigation
 let g:tagbar_compact = 1
 let g:tagbar_left = 1
+let g:tagbar_vertical = 0
+let g:tagbar_width = 28
 nnoremap <leader>g :TagbarOpen fj<CR>
 
 " 'quote' a word

@@ -34,7 +34,7 @@
     background_darkness = 1.1
     background_image = None
     cursor_color = "#009bff"
-    font = Ubuntu Mono derivative Powerline 10.7998046875
+    font = Monospace 13
     foreground_color = "#000000"
     palette = "#000000:#800000:#008000:#808000:#000080:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#cece56:#0000ff:#9d1e9d:#038c8c:#ffffff"
     scrollback_infinite = True
