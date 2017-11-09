@@ -82,18 +82,23 @@ if has("gui_running")
     "colorscheme seoul256-light
     "colorscheme colorzone
     "colorscheme google
-    let g:airline_theme='papercolor'
+    let g:airline_theme='sol'
     let g:airline_powerline_fonts = 1
 else
+    "colorscheme dusk
+    colorscheme ekvoli
     "colorscheme donbass
     "colorscheme DevC++
-    colorscheme reliable
+    "colorscheme morning
+    "colorscheme clarity
+    "colorscheme reliable
     "colorscheme doriath
     "colorscheme eclipse
     "let g:airline_theme='gruvbox'
     "colorscheme osx_like
-    let g:airline_theme='sol'
-    let g:airline_powerline_fonts = 0
+    let g:airline_theme='molokai'
+    "let g:airline_theme='sol'
+    "let g:airline_powerline_fonts = 0
 endif
 
 " highlight the active split/window
@@ -311,20 +316,20 @@ if has("gui_running")
     "hi Normal guibg=#2D2D2D
 else
 " light background schemes additional settings
-    hi Normal ctermfg=238 ctermbg=none
-    hi ColorColumn ctermbg=253
-    hi CursorLine ctermbg=253 ctermfg=none cterm=none
-    hi Special ctermfg=13
-    hi SpecialKey ctermfg=244
-    hi VertSplit ctermbg=238 ctermfg=255
+"   hi Normal ctermfg=238 ctermbg=none
+"   hi ColorColumn ctermbg=253
+"   hi CursorLine ctermbg=253 ctermfg=none cterm=none
+"   hi Special ctermfg=13
+"   hi SpecialKey ctermfg=244
+"   hi VertSplit ctermbg=238 ctermfg=255
     "hi Search ctermbg=180 ctermfg=239
 " for dark backgrounds use the following settings:
-"    hi Normal ctermfg=250
-"    hi ColorColumn ctermbg=66
-"    hi CursorLine ctermbg=0 ctermfg=none cterm=none
-"    hi Special ctermfg=13
-"    hi SpecialKey ctermfg=244
-"    hi VertSplit ctermbg=none ctermfg=250
-"    hi Search ctermbg=180 ctermfg=239
-"    hi Normal ctermbg=none
+    hi Normal ctermfg=250
+    hi ColorColumn ctermbg=60
+    hi CursorLine ctermbg=0 ctermfg=none cterm=none
+    hi Special ctermfg=13
+    hi SpecialKey ctermfg=244
+    hi VertSplit ctermbg=none ctermfg=250
+    hi Search ctermbg=180 ctermfg=239
+    hi Normal ctermbg=none
 endif
