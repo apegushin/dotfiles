@@ -34,6 +34,7 @@ alias f3='fg %3'
 
 # dev related aliases
 alias cs='cscope -Rbq'
+alias cpbuild='cp ~/src/svtest/build.sh .'
 
 # utility functions
 function mkcd {
@@ -48,7 +49,7 @@ function mkcd {
 
 # Development related aliases
 alias v="vim -O"
-alias gv="gvim -O"
+alias b="byobu"
 
 alias svnup="svn up --ignore-externals"
 alias tempdiff="svn diff > tmp_svn_diff.diff; v tmp_svn_diff.diff; rm tmp_svn_diff.diff"
@@ -68,6 +69,9 @@ alias rdtla='rdt vcluster list --all'
 alias rdtd='rdt vcluster delete'
 alias rdtda='rdt vcluster delete --all'
 
+alias dtl='sdtl && rdtl'
+alias dtda='sdtda && rdtda'
+
 # some of the missing git aliases
 #alias gfall=
 alias gpfap='git push -f ap'
@@ -78,6 +82,7 @@ alias gwtp='git worktree prune'
 alias gwtl='git worktree list'
 
 # git log graph with dates and branches
+alias glg="git log"
 alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
 
 alias -g FEF='find . -type f -name "*.o"; find . -type f -name "*.d"; find . -type f -name "*.a"'
