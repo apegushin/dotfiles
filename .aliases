@@ -28,6 +28,7 @@ alias tmn='tmux new -s'
 alias tml='tmux list-sessions'
 
 # switching between background processes
+alias j='jobs'
 alias f1='fg %1'
 alias f2='fg %2'
 alias f3='fg %3'
