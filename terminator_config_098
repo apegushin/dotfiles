@@ -1,7 +1,10 @@
 [global_config]
   enabled_plugins = LaunchpadCodeURLHandler, APTURLHandler, LaunchpadBugURLHandler
+  homogeneous_tabbar = False
   inactive_color_offset = 1.0
+  scroll_tabbar = True
   suppress_multiple_term_dialog = True
+  title_hide_sizetext = True
   title_inactive_bg_color = "#cab573"
   title_inactive_fg_color = "#6f6f6c"
   title_receive_bg_color = "#09518b"
@@ -11,12 +14,28 @@
 [keybindings]
   cycle_next = <Primary><Shift>n
   cycle_prev = <Primary><Shift>p
-  go_down = None
-  go_left = None
-  go_right = None
-  go_up = None
+  go_down = <Alt>j
+  go_left = <Alt>h
+  go_right = <Alt>l
+  go_up = <Alt>k
   group_tab = VoidSymbol
   layout_launcher = None
+  next_tab = <Alt>Right
+  page_down_half = <Alt>Page_Down
+  page_up_half = <Alt>Page_Up
+  prev_tab = <Alt>Left
+  split_horiz = <Super>h
+  split_vert = <Super>v
+  switch_to_tab_1 = <Alt>1
+  switch_to_tab_10 = <Alt>0
+  switch_to_tab_2 = <Alt>2
+  switch_to_tab_3 = <Alt>3
+  switch_to_tab_4 = <Alt>4
+  switch_to_tab_5 = <Alt>5
+  switch_to_tab_6 = <Alt>6
+  switch_to_tab_7 = <Alt>7
+  switch_to_tab_8 = <Alt>8
+  switch_to_tab_9 = <Alt>9
 [layouts]
   [[default]]
     [[[child1]]]
@@ -30,11 +49,11 @@
 [plugins]
 [profiles]
   [[default]]
-    background_color = "#eeeeee"
+    background_color = "#e3e3e3"
     background_darkness = 1.1
     background_image = None
     cursor_color = "#009bff"
-    font = Hack 13.2001953125
+    font = Noto Mono 13.2001953125
     foreground_color = "#000000"
     palette = "#000000:#800000:#008000:#808000:#000080:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#cece56:#0000ff:#9d1e9d:#038c8c:#ffffff"
     scrollback_infinite = True
@@ -44,11 +63,11 @@
     use_system_font = False
   [[dark bg]]
     allow_bold = False
-    background_color = "#4d5d64"
+    background_color = "#3b4d54"
     background_image = None
     copy_on_selection = True
     cursor_color = "#fafba7"
-    font = Hack 13.2001953125
+    font = Noto Mono 13.2001953125
     foreground_color = "#fbfff2"
     palette = "#3b3b3b:#e17d7d:#82c048:#d5be58:#467cc0:#b05fbd:#19c1c4:#e7e7e7:#9c9c9c:#f29a9a:#abe177:#f9f0a4:#a3c3e5:#c987c2:#87e8e8:#ffffff"
     scrollback_infinite = True
