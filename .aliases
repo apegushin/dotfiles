@@ -2,7 +2,7 @@
 
 # SSH to known machines
 # this is commented out due to ForwardX11Trusted gives out vim error.
-alias ssh='ssh -X'
+alias ssh='ssh -X -o TCPKeepAlive=yes'
 alias ssapws='ssh apegushin@apws.west.isilon.com'
 
 alias vpnconn='cd ~/emcvpn; sudo openconnect -b --csd-wrapper=./csd-fake.sh -s ./vpnc-script -u pegusa https://vpn-usa-west.emc.com/; cd -'
