@@ -1,1 +1,0 @@
-(define-package #("fzf" 0 1 (ex-index 2) 1 2 (ex-index 3) 2 3 (ex-index 4)) "20151129.633" "A front-end for fzf." '((emacs "24.4")) :url "https://github.com/bling/fzf.el" :keywords '("fzf" "fuzzy" "search"))

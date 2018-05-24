@@ -21,8 +21,7 @@ export ZSH=~/oh-my-zsh
 #ZSH_THEME="agnoster"
 #ZSH_THEME="frisk"
 #ZSH_THEME="jreese"
-#ZSH_THEME="maran"
-ZSH_THEME="apegushin-maran"
+ZSH_THEME="kphoen"
 
 # Uncomment the following line to disable bi-weekly auto-update checks.
 # DISABLE_AUTO_UPDATE="true"
