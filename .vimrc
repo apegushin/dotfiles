@@ -52,58 +52,21 @@ Plugin 'xolox/vim-colorscheme-switcher'
 Plugin 'xolox/vim-misc'
 Plugin 'morhetz/gruvbox'
 
-" these are all superseeded by the vim-colorschemes plugin above
-"Plugin 'therubymug/vim-pyte'
-"Plugin 'morhetz/gruvbox'
-"Plugin 'mkarmona/materialbox'
-"Plugin 'NLKNguyen/papercolor-theme'
-"Plugin 'kristijanhusak/vim-hybrid-material'
-"Plugin 'scwood/vim-hybrid'
-"Plugin 'daddye/soda.vim'
-"Plugin 'jonathanfilip/vim-lucius'
-"Plugin 'reedes/vim-colors-pencil'
-
 call vundle#end()
 filetype plugin on
 filetype plugin indent on
 
-" favorite schemes are: gruvbox, codeschool, lucius, soda, kalisi
-" biogoo, blueshift, cascadia, colorsbox-faff, hybrid-light, ironman
-" kaltex, kalt, lightning, louver, moria, osx_like, simpleandfriendly
-" simplon
 if has("gui_running")
     set guioptions-=m  "remove menu bar
     set guioptions-=T  "remove toolbar
     set guioptions-=r  "remove right-hand scroll bar
     set guioptions-=L  "remove left-hand scroll bar
     set guifont=Droid\ Sans\ Mono\ for\ Powerline\ 9
-    "set guifont=DejaVu\ Sans\ Mono\ for\ Powerline\ 9
-    colorscheme donbass
-    "colorscheme seoul256-light
-    "colorscheme colorzone
-    "colorscheme google
+    colorscheme morning
     let g:airline_theme='sol'
     let g:airline_powerline_fonts = 1
 else
-    " Nice liht theme
-    "colorscheme reliable
     colorscheme morning
-    "colorscheme herokudoc
-    "colorscheme manxome
-
-    " Nice dark theme
-    "colorscheme ekvoli
-
-    "colorscheme dusk
-    "colorscheme donbass
-    "colorscheme DevC++
-    "colorscheme morning
-    "colorscheme clarity
-    "colorscheme doriath
-    "colorscheme eclipse
-    "let g:airline_theme='gruvbox'
-    "colorscheme osx_like
-    "let g:airline_theme='molokai'
     let g:airline_theme='sol'
     "let g:airline_powerline_fonts = 0
 endif
@@ -122,6 +85,7 @@ augroup StatTypesHighlight
 	au BufRead,BufNewFile *.stat setfiletype cpp
 	au BufRead,BufNewFile *.types setfiletype cpp
 augroup END
+
 " general settings
 set nobackup
 set nocompatible
@@ -139,8 +103,6 @@ set gdefault
 " ignore case during search, but not if one of the letters is upper case
 set ignorecase
 set smartcase
-
-"set mouse=a
 
 " highlight all strings that match search pattern
 set hlsearch
@@ -227,13 +189,6 @@ map <C-l> <C-w>l
 " break a line by hitting K in normal mode.
 nnoremap K i<CR><Esc>
 
-" Moving around
-nnoremap <silent> <F2> :tabnew<CR>
-nnoremap <silent> <F3> :tabprevious<CR>
-nnoremap <silent> <F5> :tabnext<CR>
-nnoremap <silent> <F8> :bp<CR>
-nnoremap <silent> <F9> :bn<CR>
-
 " Show tabs and trailing whitespace.
 set list
 set listchars=tab:»\ ,extends:#,nbsp:.
@@ -274,9 +229,6 @@ nmap <leader>b :Bdelete<CR>
 
 nnoremap <leader>ic i/*  */<ESC>hhi
 
-" add cscope db
-nmap <leader>cs :cs add cscope.out<CR>
-
 set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
 
 " buffer and Tagbar navigation
@@ -316,11 +268,8 @@ au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
 
 if has("gui_running")
     hi ColorColumn guibg=#DADADA
-    "hi SpecialKey guibg=#DADADA guifg=#A8A8A8
     hi VertSplit guibg=#B0B0B0 guifg=#333333
     hi CursorLine guibg=#FFFFD7
-    "hi Search guibg=#CBE82A guifg=#4D4D4D
-    "hi Normal guibg=#2D2D2D
 else
 " light background schemes additional settings
     hi Normal ctermfg=238 ctermbg=none
@@ -330,10 +279,10 @@ else
     hi SpecialKey ctermfg=244
     hi VertSplit ctermbg=238 ctermfg=255
     hi Search ctermbg=180 ctermfg=239
-" for dark backgrounds use the following settings:
+" dark backgrounds use the following settings:
 "   hi Normal ctermfg=250
-   "hi ColorColumn ctermbg=239
-   "hi CursorLine ctermbg=0 ctermfg=none cterm=none
+"   hi ColorColumn ctermbg=239
+"   hi CursorLine ctermbg=0 ctermfg=none cterm=none
 "   hi Special ctermfg=13
 "   hi SpecialKey ctermfg=244
 "   hi VertSplit ctermbg=none ctermfg=250
