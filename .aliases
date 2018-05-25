@@ -7,22 +7,6 @@ alias ssapws='ssh apegushin@apws.west.isilon.com'
 
 alias vpnconn='cd ~/emcvpn; sudo openconnect -b --csd-wrapper=./csd-fake.sh -s ./vpnc-script -u pegusa https://vpn-usa-west.emc.com/; cd -'
 
-alias engrds='remmina -c ~/.remmina/eng-rds.remmina'
-
-# screen utility aliases
-alias screen='screen -h 10000'
-alias screen='screen -T screen-256color'
-alias scn='screen -S'
-alias scr='screen -r'
-alias scl='screen -ls'
-alias scrd='screen -rd'
-alias scrx='screen -rx'
-
-# tmux stuff
-alias tma='tmux a -t'
-alias tmn='tmux new -s'
-alias tml='tmux list-sessions'
-
 # switching between background processes
 alias j='jobs'
 alias f1='fg %1'
@@ -47,9 +31,6 @@ alias cpbuild='cp ~/src/svtest/build.sh .'
 
 alias v="vim -O"
 alias b="byobu"
-
-alias svnup="svn up --ignore-externals"
-alias tempdiff="svn diff > tmp_svn_diff.diff; v tmp_svn_diff.diff; rm tmp_svn_diff.diff"
 
 # DuctTape by default goes to seattle server
 alias sdt='dt --api-server ducttape-api.prod.sea1.west.isilon.com'
@@ -91,15 +72,6 @@ alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold 
 
 alias -g FEF='find . -type f -name "*.o"; find . -type f -name "*.d"; find . -type f -name "*.a"'
 alias -g SV='~/src/statview'
-alias -g SVM='~/src/statview/main'
-alias -g SVMv='~/src/statview/main; v'
 alias -g SG='~/src/statgen'
-alias -g SGM='~/src/statgen/main'
-alias -g SGMv='~/src/statgen/main; v'
 alias -g O='~/src/onefs'
-alias -g OM='~/src/onefs/main'
-alias -g OMv='~/src/onefs/main; v'
 alias -g DF='~/dotfiles'
-alias -g DFv='~/dotfiles; v'
-alias -g N='~/notes'
-alias -g Nv='~/notes; v'
