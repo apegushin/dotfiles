@@ -6,7 +6,7 @@
 sudo apt update
 
 # essentials
-sudo apt install zsh git tmux byobu htop vim terminator openconnect weechat curl nfs-kernel-server ssh
+sudo apt install zsh git tmux byobu htop vim terminator openconnect weechat curl nfs-kernel-server ssh ranger
 
 # rdp
 sudo apt install remmina remmina-common remmina-plugin-rdp
