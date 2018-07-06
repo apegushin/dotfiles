@@ -70,7 +70,9 @@ else
     "colorscheme rdark-terminal
     colorscheme Red
     "colorscheme refactor
-    let g:airline_theme='sol'
+    let g:airline_theme='angr'
+    "let g:airline_theme='biogoo'
+    "let g:airline_theme='sol'
     "let g:airline_powerline_fonts = 0
 endif
 
@@ -285,10 +287,10 @@ else
 " dark backgrounds use the following settings:
    "hi Normal ctermfg=250
    hi ColorColumn ctermbg=239
-   hi CursorLine ctermbg=0 ctermfg=none cterm=none
+   hi CursorLine ctermbg=242 ctermfg=none cterm=none
    hi Special ctermfg=13
    hi SpecialKey ctermfg=244
-   hi VertSplit ctermbg=none ctermfg=250
+   hi VertSplit ctermbg=7 ctermfg=239
    hi Search ctermbg=180 ctermfg=239
    "hi Normal ctermbg=none
 endif
