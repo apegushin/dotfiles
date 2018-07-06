@@ -66,7 +66,10 @@ if has("gui_running")
     let g:airline_theme='sol'
     let g:airline_powerline_fonts = 1
 else
-    colorscheme morning
+    "colorscheme morning
+    "colorscheme rdark-terminal
+    colorscheme Red
+    "colorscheme refactor
     let g:airline_theme='sol'
     "let g:airline_powerline_fonts = 0
 endif
@@ -272,20 +275,20 @@ if has("gui_running")
     hi CursorLine guibg=#FFFFD7
 else
 " light background schemes additional settings
-    hi Normal ctermfg=238 ctermbg=none
-    hi ColorColumn ctermbg=253
-    hi CursorLine ctermbg=253 ctermfg=none cterm=none
-    hi Special ctermfg=13
-    hi SpecialKey ctermfg=244
-    hi VertSplit ctermbg=238 ctermfg=255
-    hi Search ctermbg=180 ctermfg=239
+"    hi Normal ctermfg=238 ctermbg=none
+"    hi ColorColumn ctermbg=253
+"    hi CursorLine ctermbg=253 ctermfg=none cterm=none
+"    hi Special ctermfg=13
+"    hi SpecialKey ctermfg=244
+"    hi VertSplit ctermbg=238 ctermfg=255
+"    hi Search ctermbg=180 ctermfg=239
 " dark backgrounds use the following settings:
-"   hi Normal ctermfg=250
-"   hi ColorColumn ctermbg=239
-"   hi CursorLine ctermbg=0 ctermfg=none cterm=none
-"   hi Special ctermfg=13
-"   hi SpecialKey ctermfg=244
-"   hi VertSplit ctermbg=none ctermfg=250
-"   hi Search ctermbg=180 ctermfg=239
-"   hi Normal ctermbg=none
+   "hi Normal ctermfg=250
+   hi ColorColumn ctermbg=239
+   hi CursorLine ctermbg=0 ctermfg=none cterm=none
+   hi Special ctermfg=13
+   hi SpecialKey ctermfg=244
+   hi VertSplit ctermbg=none ctermfg=250
+   hi Search ctermbg=180 ctermfg=239
+   "hi Normal ctermbg=none
 endif

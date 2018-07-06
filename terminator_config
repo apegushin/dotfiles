@@ -62,28 +62,23 @@
 [profiles]
   [[default]]
     allow_bold = False
-    background_color = "#e3e3e3"
-    background_darkness = 1.1
-    background_image = None
+    background_color = "#eeeeec"
+    background_darkness = 1.0
     cursor_color = "#009bff"
-    font = Ubuntu Mono 10.2001953125
+    font = Noto Mono 13
     foreground_color = "#000000"
     palette = "#000000:#800000:#008000:#808000:#000080:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#cece56:#0000ff:#9d1e9d:#038c8c:#ffffff"
     scrollback_infinite = True
     scrollbar_position = hidden
     show_titlebar = False
-    update_records = False
-    use_system_font = False
   [[dark bg]]
     allow_bold = False
-    background_color = "#3b4d54"
-    background_image = None
+    background_color = "#4f514d"
     copy_on_selection = True
     cursor_color = "#fafba7"
     font = Noto Mono 13.2001953125
     foreground_color = "#fbfff2"
-    palette = "#3b3b3b:#e17d7d:#82c048:#d5be58:#467cc0:#b05fbd:#19c1c4:#e7e7e7:#9c9c9c:#f29a9a:#abe177:#f9f0a4:#a3c3e5:#c987c2:#87e8e8:#ffffff"
+    palette = "#2c3032:#e17d7d:#82c048:#d5be58:#467cc0:#b05fbd:#19c1c4:#e7e7e7:#9c9c9c:#f29a9a:#abe177:#f9f0a4:#a3c3e5:#c987c2:#87e8e8:#ffffff"
     scrollback_infinite = True
     scrollbar_position = hidden
     show_titlebar = False
-    use_system_font = False

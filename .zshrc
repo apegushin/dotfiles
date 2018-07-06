@@ -23,8 +23,13 @@ export ZSH=~/oh-my-zsh
 #ZSH_THEME="frisk"
 #ZSH_THEME="jreese"
 #ZSH_THEME="zhann"
-ZSH_THEME="dieter"
 #ZSH_THEME="bureau"
+
+ZSH_THEME="afowler"
+
+
+# simple nice for light background
+#ZSH_THEME="dieter"
 
 # Uncomment the following line to disable bi-weekly auto-update checks.
 # DISABLE_AUTO_UPDATE="true"
