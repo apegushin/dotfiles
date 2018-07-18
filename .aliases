@@ -32,6 +32,10 @@ alias cpbuild='cp ~/src/svtest/build.sh .'
 alias v="vim -O"
 alias b="byobu"
 
+alias t="tmux"
+alias tls="tmux ls"
+alias ta="tmux attach"
+
 # DuctTape by default goes to seattle server
 alias sdt='dt --api-server ducttape-api.prod.sea1.west.isilon.com'
 alias sdtc='sdt vcluster create'
@@ -57,7 +61,6 @@ alias dtl='sdtl && rdtl'
 alias dtda='sdtda && rdtda'
 
 # some of the missing git aliases
-#alias gfall=
 alias gpfap='git push -f ap'
 alias gsh='git show'
 alias gbvv='git branch -vv'

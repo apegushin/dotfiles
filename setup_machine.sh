@@ -6,7 +6,7 @@
 sudo apt update
 
 # essentials
-sudo apt install zsh git tmux byobu htop vim terminator openconnect weechat curl nfs-kernel-server ssh ranger
+sudo apt install zsh git tmux xclip htop vim terminator openconnect weechat curl nfs-kernel-server ssh ranger
 
 # rdp
 sudo apt install remmina remmina-common remmina-plugin-rdp
@@ -61,7 +61,7 @@ then
 fi
 ln -s ~/dotfiles/.Xdefaults .Xdefaults
 
-# tmux for byobu
+# tmux
 if [ -e .tmux.conf ]
 then
 	mv .tmux.conf .tmux.conf.orig
@@ -69,11 +69,11 @@ fi
 ln -s ~/dotfiles/.tmux.conf .tmux.conf
 
 # byobu-tmux keybindings
-if [ -e .byobu/keybindings.tmux ]
-then
-	mv .byobu/keybindings.tmux .byobu/keybindings.tmux.orig
-fi
-ln -s ~/dotfiles/keybindings.tmux .byobu/keybindings.tmux
+#if [ -e .byobu/keybindings.tmux ]
+#then
+#	mv .byobu/keybindings.tmux .byobu/keybindings.tmux.orig
+#fi
+#ln -s ~/dotfiles/keybindings.tmux .byobu/keybindings.tmux
 
 # vimrc and vim
 if [ -e .vimrc ]

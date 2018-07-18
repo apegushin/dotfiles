@@ -65,10 +65,11 @@
     audible_bell = True
     background_color = "#eeeeec"
     background_darkness = 1.0
+    copy_on_selection = True
     cursor_color = "#009bff"
     font = Noto Mono 13
     foreground_color = "#000000"
-    palette = "#000000:#800000:#008000:#808000:#3465a4:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#cece56:#729fcf:#9d1e9d:#038c8c:#ffffff"
+    palette = "#000000:#800000:#008000:#808000:#204a87:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#c4a000:#3465a4:#9d1e9d:#038c8c:#ffffff"
     scrollback_infinite = True
     scrollbar_position = hidden
     show_titlebar = False

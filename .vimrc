@@ -33,6 +33,7 @@ call vundle#begin()
 
 Plugin 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
+Plugin 'christoomey/vim-tmux-navigator'
 Plugin 'vim-airline/vim-airline'
 Plugin 'vim-airline/vim-airline-themes'
 Plugin 'octol/vim-cpp-enhanced-highlight'
@@ -67,9 +68,9 @@ if has("gui_running")
     let g:airline_powerline_fonts = 1
 else
     "colorscheme morning
-    "colorscheme rdark-terminal
-    colorscheme Red
+    "colorscheme Red
     "colorscheme refactor
+    colorscheme reliable
     let g:airline_theme='angr'
     "let g:airline_theme='biogoo'
     "let g:airline_theme='sol'
@@ -84,6 +85,9 @@ augroup BgHighlight
     autocmd WinLeave * set nocursorline
     autocmd WinLeave * set cc=0
 augroup END
+
+" for when there are no splits - just show the 80 column
+set cc=80
 
 " highlight system.types/stat files as C-files
 augroup StatTypesHighlight
@@ -116,10 +120,6 @@ set incsearch
 
 " make quickfix window occupy the whole width
 au FileType qf wincmd K
-
-" to search without wrapping
-" set nowrapscan
-set cc=80
 
 " autosave on :make, etc.
 set autowrite
@@ -215,8 +215,6 @@ nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
 nnoremap <leader>c :copen 6<CR>
 nnoremap <leader>C :cclose<CR>
-nnoremap <leader><TAB> <C-w><C-w>
-nnoremap <leader>y :cd %:p:h<CR>
 
 nnoremap <leader><Up> <C-w>-
 nnoremap <leader><Down> <C-w>+
@@ -224,7 +222,6 @@ nnoremap <leader><Left> <C-w><
 nnoremap <leader><Right> <C-w>>
 nnoremap <leader>= <C-w>=
 
-nnoremap <leader><Tab> :bn<CR>
 nnoremap <leader>ls :set cc=80<CR>
 
 nmap <leader>o :Explore<CR>
@@ -232,7 +229,15 @@ nmap <leader>so :Se.<CR>
 nmap <leader>vo :Vex.<CR>
 nmap <leader>b :Bdelete<CR>
 
-nnoremap <leader>ic i/*  */<ESC>hhi
+nnoremap <leader>icc i/*  */<ESC>hhi
+nnoremap <leader>ic iclass  {<CR>public:<CR><CR>};<ESC>kkxkelli
+nnoremap <leader>it itemplate<typename T><CR>class  {<CR>public:<CR><CR>};<ESC>kkxkelli
+nnoremap <leader>i" i#include ""<ESC>i
+nnoremap <leader>ii i#include <><ESC>i
+nnoremap <leader>is i#include <string><CR>
+nnoremap <leader>im i#include <map><CR>
+nnoremap <leader>iv i#include <vector><CR>
+nnoremap <leader>iio i#include <iostream><CR>
 
 set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
 
@@ -277,20 +282,20 @@ if has("gui_running")
     hi CursorLine guibg=#FFFFD7
 else
 " light background schemes additional settings
-"    hi Normal ctermfg=238 ctermbg=none
-"    hi ColorColumn ctermbg=253
-"    hi CursorLine ctermbg=253 ctermfg=none cterm=none
-"    hi Special ctermfg=13
-"    hi SpecialKey ctermfg=244
-"    hi VertSplit ctermbg=238 ctermfg=255
-"    hi Search ctermbg=180 ctermfg=239
+    hi Normal ctermfg=238 ctermbg=none
+    hi ColorColumn ctermbg=253
+    hi CursorLine ctermbg=253 ctermfg=none cterm=none
+    hi Special ctermfg=13
+    hi SpecialKey ctermfg=244
+    hi VertSplit ctermbg=238 ctermfg=255
+    hi Search ctermbg=180 ctermfg=239
 " dark backgrounds use the following settings:
    "hi Normal ctermfg=250
-   hi ColorColumn ctermbg=239
-   hi CursorLine ctermbg=242 ctermfg=none cterm=none
-   hi Special ctermfg=13
-   hi SpecialKey ctermfg=244
-   hi VertSplit ctermbg=7 ctermfg=239
-   hi Search ctermbg=180 ctermfg=239
+"   hi ColorColumn ctermbg=239
+"   hi CursorLine ctermbg=242 ctermfg=none cterm=none
+"   hi Special ctermfg=13
+"   hi SpecialKey ctermfg=244
+"   hi VertSplit ctermbg=7 ctermfg=239
+"   hi Search ctermbg=180 ctermfg=239
    "hi Normal ctermbg=none
 endif
