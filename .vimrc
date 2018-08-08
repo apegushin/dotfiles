@@ -23,6 +23,8 @@ set tabstop=8
 
 set cursorline
 
+set mouse=a
+
 syntax on
 syntax enable
 
@@ -52,6 +54,7 @@ Plugin 'scrooloose/nerdcommenter'
 Plugin 'xolox/vim-colorscheme-switcher'
 Plugin 'xolox/vim-misc'
 Plugin 'morhetz/gruvbox'
+Plugin 'vimwiki/vimwiki'
 
 call vundle#end()
 filetype plugin on
@@ -138,14 +141,18 @@ set nohidden
 
 set backspace=indent,eol,start
 
+" vimwiki settings - markdown and ~/notes for the path
+let g:vimwiki_list = [{'path': '~/notes/',
+                     \ 'syntax': 'markdown', 'ext': '.md'}]
+
 " key bindings
-nnoremap <c-t> :FZF<CR>
-nnoremap <c-b> :CtrlPBuffer<CR>
+nnoremap <c-t> :Files<CR>
+nnoremap <c-b> :Buffers<CR>
 
 inoremap jj <ESC>
 
 " NERDtree options
-map <F8> <Esc>:NERDTree<CR><Esc>
+let NERDTreeWinSize = 28
 let NERDTreeIgnore = ['\.o$', '\.d$']
 
 " netrw hide .d and .o files from the explorer
@@ -207,6 +214,8 @@ map <silent> \ :let @/=""<cr>
 
 " Leader related convinience shortcuts
 let mapleader=" "
+
+" common leader usages: window splits, sizes, etc.
 nnoremap <leader>a :Ag 
 nnoremap <leader>f :file<CR>
 nnoremap <leader>l /\%>80v.\+<CR>
@@ -215,6 +224,14 @@ nnoremap <leader>v :vsplit<CR>
 nnoremap <leader>s :split<CR>
 nnoremap <leader>c :copen 6<CR>
 nnoremap <leader>C :cclose<CR>
+nnoremap <leader>n :set number! relativenumber!<CR>
+nnoremap <leader>N :NERDTreeToggle<CR>
+nnoremap <leader>g :TagbarOpen fj<CR>
+
+nnoremap <leader>o :Explore<CR>
+nnoremap <leader>so :Se.<CR>
+nnoremap <leader>vo :Vex.<CR>
+nnoremap <leader>b :Bdelete<CR>
 
 nnoremap <leader><Up> <C-w>-
 nnoremap <leader><Down> <C-w>+
@@ -222,12 +239,16 @@ nnoremap <leader><Left> <C-w><
 nnoremap <leader><Right> <C-w>>
 nnoremap <leader>= <C-w>=
 
-nnoremap <leader>ls :set cc=80<CR>
+" remove trailing whitespaces with leader+rw
+nnoremap <silent> <leader>rw :let _s=@/<Bar>:%s/\s\+$//e<Bar>:let @/=_s<Bar>:nohl<CR>
 
-nmap <leader>o :Explore<CR>
-nmap <leader>so :Se.<CR>
-nmap <leader>vo :Vex.<CR>
-nmap <leader>b :Bdelete<CR>
+" git/fugitive related bindings
+nnoremap <leader>gs :Gstatus<CR>
+nnoremap <leader>gd :Gdiff<CR>
+
+" Open my vimrc file to quickly edit it
+nnoremap <silent> <leader>ev :e $MYVIMRC<CR>
+nnoremap <silent> <leader>sv :source $MYVIMRC<CR>
 
 nnoremap <leader>icc i/*  */<ESC>hhi
 nnoremap <leader>ic iclass  {<CR>public:<CR><CR>};<ESC>kkxkelli
@@ -243,22 +264,14 @@ set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
 
 " buffer and Tagbar navigation
 let g:tagbar_compact = 1
-let g:tagbar_left = 1
+let g:tagbar_right = 1
 let g:tagbar_vertical = 0
 let g:tagbar_width = 28
-nnoremap <leader>g :TagbarOpen fj<CR>
 
 " 'quote' a word
 nnoremap '' :silent! normal mpea'<Esc>bi'<Esc>`pl<Esc><Esc>
 " double "quote" a word
 nnoremap "" :silent! normal mpea"<Esc>bi"<Esc>`pl<Esc><Esc>
-
-" Open my vimrc file to quickly edit it
-nnoremap <silent> <leader>ev :e $MYVIMRC<CR>
-nnoremap <silent> <leader>m :source $MYVIMRC<CR>
-
-" remove trailing whitespaces with leader+rw
-nnoremap <silent> <leader>rw :let _s=@/<Bar>:%s/\s\+$//e<Bar>:let @/=_s<Bar>:nohl<CR>
 
 " Cool tab completion stuff
 set wildmenu
