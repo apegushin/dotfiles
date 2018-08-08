@@ -285,7 +285,7 @@ else
 " light background schemes additional settings
     hi Normal ctermfg=238 ctermbg=none
     hi ColorColumn ctermbg=187
-    hi CursorLine ctermbg=253 ctermfg=none cterm=none
+    hi CursorLine ctermbg=230 ctermfg=none cterm=none
     hi Special ctermfg=13
     hi SpecialKey ctermfg=244
     hi VertSplit ctermbg=238 ctermfg=230
