@@ -63,13 +63,13 @@
   [[default]]
     allow_bold = False
     audible_bell = True
-    background_color = "#eeeeec"
+    background_color = "#f9f5d7"
     background_darkness = 1.0
     copy_on_selection = True
-    cursor_color = "#009bff"
+    cursor_color = "#fbf1c7"
     font = Noto Mono 13
-    foreground_color = "#000000"
-    palette = "#000000:#800000:#008000:#808000:#204a87:#791779:#165858:#c0c0c0:#808080:#ff0000:#04b504:#c4a000:#3465a4:#9d1e9d:#038c8c:#ffffff"
+    foreground_color = "#3c3836"
+    palette = "#fbf1c7:#cc241d:#98971a:#d79921:#458588:#b16286:#689d6a:#7c6f64:#928374:#9d0006:#79740e:#b57614:#076678:#8f3f71:#427b58:#3c3836"
     scrollback_infinite = True
     scrollbar_position = hidden
     show_titlebar = False

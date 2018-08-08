@@ -42,14 +42,12 @@ Plugin 'octol/vim-cpp-enhanced-highlight'
 Plugin 'majutsushi/tagbar.git'
 Plugin 'moll/vim-bbye'
 Plugin 'tpope/vim-fugitive'
-Plugin 'ctrlpvim/ctrlp.vim'
 Plugin 'junegunn/fzf'
 Plugin 'junegunn/fzf.vim'
 Plugin 'rking/ag.vim'
 Plugin 'tpope/vim-surround'
 Plugin 'tpope/vim-repeat'
 Plugin 'flazz/vim-colorschemes'
-Plugin 'scrooloose/nerdcommenter'
 Plugin 'xolox/vim-colorscheme-switcher'
 Plugin 'xolox/vim-misc'
 Plugin 'morhetz/gruvbox'
@@ -111,6 +109,7 @@ set ruler
 
 " global is the default for replace
 set gdefault
+
 " ignore case during search, but not if one of the letters is upper case
 set ignorecase
 set smartcase
@@ -131,12 +130,6 @@ set nowrap
 
 " when closing tab, remove the buffer
 set nohidden
-
-" line numbers
-"set number
-"set relativenumber
-"set nonumber
-"set norelativenumber
 
 set backspace=indent,eol,start
 
@@ -179,10 +172,6 @@ let g:airline#extensions#tabline#left_sep = ' '
 let g:airline#extensions#tabline#left_alt_sep = '|'
 " don't want a function name at expense of a git branch or filename
 let g:airline#extensions#tagbar#enabled = 0
-
-" ctrlp extension settings
-let g:ctrlp_match_window = 'bottom,order:btt,min:3,max:30,results:50'
-let g:ctrlp_switch_buffer = 0
 
 " Save/save and close buffer/save and close vim shortcuts
 noremap <C-s> :update<CR>
