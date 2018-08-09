@@ -36,8 +36,6 @@ call vundle#begin()
 Plugin 'gmarik/Vundle.vim'
 Plugin 'scrooloose/nerdtree'
 Plugin 'christoomey/vim-tmux-navigator'
-Plugin 'vim-airline/vim-airline'
-Plugin 'vim-airline/vim-airline-themes'
 Plugin 'octol/vim-cpp-enhanced-highlight'
 Plugin 'majutsushi/tagbar.git'
 Plugin 'moll/vim-bbye'
@@ -47,11 +45,13 @@ Plugin 'junegunn/fzf.vim'
 Plugin 'rking/ag.vim'
 Plugin 'tpope/vim-surround'
 Plugin 'tpope/vim-repeat'
-Plugin 'flazz/vim-colorschemes'
-Plugin 'xolox/vim-colorscheme-switcher'
 Plugin 'xolox/vim-misc'
+Plugin 'flazz/vim-colorschemes'
 Plugin 'morhetz/gruvbox'
 Plugin 'vimwiki/vimwiki'
+Plugin 'vim-airline/vim-airline'
+Plugin 'vim-airline/vim-airline-themes'
+"Plugin 'xolox/vim-colorscheme-switcher'
 
 call vundle#end()
 filetype plugin on
@@ -67,14 +67,8 @@ if has("gui_running")
     let g:airline_theme='sol'
     let g:airline_powerline_fonts = 1
 else
-    "colorscheme morning
-    "colorscheme Red
-    "colorscheme refactor
     colorscheme reliable
-    let g:airline_theme='angr'
-    "let g:airline_theme='biogoo'
-    "let g:airline_theme='sol'
-    "let g:airline_powerline_fonts = 0
+    let g:airline_theme='molokai'
 endif
 
 " highlight the active split/window
@@ -284,12 +278,13 @@ if has("gui_running")
 else
 " light background schemes additional settings
     hi Normal ctermfg=238 ctermbg=none
-    hi ColorColumn ctermbg=187
+    hi ColorColumn ctermbg=186
     hi CursorLine ctermbg=230 ctermfg=none cterm=none
     hi Special ctermfg=13
     hi SpecialKey ctermfg=244
     hi VertSplit ctermbg=238 ctermfg=230
-    hi Search ctermbg=180 ctermfg=239
+    hi Search ctermbg=150 ctermfg=239
+    hi Visual ctermbg=148
 " dark backgrounds use the following settings:
    "hi Normal ctermfg=250
 "   hi ColorColumn ctermbg=239
