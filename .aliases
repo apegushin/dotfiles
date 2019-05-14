@@ -47,4 +47,5 @@ alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold 
 
 alias -g FEF='find . -type f -name "*.o"; find . -type f -name "*.d"; find . -type f -name "*.a"'
 alias -g S='~/src'
+alias -g C='/mnt/c'
 alias -g DF='~/dotfiles'
