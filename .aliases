@@ -3,9 +3,7 @@
 # SSH to known machines
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
-alias ssapws='ssh apegushin@apws.west.isilon.com'
-
-alias vpnconn='cd ~/emcvpn; sudo openconnect -b --csd-wrapper=./csd-fake.sh -s ./vpnc-script -u pegusa https://vpn-usa-west.emc.com/; cd -'
+alias ssca='ssh anpegush@cacarden-linux-01.guest.corp.microsoft.com'
 
 # switching between background processes
 alias j='jobs'
@@ -27,38 +25,12 @@ function mkcd {
 # Development related aliases
 alias cs='cscope -Rbq'
 
-alias cpbuild='cp ~/src/svtest/build.sh .'
-
 alias v="vim -O"
 alias b="byobu"
 
 alias t="tmux"
 alias tls="tmux ls"
 alias ta="tmux attach"
-
-# DuctTape by default goes to seattle server
-alias sdt='dt --api-server ducttape-api.prod.sea1.west.isilon.com'
-alias sdtc='sdt vcluster create'
-alias sdtc1b='sdt vcluster create --mem-size 8192 --num-cpus 6 --num-nodes 1 --name '
-alias sdtc1w='sdt vcluster create --mem-size 4096 --num-cpus 2 --num-nodes 1 --name '
-alias sdtc3w='sdt vcluster create --mem-size 4096 --num-cpus 2 --num-nodes 3 --name '
-alias sdtl='sdt vcluster list'
-alias sdtla='sdt vcluster list --all'
-alias sdtd='sdt vcluster delete'
-alias sdtda='sdt vcluster delete --all'
-
-alias rdt='dt --api-server ducttape-api.prod.rdu1.west.isilon.com'
-alias rdtc='rdt vcluster create'
-alias rdtc1b='rdt vcluster create --mem-size 8192 --num-cpus 6 --num-nodes 1 --name '
-alias rdtc1w='rdt vcluster create --mem-size 4096 --num-cpus 2 --num-nodes 1 --name '
-alias rdtc3w='rdt vcluster create --mem-size 4096 --num-cpus 2 --num-nodes 3 --name '
-alias rdtl='rdt vcluster list'
-alias rdtla='rdt vcluster list --all'
-alias rdtd='rdt vcluster delete'
-alias rdtda='rdt vcluster delete --all'
-
-alias dtl='sdtl && rdtl'
-alias dtda='sdtda && rdtda'
 
 # some of the missing git aliases
 alias gpfap='git push -f ap'
@@ -74,7 +46,5 @@ alias glg="git log"
 alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
 
 alias -g FEF='find . -type f -name "*.o"; find . -type f -name "*.d"; find . -type f -name "*.a"'
-alias -g SV='~/src/statview'
-alias -g SG='~/src/statgen'
-alias -g O='~/src/onefs'
+alias -g S='~/src'
 alias -g DF='~/dotfiles'
