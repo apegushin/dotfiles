@@ -3,7 +3,8 @@
 # SSH to known machines
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
-alias ssca='ssh anpegush@cacarden-linux-01.guest.corp.microsoft.com'
+alias csi='cat ~/.ssh/id_rsa.pub'
+
 
 # switching between background processes
 alias j='jobs'
