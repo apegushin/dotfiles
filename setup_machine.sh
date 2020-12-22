@@ -105,6 +105,17 @@ fi
 ln -s ~/dotfiles/.fonts ~/.fonts
 fc-cache -fv
 
+# install neovim 0.55 version from pre-built package (unless available in package manager)
+ln -s ~/dotfiles/nvim ~/.config/nvim
+
+# after installing VS Code run:
+ln -s ~/dotfiles/vscode_settings.json ~/.config/Code/User/settings.json
+ln -s ~/dotfiles/vscode_keybindings.json ~/.config/Code/User/keybindings.json
+
+VS Code list of extensions:
+
+
+
 # graphics drivers
 # first install hardinfo sw to learn what you have in the box
 sudo apt-get install hardinfo

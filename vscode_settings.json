@@ -1,0 +1,81 @@
+{
+    "workbench.colorTheme": "Default Light+",
+    "editor.fontFamily": "Noto Mono",
+    "editor.fontSize": 12,
+    "terminal.integrated.fontFamily": "Noto Mono",
+    "terminal.integrated.fontSize": 13,
+    "vscode-neovim.highlightGroups.highlights": {
+        "Directory": "vim",
+        "IncSearch": {
+            "backgroundColor": "theme.editor.findMatchBackground",
+            "borderColor": "theme.editor.findMatchBorder"
+        },
+        "Search": {
+            "backgroundColor": "theme.editor.findMatchHighlightBackground",
+            "borderColor": "theme.editor.findMatchHighlightBorder"
+        },
+        "Visual": {
+            "backgroundColor": "theme.editor.selectionBackground"
+        },
+        "Conceal": "vim",
+        "Substitute": "vim"
+    },
+    "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
+    "editor.renderWhitespace": "all",
+    "vscode-neovim.neovimInitVimPaths.linux": "~/.config/nvim/init.vim",
+    "vscode-neovim.textDecorationsAtTop": true,
+    "window.menuBarVisibility": "toggle",
+    "workbench.activityBar.visible": true,
+    "vssolution.showMode": "explorer",
+    "vssolution.solutionExplorerIcons": "current-theme",
+    "vssolution.altSolutionFolders": [
+        "src/SquallProviders",
+        "src"
+    ],
+    "workbench.iconTheme": "vs-seti",
+    "editor.tokenColorCustomizations": {
+        "[Default Light+]": {
+            "comments": "#3f4237",
+            "functions": "#703005",
+            "keywords": "#3a0481",
+            "numbers": "#960e09",
+            "strings": "#275e0d",
+            "types": "#420a0a",
+            "variables": "#0b2449",
+        }
+    },
+    "workbench.colorCustomizations": {
+        "editor.background": "#EEEEEE",
+        "editor.foreground": "#2E3436",
+        "terminal.ansiBrightWhite": "#2E3436",
+        "terminal.ansiWhite": "#555753",
+        "terminal.ansiBrightBlue": "#075766",
+        "terminal.ansiBlue": "#458588",
+        "terminal.ansiBrightCyan": "#326144",
+        "terminal.ansiCyan": "#609962",
+        "terminal.ansiBrightRed": "#740C0C",
+        "terminal.ansiRed": "#C13535",
+        "terminal.ansiBrightYellow": "#8F5902",
+        "terminal.ansiYellow": "#C17D11",
+        "terminal.ansiBrightMagenta":"#742857",
+        "terminal.ansiMagenta":"#9E5A79",
+        "terminal.ansiBrightGreen": "#326144",
+        "terminal.ansiGreen": "#457713",
+        "terminal.ansiBlack":"#E9D526",
+        "terminal.ansiBrightBlack": "#C17D11",
+        "editor.lineHighlightBackground": "#FFFFFF",
+        "activityBar.background": "#83888a",
+        "tab.activeBackground": "#FFFFFF",
+        "tab.border": "#aeb6b9",
+        "sideBar.border": "#aeb6b9",
+        "editorGroupHeader.tabsBorder": "#aeb6b9",
+        "window.activeBorder": "#aeb6b9",
+        "sideBarSectionHeader.border": "#aeb6b9",
+        "list.activeSelectionBackground": "#c7cbcc",
+        "list.activeSelectionForeground": "#000000",
+        "list.inactiveSelectionBackground": "#d7dbdd"
+    },
+    "editor.minimap.enabled": false,
+    "editor.scrollBeyondLastLine": false,
+    "editor.selectionClipboard": true
+}
