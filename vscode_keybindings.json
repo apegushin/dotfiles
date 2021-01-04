@@ -5,5 +5,21 @@
         "key": "j",
         "when": "neovim.mode == insert && editorTextFocus",
         "args": "j"
+    },
+    {
+        "command": "workbench.action.navigateLeft",
+        "key": "ctrl+h"
+    },
+    {
+        "command": "workbench.action.navigateDown",
+        "key": "ctrl+j"
+    },
+    {
+        "command": "workbench.action.navigateUp",
+        "key": "ctrl+k"
+    },
+    {
+        "command": "workbench.action.navigateRight",
+        "key": "ctrl+l"
     }
 ]
