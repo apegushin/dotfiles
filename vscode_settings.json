@@ -1,10 +1,11 @@
 {
     "workbench.colorTheme": "Default Light+",
-    "editor.fontFamily": "Noto Mono",
+    "editor.fontFamily": "Cascadia Mono",
     "editor.fontSize": 13,
-    "terminal.integrated.fontFamily": "Noto Mono",
+    "editor.fontWeight": 400,
+    "terminal.integrated.fontFamily": "Cascadia Mono",
     "terminal.integrated.fontSize": 13,
-    "terminal.integrated.fontWeight": 1,
+    "terminal.integrated.fontWeight": 400,
     "vscode-neovim.highlightGroups.highlights": {
         "Directory": "vim",
         "IncSearch": {
