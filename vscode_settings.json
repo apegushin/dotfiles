@@ -1,11 +1,42 @@
 {
-    "workbench.colorTheme": "Default Light+",
-    "editor.fontFamily": "Cascadia Mono",
-    "editor.fontSize": 13,
-    "editor.fontWeight": 400,
+    "window.menuBarVisibility": "toggle",
+    "window.openFilesInNewWindow": "default",
     "terminal.integrated.fontFamily": "Cascadia Mono",
     "terminal.integrated.fontSize": 13,
     "terminal.integrated.fontWeight": 400,
+    "terminal.integrated.letterSpacing": 0,
+    "terminal.integrated.shell.windows": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "editor.minimap.enabled": false,
+    "editor.fontFamily": "Cascadia Mono",
+    "editor.fontSize": 13,
+    "editor.fontWeight": 400,
+    "editor.autoClosingBrackets": "never",
+    "editor.autoClosingQuotes": "never",
+    "editor.lineNumbers": "relative",
+    "editor.matchBrackets": "always",
+    "editor.cursorWidth": 3,
+    "editor.renderWhitespace": "all",
+    "editor.scrollBeyondLastLine": false,
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+    "editor.tokenColorCustomizations": {
+        "[Default Light+]": {
+            "comments": "#3f4237",
+            "functions": "#703005",
+            "keywords": "#3a0481",
+            "numbers": "#960e09",
+            "strings": "#275e0d",
+            "types": "#420a0a",
+            "variables": "#0b2449",
+        }
+    },
+    "diffEditor.ignoreTrimWhitespace": false,
+    "trailing-spaces.trimOnSave": true,
+    "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
+    "vscode-neovim.neovimExecutablePaths.win32": "C:\\tools\\neovim\\Neovim\\bin\\nvim.exe",
+    "vscode-neovim.neovimInitVimPaths.linux": "~/.config/nvim/init.vim",
+    "vscode-neovim.neovimInitVimPaths.win32": "C:\\Users\\anpegush\\AppData\\Local\\nvim\\init.vim",
+    "vscode-neovim.textDecorationsAtTop": true,
     "vscode-neovim.highlightGroups.highlights": {
         "Directory": "vim",
         "IncSearch": {
@@ -22,32 +53,17 @@
         "Conceal": "vim",
         "Substitute": "vim"
     },
-    "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
-    "vscode-neovim.neovimExecutablePaths.win32": "C:\\tools\\neovim\\Neovim\\bin\\nvim.exe",
-    "editor.renderWhitespace": "all",
-    "vscode-neovim.neovimInitVimPaths.linux": "~/.config/nvim/init.vim",
-    "vscode-neovim.neovimInitVimPaths.win32": "C:\\Users\\anpegush\\AppData\\Local\\nvim\\init.vim",
-    "vscode-neovim.textDecorationsAtTop": true,
-    "window.menuBarVisibility": "toggle",
-    "workbench.activityBar.visible": true,
     "vssolution.showMode": "explorer",
     "vssolution.solutionExplorerIcons": "current-theme",
     "vssolution.altSolutionFolders": [
         "src/SquallProviders",
         "src"
     ],
+    "workbench.colorTheme": "Default Light+",
+    "workbench.sideBar.location": "right",
+    "workbench.tree.indent": 6,
+    "workbench.activityBar.visible": true,
     "workbench.iconTheme": "vs-seti",
-    "editor.tokenColorCustomizations": {
-        "[Default Light+]": {
-            "comments": "#3f4237",
-            "functions": "#703005",
-            "keywords": "#3a0481",
-            "numbers": "#960e09",
-            "strings": "#275e0d",
-            "types": "#420a0a",
-            "variables": "#0b2449",
-        }
-    },
     "workbench.colorCustomizations": {
         "editor.background": "#EEEEEE",
         "editor.foreground": "#2E3436",
@@ -61,11 +77,11 @@
         "terminal.ansiRed": "#C13535",
         "terminal.ansiBrightYellow": "#8F5902",
         "terminal.ansiYellow": "#C17D11",
-        "terminal.ansiBrightMagenta":"#742857",
-        "terminal.ansiMagenta":"#9E5A79",
+        "terminal.ansiBrightMagenta": "#742857",
+        "terminal.ansiMagenta": "#9E5A79",
         "terminal.ansiBrightGreen": "#326144",
         "terminal.ansiGreen": "#457713",
-        "terminal.ansiBlack":"#E9D526",
+        "terminal.ansiBlack": "#E9D526",
         "terminal.ansiBrightBlack": "#C17D11",
         "editor.lineHighlightBackground": "#FFFFFF",
         "activityBar.background": "#83888a",
@@ -78,8 +94,5 @@
         "list.activeSelectionBackground": "#c7cbcc",
         "list.activeSelectionForeground": "#000000",
         "list.inactiveSelectionBackground": "#d7dbdd"
-    },
-    "editor.minimap.enabled": false,
-    "editor.scrollBeyondLastLine": false,
-    "editor.selectionClipboard": true
+    }
 }

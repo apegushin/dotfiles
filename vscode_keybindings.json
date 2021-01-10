@@ -7,19 +7,19 @@
         "args": "j"
     },
     {
-        "command": "workbench.action.navigateLeft",
-        "key": "ctrl+h"
+        "key": "alt+k",
+        "command": "workbench.action.navigateUp"
     },
     {
-        "command": "workbench.action.navigateDown",
-        "key": "ctrl+j"
+        "key": "alt+j",
+        "command": "workbench.action.navigateDown"
     },
     {
-        "command": "workbench.action.navigateUp",
-        "key": "ctrl+k"
+        "key": "alt+h",
+        "command": "workbench.action.navigateLeft"
     },
     {
-        "command": "workbench.action.navigateRight",
-        "key": "ctrl+l"
+        "key": "alt+l",
+        "command": "workbench.action.navigateRight"
     }
 ]
