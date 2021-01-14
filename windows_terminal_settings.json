@@ -21,9 +21,9 @@
     "profiles": {
         "defaults": {
             // Put settings here that you want to apply to all profiles.
-            "fontFace": "Cascadia Mono",
+            "fontFace": "Roboto Mono",
             "fontSize": 10,
-            "fontWeight": 400,
+            "fontWeight": 450,
             "colorScheme": "Frost",
             "cursorColor": "#000000"
         },

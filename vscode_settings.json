@@ -1,15 +1,15 @@
 {
     "window.menuBarVisibility": "toggle",
     "window.openFilesInNewWindow": "default",
-    "terminal.integrated.fontFamily": "Cascadia Mono",
+    "terminal.integrated.fontFamily": "Roboto Mono",
     "terminal.integrated.fontSize": 13,
-    "terminal.integrated.fontWeight": 400,
+    "terminal.integrated.fontWeight": 450,
     "terminal.integrated.letterSpacing": 0,
     "terminal.integrated.shell.windows": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
     "editor.minimap.enabled": false,
-    "editor.fontFamily": "Cascadia Mono",
+    "editor.fontFamily": "Roboto Mono",
     "editor.fontSize": 13,
-    "editor.fontWeight": 400,
+    "editor.fontWeight": 450,
     "editor.autoClosingBrackets": "never",
     "editor.autoClosingQuotes": "never",
     "editor.lineNumbers": "relative",
@@ -94,5 +94,6 @@
         "list.activeSelectionBackground": "#c7cbcc",
         "list.activeSelectionForeground": "#000000",
         "list.inactiveSelectionBackground": "#d7dbdd"
-    }
+    },
+    "window.zoomLevel": 0
 }
