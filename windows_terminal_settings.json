@@ -21,9 +21,9 @@
     "profiles": {
         "defaults": {
             // Put settings here that you want to apply to all profiles.
-            "fontFace": "Roboto Mono",
+            "fontFace": "Bitstream Vera Sans Mono",
             "fontSize": 10,
-            "fontWeight": 450,
+            "fontWeight": "normal",
             "colorScheme": "Frost",
             "cursorColor": "#000000"
         },
