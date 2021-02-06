@@ -96,5 +96,6 @@
         "list.activeSelectionBackground": "#c7cbcc",
         "list.activeSelectionForeground": "#000000",
         "list.inactiveSelectionBackground": "#d7dbdd"
-    }
+    },
+    "cmake.configureOnOpen": true
 }
