@@ -1,12 +1,11 @@
 {
     "window.menuBarVisibility": "toggle",
     "window.openFilesInNewWindow": "default",
-    "window.zoomLevel": 0,
     "terminal.integrated.fontFamily": "Bitstream Vera Sans Mono",
     "terminal.integrated.fontWeight": "normal",
     "terminal.integrated.fontSize": 13,
     "terminal.integrated.letterSpacing": 0,
-    "terminal.integrated.shell.windows": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "terminal.integrated.shell.windows": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
     "editor.mouseWheelZoom": true,
     "editor.minimap.enabled": false,
     "editor.fontFamily": "Bitstream Vera Sans Mono",
@@ -97,5 +96,11 @@
         "list.activeSelectionForeground": "#000000",
         "list.inactiveSelectionBackground": "#d7dbdd"
     },
-    "cmake.configureOnOpen": true
+    "cmake.configureOnOpen": true,
+    "workbench.editorAssociations": [
+        {
+            "viewType": "jupyter.notebook.ipynb",
+            "filenamePattern": "*.ipynb"
+        }
+    ]
 }
