@@ -1,4 +1,4 @@
 Import-Module posh-git
 Import-Module oh-my-posh
-Set-Theme Robbyrussell
-clear
+Set-PoshPrompt -Theme robbyrussel
+Clear-Host

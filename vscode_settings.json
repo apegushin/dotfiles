@@ -1,15 +1,15 @@
 {
     "window.menuBarVisibility": "toggle",
     "window.openFilesInNewWindow": "default",
-    "terminal.integrated.fontFamily": "Cousine",
-    "terminal.integrated.fontWeight": "normal",
+    "terminal.integrated.fontFamily": "Cascadia Code PL",
+    "terminal.integrated.fontWeight": 370,
     "terminal.integrated.fontSize": 13,
     "terminal.integrated.letterSpacing": 0,
     "terminal.integrated.shell.windows": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
     "editor.mouseWheelZoom": true,
     "editor.minimap.enabled": false,
-    "editor.fontFamily": "Cousine",
-    "editor.fontWeight": "normal",
+    "editor.fontFamily": "Cascadia Code PL",
+    "editor.fontWeight": 370,
     "editor.fontSize": 13,
     "editor.autoClosingBrackets": "never",
     "editor.autoClosingQuotes": "never",
@@ -28,7 +28,7 @@
             "numbers": "#960e09",
             "strings": "#275e0d",
             "types": "#420a0a",
-            "variables": "#0b2449",
+            "variables": "#0b2449"
         }
     },
     "diffEditor.ignoreTrimWhitespace": false,

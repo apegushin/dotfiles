@@ -21,9 +21,9 @@
     "profiles": {
         "defaults": {
             // Put settings here that you want to apply to all profiles.
-            "fontFace": "Cousine",
+            "fontFace": "Cascadia Code PL",
             "fontSize": 10,
-            "fontWeight": "normal",
+            "fontWeight": 370,
             "colorScheme": "Frost",
             "cursorColor": "#000000"
         },
