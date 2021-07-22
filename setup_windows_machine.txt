@@ -1,0 +1,3 @@
+# Make symlinks on windows to powershell, vs code and windows terminal
+
+mklink "c:\Users\anpegush\OneDrive - Microsoft\Documents\PowerShell\Microsoft.Powershell_profile.ps1" "C:\Users\anpegush\dotfiles\Microsoft.PowerShell_profile.ps1"

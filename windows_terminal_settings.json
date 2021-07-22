@@ -21,7 +21,7 @@
     "profiles": {
         "defaults": {
             // Put settings here that you want to apply to all profiles.
-            "fontFace": "Bitstream Vera Sans Mono",
+            "fontFace": "Cousine",
             "fontSize": 10,
             "fontWeight": "normal",
             "colorScheme": "Frost",
