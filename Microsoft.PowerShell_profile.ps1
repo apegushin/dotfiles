@@ -184,14 +184,8 @@ Function Git-Push-Force {
     )
     git push -f $remote $branch
 }
-Function Git-Remote {
-    Param (
-        [Parameter(Position = 0)]
-        [string]
-        $arg
-    )
-    git remote $arg
-}
+Function Git-Remote { git remote }
+Function Git-Remote-Verbose { git remote -vv }
 Function Git-Rebase {
     Param (
         [Parameter(Position = 0)]
@@ -263,6 +257,7 @@ Set-Alias -Name gpull  -Value Git-Pull
 Set-Alias -Name gpush  -Value Git-Push
 Set-Alias -Name gpushf -Value Git-Push-Force
 Set-Alias -Name gr     -Value Git-Remote
+Set-Alias -Name grvv   -Value Git-Remote-Verbose
 Set-Alias -Name grb    -Value Git-Rebase
 Set-Alias -Name grbi   -Value Git-Rebase-Interactive
 Set-Alias -Name grba   -Value Git-Rebase-Abort
