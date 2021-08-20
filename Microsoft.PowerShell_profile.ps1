@@ -2,79 +2,278 @@ Import-Module posh-git
 Import-Module oh-my-posh
 
 # cd aliases
-Function cd_athena_tests { Set-Location -Path C:\Users\anpegush\src\os\src\sdktools\srvperf\PerfBAGs\Tests\ }
-Function cd_src { Set-Location -Path C:\Users\anpegush\src }
-Function cd_dotfiles { Set-Location -Path C:\Users\anpegush\dotfiles }
+Function Cd-Athena-Tests { Set-Location -Path C:\Users\anpegush\src\os\src\sdktools\srvperf\PerfBAGs\Tests }
+Function Cd-Src { Set-Location -Path C:\Users\anpegush\src }
+Function Cd-Dotfiles { Set-Location -Path C:\Users\anpegush\dotfiles }
 
-Set-Alias -Name DF   -Value cd_dotfiles
-Set-Alias -Name S    -Value cd_src
-Set-Alias -Name AT   -Value cd_athena_tests
+Set-Alias -Name DF -Value Cd-Dotfiles
+Set-Alias -Name S  -Value Cd-Src
+Set-Alias -Name AT -Value Cd-Athena-Tests
 
 # git aliases
-Function git_status { git status }
-Function git_log { git log }
-Function git_add { git add }
-Function git_branch { git branch }
-Function git_branch_vv { git branch -vv }
-Function git_branch_r { git branch --remote }
-Function git_commit_a { git commit -v -a }
-Function git_commit_a_amend { git commit -v -a --amend }
-Function git_commit_am([string]$msg) { git commit -a -m $msg }
-Function git_checkout { git checkout }
-Function git_checkout_branch { git checkout -b }
-Function git_cherry_pick { git cherry-pick }
-Function git_diff { git diff }
-Function git_diff_cached { git diff --cached }
-Function git_fetch { git fetch }
-Function git_fetch_origin { git fetch origin }
-Function git_pull { git pull }
-Function git_push { git push }
-Function git_push_force { git push --force }
-Function git_remote { git remote }
-Function git_remote_vv { git remote -vv }
-Function git_rebase { git rebase }
-Function git_rebase_interactive { git rebase -i }
-Function git_rebase_abort { git rebase --abort }
-Function git_rebase_continue { git rebase --continue }
-Function git_show { git show }
-Function git_stash { git stash }
-Function git_stash_pop { git stash pop }
-Function git_stash_drop { git stash drop }
-Function git_stash_list { git stash list }
-Function git_worktree_add { git worktree add }
-Function git_worktree_list { git worktree list }
-Function git_worktree_prune { git worktree prune }
+Function Git-Status { git status }
+Function Git-Log { git log }
+Function Git-Add {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $file0,
+        [Parameter(Position = 1)]
+        [string]
+        $file1,
+        [Parameter(Position = 2)]
+        [string]
+        $file2,
+        [Parameter(Position = 3)]
+        [string]
+        $file3,
+        [Parameter(Position = 4)]
+        [string]
+        $file4,
+        [Parameter(Position = 5)]
+        [string]
+        $file5,
+        [Parameter(Position = 6)]
+        [string]
+        $file6,
+        [Parameter(Position = 7)]
+        [string]
+        $file7,
+        [Parameter(Position = 8)]
+        [string]
+        $file8,
+        [Parameter(Position = 9)]
+        [string]
+        $file9
+    )
+    git add $file0 $file1 $file2 $file3 $file4 $file5 $file6 $file7 $file8 $file9
+}
+Function Git-Add-All { git add --all }
+Function Git-Branch { git branch }
+Function Git-Branch-Verbose { git branch -vv }
+Function Git-Branch-Remote { git branch -r }
+Function Git-Branch-Delete {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $branch
+    )
+    git branch -d $branch
+}
+Function Git-Branch-Delete-Force {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $branch
+    )
+    git branch -D $branch
+}
+Function Git-Commit-Message {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $msg
+    )
+    git commit -m $msg
+}
+Function Git-Commit-All { git commit -a }
+Function Git-Commit-All-Amend { git commit -a --amend }
+Function Git-Commit-All-Message {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $msg
+    )
+    git commit -a -m $msg
+}
+Function Git-Checkout {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $branch
+    )
+    git checkout $branch
+}
+Function Git-Checkout-New-Branch {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $branch,
+        [Parameter(Position = 1)]
+        [string]
+        $fromBranch
+    )
+    git checkout -b $branch $fromBranch
+}
+Function Git-Cherry-Pick {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $hash0,
+        [Parameter(Position = 1)]
+        [string]
+        $hash1,
+        [Parameter(Position = 2)]
+        [string]
+        $hash2,
+        [Parameter(Position = 3)]
+        [string]
+        $hash3,
+        [Parameter(Position = 4)]
+        [string]
+        $hash4,
+        [Parameter(Position = 5)]
+        [string]
+        $hash5,
+        [Parameter(Position = 6)]
+        [string]
+        $hash6,
+        [Parameter(Position = 7)]
+        [string]
+        $hash7,
+        [Parameter(Position = 8)]
+        [string]
+        $hash8,
+        [Parameter(Position = 9)]
+        [string]
+        $hash9
+    )
+    git cherry-pick $hash0 $hash1 $hash2 $hash3 $hash4 $hash5 $hash6 $hash7 $hash8 $hash9
+}
+Function Git-Diff {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $hashA,
+        [Parameter(Position = 1)]
+        [string]
+        $hashB
+    )
+    git diff $hashA $hashB
+}
+Function Git-Diff-Cached { git diff --cached }
+Function Git-Fetch {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $remote
+    )
+    git fetch $remote
+}
+Function Git-Fetch-Origin { git fetch origin }
+Function Git-Pull { git pull }
+Function Git-Push {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $remote,
+        [Parameter(Position = 1)]
+        [string]
+        $branch
+    )
+    git push $remote $branch
+}
+Function Git-Push-Force {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $remote,
+        [Parameter(Position = 1)]
+        [string]
+        $branch
+    )
+    git push -f $remote $branch
+}
+Function Git-Remote {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $arg
+    )
+    git remote $arg
+}
+Function Git-Rebase {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $branch
+    )
+    git rebase $branch
+}
+Function Git-Rebase-Interactive {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $branch
+    )
+    git rebase -i $branch
+}
+Function Git-Rebase-Abort { git rebase --abort }
+Function Git-Rebase-Continue { git rebase --continue }
+Function Git-Show {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $hash
+    )
+    git show $hash
+}
+Function Git-Stash { git stash }
+Function Git-Stash-Pop { git stash pop }
+Function Git-Stash-Drop { git stash drop }
+Function Git-Stash-List { git stash list }
+Function Git-Wortree-Add {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $path,
+        [Parameter(Position = 1)]
+        [string]
+        $branch,
+        [Parameter(Position = 2)]
+        [string]
+        $fromBranch
+    )
+    git worktree add $path -b $branch $fromBranch
+}
+Function Git-Worktree-List { git worktree list }
+Function Git-Worktree-Prune { git worktree prune }
 
-Set-Alias -Name gst  -Value git_status
-Set-Alias -Name glg  -Value git_log
-Set-Alias -Name ga   -Value git_add
-Set-Alias -Name gb   -Value git_branch
-Set-Alias -Name gbvv -Value git_branch_vv
-Set-Alias -Name gbr  -Value git_branch_r
-Set-Alias -Name gca  -Value git_commit_a
-Set-Alias -Name gca! -Value git_commit_a_amend
-Set-Alias -Name gcam -Value git_commit_am
-Set-Alias -Name gco  -Value git_checkout
-Set-Alias -Name gcb  -Value git_checkout_branch
-Set-Alias -Name gcp  -Value git_cherry_pick
-Set-Alias -Name gd   -Value git_diff
-Set-Alias -Name gdca -Value git_diff_cached
-Set-Alias -Name gf   -Value git_fetch
-Set-Alias -Name gfo  -Value git_fetch_origin
-Set-Alias -Name gpl  -Value git_pull
-Set-Alias -Name gpu  -Value git_push
-Set-Alias -Name gpf  -Value git_push_force
-Set-Alias -Name grb  -Value git_rebase
-Set-Alias -Name grbi -Value git_rebase_interactive
-Set-Alias -Name grba -Value git_rebase_abort
-Set-Alias -Name grbc -Value git_rebase_continue
-Set-Alias -Name gsh  -Value git_show
-Set-Alias -Name gsta -Value git_stash
-Set-Alias -Name gstp -Value git_stash_pop
-Set-Alias -Name gstd -Value git_stash_drop
-Set-Alias -Name gstl -Value git_stash_list
-Set-Alias -Name gwta -Value git_worktree_add
-Set-Alias -Name gwtl -Value git_worktree_list
-Set-Alias -Name gwtp -Value git_worktree_prune
+Set-Alias -Name gst    -Value Git-Status
+Set-Alias -Name glg    -Value Git-Log
+Set-Alias -Name ga     -Value Git-Add
+Set-Alias -Name gaa    -Value Git-Add-All
+Set-Alias -Name gb     -Value Git-Branch
+Set-Alias -Name gbvv   -Value Git-Branch-Verbose
+Set-Alias -Name gbr    -Value Git-Branch-Remote
+Set-Alias -Name gbd    -Value Git-Branch-Delete
+Set-Alias -Name gbD    -Value Git-Branch-Delete-Force
+Set-Alias -Name gcmsg  -Value Git-Commit-Message
+Set-Alias -Name gca    -Value Git-Commit-All
+Set-Alias -Name gca!   -Value Git-Commit-All-Amend
+Set-Alias -Name gcamsg -Value Git-Commit-All-Message
+Set-Alias -Name gco    -Value Git-Checkout
+Set-Alias -Name gcb    -Value Git-Checkout-New-Branch
+Set-Alias -Name gcp    -Value Git-Cherry-Pick
+Set-Alias -Name gd     -Value Git-Diff
+Set-Alias -Name gdca   -Value Git-Diff-Cached
+Set-Alias -Name gf     -Value Git-Fetch
+Set-Alias -Name gfo    -Value Git-Fetch-Origin
+Set-Alias -Name gpull  -Value Git-Pull
+Set-Alias -Name gpush  -Value Git-Push
+Set-Alias -Name gpushf -Value Git-Push-Force
+Set-Alias -Name gr     -Value Git-Remote
+Set-Alias -Name grb    -Value Git-Rebase
+Set-Alias -Name grbi   -Value Git-Rebase-Interactive
+Set-Alias -Name grba   -Value Git-Rebase-Abort
+Set-Alias -Name grbc   -Value Git-Rebase-Continue
+Set-Alias -Name gs     -Value Git-Show
+Set-Alias -Name gsta   -Value Git-Stash
+Set-Alias -Name gstp   -Value Git-Stash-Pop
+Set-Alias -Name gstd   -Value Git-Stash-Drop
+Set-Alias -Name gstl   -Value Git-Stash-List
+Set-Alias -Name gwta   -Value Git-Wortree-Add
+Set-Alias -Name gwtl   -Value Git-Worktree-List
+Set-Alias -Name gwtp   -Value Git-Worktree-Prune
 
 Set-PoshPrompt -Theme robbyrussel
