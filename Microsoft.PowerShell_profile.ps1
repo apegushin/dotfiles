@@ -262,7 +262,7 @@ Set-Alias -Name grb    -Value Git-Rebase
 Set-Alias -Name grbi   -Value Git-Rebase-Interactive
 Set-Alias -Name grba   -Value Git-Rebase-Abort
 Set-Alias -Name grbc   -Value Git-Rebase-Continue
-Set-Alias -Name gs     -Value Git-Show
+Set-Alias -Name gsh    -Value Git-Show
 Set-Alias -Name gsta   -Value Git-Stash
 Set-Alias -Name gstp   -Value Git-Stash-Pop
 Set-Alias -Name gstd   -Value Git-Stash-Drop
