@@ -3,13 +3,27 @@
     "window.openFilesInNewWindow": "default",
     "terminal.integrated.fontFamily": "Cascadia Code PL",
     "terminal.integrated.fontWeight": 370,
-    "terminal.integrated.fontSize": 13,
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.tabs.hideCondition": "never",
+    "terminal.integrated.tabs.showActiveTerminal": "always",
     "terminal.integrated.letterSpacing": 0,
-    "terminal.integrated.shell.windows": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "editor.mouseWheelZoom": true,
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell"
+        },
+        "Command Prompt": {
+            "path": [
+                "${env:windir}\\Sysnative\\cmd.exe",
+                "${env:windir}\\System32\\cmd.exe"
+            ],
+            "args": [],
+            "icon": "terminal-cmd"
+        }
+    },
     "editor.minimap.enabled": false,
     "editor.fontFamily": "Cascadia Code PL",
-    "editor.fontWeight": 370,
+    "editor.fontWeight": 380,
     "editor.fontSize": 13,
     "editor.autoClosingBrackets": "never",
     "editor.autoClosingQuotes": "never",
@@ -26,9 +40,9 @@
             "functions": "#703005",
             "keywords": "#3a0481",
             "numbers": "#960e09",
-            "strings": "#275e0d",
-            "types": "#420a0a",
-            "variables": "#0b2449"
+            "strings": "#1b4208",
+            "types": "#500d0d",
+            "variables": "#0d2a55"
         }
     },
     "diffEditor.ignoreTrimWhitespace": false,
@@ -60,18 +74,19 @@
         "src/SquallProviders",
         "src"
     ],
-    "workbench.colorTheme": "Default Light+",
+    "workbench.colorTheme": "Hop Light",
     "workbench.sideBar.location": "right",
     "workbench.tree.indent": 6,
     "workbench.activityBar.visible": true,
     "workbench.iconTheme": "vs-seti",
     "workbench.colorCustomizations": {
-        "editor.background": "#EEEEEE",
+        "editor.background": "#F5F5F5",
         "editor.foreground": "#2E3436",
+        "terminal.background": "#F5F5F5",
         "terminal.ansiBrightWhite": "#2E3436",
         "terminal.ansiWhite": "#555753",
         "terminal.ansiBrightBlue": "#075766",
-        "terminal.ansiBlue": "#458588",
+        "terminal.ansiBlue": "#397f83",
         "terminal.ansiBrightCyan": "#326144",
         "terminal.ansiCyan": "#609962",
         "terminal.ansiBrightRed": "#740C0C",
@@ -88,6 +103,7 @@
         "activityBar.background": "#83888a",
         "tab.activeBackground": "#FFFFFF",
         "tab.border": "#aeb6b9",
+        "sideBar.background": "#F5F5F5",
         "sideBar.border": "#aeb6b9",
         "editorGroupHeader.tabsBorder": "#aeb6b9",
         "window.activeBorder": "#aeb6b9",
@@ -98,6 +114,12 @@
     },
     "cmake.configureOnOpen": true,
     "workbench.editorAssociations": {
-        "*.ipynb": "jupyter.notebook.ipynb"
-    }
+        "*.ipynb": "jupyter-notebook"
+    },
+    "python.defaultInterpreterPath": "C:\\Users\\anpegush\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
+    "notebook.cellToolbarLocation": {
+        "default": "right",
+        "jupyter-notebook": "left"
+    },
+    "gitlens.hovers.currentLine.over": "line",
 }
