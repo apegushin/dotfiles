@@ -77,7 +77,7 @@ Function Git-Commit-Message {
     git commit -m $msg
 }
 Function Git-Commit-All { git commit -a }
-Function Git-Commit-All-Amend { git commit -a --amend }
+Function Git-Commit-All-Amend-No-Edit { git commit -a --amend --no-edit }
 Function Git-Commit-All-Message {
     Param (
         [Parameter(Position = 0)]
@@ -250,7 +250,7 @@ Set-Alias -Name gbd    -Value Git-Branch-Delete
 Set-Alias -Name gbD    -Value Git-Branch-Delete-Force
 Set-Alias -Name gcmsg  -Value Git-Commit-Message
 Set-Alias -Name gca    -Value Git-Commit-All
-Set-Alias -Name gca!   -Value Git-Commit-All-Amend
+Set-Alias -Name gca!   -Value Git-Commit-All-Amend-No-Edit
 Set-Alias -Name gcamsg -Value Git-Commit-All-Message
 Set-Alias -Name gco    -Value Git-Checkout
 Set-Alias -Name gcb    -Value Git-Checkout-New-Branch
