@@ -1,10 +1,10 @@
 # ~/.aliases: all aliases definitions used from ~/.bashrc or ~/.zshrc
 
-# SSH to known machines
+# ssh to known machines
+
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
 alias csi='cat ~/.ssh/id_rsa.pub'
-
 
 # switching between background processes
 alias j='jobs'
@@ -23,30 +23,33 @@ function mkcd {
   fi
 }
 
-# Development related aliases
+# development related aliases
 alias cs='cscope -Rbq'
-
 alias v="vim -O"
 alias b="byobu"
-
 alias t="tmux"
 alias tls="tmux ls"
 alias ta="tmux attach"
-
-# some of the missing git aliases
-alias gpfap='git push -f ap'
-alias gsh='git show'
-alias gbvv='git branch -vv'
-alias gwta='git worktree add'
-alias gwtp='git worktree prune'
-alias gwtl='git worktree list'
-alias gif='gca!; gpfap'
-
-# git log graph with dates and branches
-alias glg="git log"
-alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
-
 alias -g FEF='find . -type f -name "*.o"; find . -type f -name "*.d"; find . -type f -name "*.a"'
+
+# global change-dir aliases
 alias -g S='~/src'
 alias -g C='/mnt/c'
 alias -g DF='~/dotfiles'
+
+# some of the missing git aliases
+alias glg="git log"
+alias gbvv='git branch -vv'
+alias gwta='git worktree add'
+alias gwtl='git worktree list'
+alias gwtp='git worktree prune'
+alias gsh='git show'
+alias gca!='git commit -v -a --amend --no-edit'
+alias gcamsg='git commit -a -m'
+alias gpull='git pull'
+alias gpush='git push'
+alias gpushf='git push -f'
+alias grvv='git remote -vv'
+
+# git log graph with dates and branches
+alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
