@@ -1,5 +1,4 @@
 {
-    "window.menuBarVisibility": "toggle",
     "window.openFilesInNewWindow": "default",
     "terminal.integrated.fontFamily": "Cascadia Code PL",
     "terminal.integrated.fontWeight": 370,
@@ -21,7 +20,6 @@
             "icon": "terminal-cmd"
         }
     },
-    "editor.minimap.enabled": false,
     "editor.fontFamily": "Cascadia Code PL",
     "editor.fontWeight": 380,
     "editor.fontSize": 13,
@@ -75,7 +73,6 @@
         "src"
     ],
     "workbench.colorTheme": "Hop Light",
-    "workbench.sideBar.location": "right",
     "workbench.tree.indent": 6,
     "workbench.activityBar.visible": true,
     "workbench.iconTheme": "vs-seti",
@@ -122,4 +119,5 @@
         "jupyter-notebook": "left"
     },
     "gitlens.hovers.currentLine.over": "line",
+    "workbench.sideBar.location": "right",
 }

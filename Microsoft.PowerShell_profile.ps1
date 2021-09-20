@@ -216,7 +216,7 @@ Function Git-Stash { git stash }
 Function Git-Stash-Pop { git stash pop }
 Function Git-Stash-Drop { git stash drop }
 Function Git-Stash-List { git stash list }
-Function Git-Wortree-Add {
+Function Git-Worktree-Add {
     Param (
         [Parameter(Position = 0)]
         [string]
@@ -267,7 +267,7 @@ Set-Alias -Name gsta   -Value Git-Stash
 Set-Alias -Name gstp   -Value Git-Stash-Pop
 Set-Alias -Name gstd   -Value Git-Stash-Drop
 Set-Alias -Name gstl   -Value Git-Stash-List
-Set-Alias -Name gwta   -Value Git-Wortree-Add
+Set-Alias -Name gwta   -Value Git-Worktree-Add
 Set-Alias -Name gwtl   -Value Git-Worktree-List
 Set-Alias -Name gwtp   -Value Git-Worktree-Prune
 
