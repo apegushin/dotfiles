@@ -119,5 +119,5 @@
         "jupyter-notebook": "left"
     },
     "gitlens.hovers.currentLine.over": "line",
-    "workbench.sideBar.location": "right",
+    "workbench.sideBar.location": "right"
 }
