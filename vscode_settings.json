@@ -119,5 +119,9 @@
         "jupyter-notebook": "left"
     },
     "gitlens.hovers.currentLine.over": "line",
-    "workbench.sideBar.location": "right"
+    "workbench.sideBar.location": "right",
+    "files.associations": {
+        "*.json": "jsonc"
+    },
+    "powershell.codeFormatting.openBraceOnSameLine": false
 }
