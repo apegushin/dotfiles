@@ -30,7 +30,12 @@ alias b="byobu"
 alias t="tmux"
 alias tls="tmux ls"
 alias ta="tmux attach"
-alias -g FEF='find . -type f -name "*.o"; find . -type f -name "*.d"; find . -type f -name "*.a"'
+alias aptinst='sudo apt install'
+alias aptupd='sudo apt update'
+alias aptupg='sudo apt upgrade'
+alias aptsea='apt search'
+alias mem5='ps auxf | sort -nr -k 4 | head -5'
+alias cpu5='ps auxf | sort -nr -k 3 | head -5'
 
 # global change-dir aliases
 alias -g S='~/src'
