@@ -2,7 +2,7 @@
     "window.openFilesInNewWindow": "default",
     "terminal.integrated.fontFamily": "Cascadia Code PL",
     "terminal.integrated.fontWeight": 370,
-    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontSize": 13,
     "terminal.integrated.tabs.hideCondition": "never",
     "terminal.integrated.tabs.showActiveTerminal": "always",
     "terminal.integrated.letterSpacing": 0,
@@ -22,7 +22,7 @@
     },
     "editor.fontFamily": "Cascadia Code PL",
     "editor.fontWeight": 380,
-    "editor.fontSize": 13,
+    "editor.fontSize": 12.5,
     "editor.autoClosingBrackets": "never",
     "editor.autoClosingQuotes": "never",
     "editor.lineNumbers": "relative",
@@ -32,19 +32,7 @@
     "editor.scrollBeyondLastLine": false,
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,
-    "editor.tokenColorCustomizations": {
-        "[Default Light+]": {
-            "comments": "#3f4237",
-            "functions": "#703005",
-            "keywords": "#3a0481",
-            "numbers": "#960e09",
-            "strings": "#1b4208",
-            "types": "#500d0d",
-            "variables": "#0d2a55"
-        }
-    },
     "diffEditor.ignoreTrimWhitespace": false,
-    "trailing-spaces.trimOnSave": true,
     "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
     "vscode-neovim.neovimExecutablePaths.win32": "C:\\tools\\neovim\\Neovim\\bin\\nvim.exe",
     "vscode-neovim.neovimInitVimPaths.linux": "~/.config/nvim/init.vim",
@@ -72,7 +60,7 @@
         "src/SquallProviders",
         "src"
     ],
-    "workbench.colorTheme": "Hop Light",
+    "workbench.colorTheme": "Visual Studio 2019 Light",
     "workbench.tree.indent": 6,
     "workbench.activityBar.visible": true,
     "workbench.iconTheme": "vs-seti",
@@ -109,7 +97,6 @@
         "list.activeSelectionForeground": "#000000",
         "list.inactiveSelectionBackground": "#d7dbdd"
     },
-    "cmake.configureOnOpen": true,
     "workbench.editorAssociations": {
         "*.ipynb": "jupyter-notebook"
     },
@@ -123,5 +110,7 @@
     "files.associations": {
         "*.json": "jsonc"
     },
-    "powershell.codeFormatting.openBraceOnSameLine": false
+    "powershell.codeFormatting.openBraceOnSameLine": false,
+    "files.trimTrailingWhitespace": true,
+    "editor.minimap.enabled": false
 }
