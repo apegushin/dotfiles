@@ -1,5 +1,4 @@
-Import-Module posh-git
-Import-Module oh-my-posh
+oh-my-posh init pwsh --config $env:POSH_THEMES_PATH/rudolfs-light.omp.json | Invoke-Expression
 
 # cd aliases
 Function Set-AthenaTestsLocation { Set-Location -Path C:\Users\anpegush\src\os\src\sdktools\srvperf\PerfBAGs\Tests }
@@ -271,4 +270,23 @@ Set-Alias -Name gwta   -Value Invoke-GitWorktreeAdd
 Set-Alias -Name gwtl   -Value Invoke-GitWorktreeList
 Set-Alias -Name gwtp   -Value Invoke-GitWorktreePrune
 
-Set-PoshPrompt -Theme robbyrussel
+Function Initialize-TReX {
+    Import-Module \\sesdfs\1Windows\TestContent\CORE\FUN\SrvPerf\Tools\TReXCLI\TReX-CLI.psd1
+    Import-Module \\sesdfs\1Windows\TestContent\CORE\FUN\SrvPerf\Tools\TestPassStatus\Latest\TestPassStatus.psd1
+}
+
+Set-Alias -Name intrex -Value Initialize-TReX
+
+Function Find-File {
+    Param (
+        [Parameter(Position = 0)]
+        [string]
+        $path,
+        [Parameter(Position = 1)]
+        [string]
+        $filePattern
+    )
+    where.exe /T /R $path $filePattern
+}
+
+Set-Alias -Name ff -Value Find-File

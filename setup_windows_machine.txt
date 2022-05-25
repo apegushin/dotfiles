@@ -1,4 +1,7 @@
 # Install fonts - https://github.com/microsoft/cascadia-code/releases (PL for powerline version is what you want)
+# Install oh-my-posh:
+
+winget install oh-my-posh
 
 # Make symlinks on windows to powershell, vs code and windows terminal
 
