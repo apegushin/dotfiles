@@ -2,7 +2,15 @@
 # Install oh-my-posh:
 
 winget install oh-my-posh
+winget install nvim
 
 # Make symlinks on windows to powershell, vs code and windows terminal
 
-mklink "c:\Users\anpegush\OneDrive - Microsoft\Documents\PowerShell\Microsoft.Powershell_profile.ps1" "C:\Users\anpegush\dotfiles\Microsoft.PowerShell_profile.ps1"
+in elevated terminal:
+for both PS and Windows PS run:
+set-executionpolicy remotesigned
+
+$profile variable in PS shows the location of the profile file that PS expects
+New-Item -ItemType SymbolicLink -Path "~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1" -Target "~\dotfiles\Microsoft.PowerShell_profile.ps1"
+
+New-Item -ItemType SymbolicLink -Path "~\AppData\Local\nvim" -Target "C:\Users\anton\dotfiles\nvim\"

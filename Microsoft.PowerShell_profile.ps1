@@ -1,9 +1,9 @@
-oh-my-posh init pwsh --config $env:POSH_THEMES_PATH/kali.omp.json | Invoke-Expression
+oh-my-posh init pwsh --config $env:POSH_THEMES_PATH/rudolfs-light.omp.json | Invoke-Expression
 
 # cd aliases
-Function Set-AthenaTestsLocation { Set-Location -Path C:\Users\anpegush\src\os\src\sdktools\srvperf\PerfBAGs\Tests }
-Function Set-SrcLocation { Set-Location -Path C:\Users\anpegush\src }
-Function Set-DotfilesLocation { Set-Location -Path C:\Users\anpegush\dotfiles }
+Function Set-AthenaTestsLocation { Set-Location -Path ~\src\os\src\sdktools\srvperf\PerfBAGs\Tests }
+Function Set-SrcLocation { Set-Location -Path ~\src }
+Function Set-DotfilesLocation { Set-Location -Path ~\dotfiles }
 
 Set-Alias -Name DF -Value Set-DotfilesLocation
 Set-Alias -Name S  -Value Set-SrcLocation
