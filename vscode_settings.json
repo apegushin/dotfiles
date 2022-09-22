@@ -27,7 +27,7 @@
     },
     "editor.fontFamily": "Meslo LG M DZ",
     "editor.fontWeight": "normal",
-    "editor.fontSize": 13.5,
+    "editor.fontSize": 12.4,
     "editor.autoClosingBrackets": "never",
     "editor.autoClosingQuotes": "never",
     "editor.lineNumbers": "relative",
@@ -111,5 +111,6 @@
     "powershell.codeFormatting.autoCorrectAliases": true,
     "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
     "powershell.debugging.createTemporaryIntegratedConsole": true,
-    "workbench.sideBar.location": "right"
+    "workbench.sideBar.location": "right",
+    "window.commandCenter": true
 }
