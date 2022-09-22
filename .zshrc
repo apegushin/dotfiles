@@ -114,5 +114,6 @@ ulimit -c unlimited
 umask 022
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+[ -f ~/.cargo/env ] && source ~/.cargo/env
 
 cd "$HOME"
