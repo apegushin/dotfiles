@@ -3,9 +3,7 @@ if !exists('g:vscode')
 	let &packpath = &runtimepath
 	source ~/.vimrc
 else
-	set runtimepath^=~/.vim runtimepath+=~/.vim/after
 	set clipboard^=unnamed,unnamedplus
-	let &packpath = &runtimepath
 
 	set shiftwidth=4
 	set tabstop=4
