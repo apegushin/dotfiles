@@ -1,0 +1,129 @@
+# this is commented out due to ForwardX11Trusted gives out vim error.
+alias ssh='ssh -X -o TCPKeepAlive=yes'
+
+# make file ops interactive and verbose
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -iv'
+
+# switching between background processes
+alias j='jobs'
+alias f1='fg %1'
+alias f2='fg %2'
+alias f3='fg %3'
+
+# utility functions
+function mkcd {
+  if [ ! -n "$1" ]; then
+    echo "Enter a directory name"
+  elif [ -d $1 ]; then
+    echo "\`$1' already exists"
+  else
+    mkdir $1 && cd $1
+  fi
+}
+
+# development related aliases
+alias v="nvim"
+alias nv="nvim"
+alias b="byobu"
+alias t="tmux"
+alias tls="tmux ls"
+alias ta="tmux attach"
+alias mem5='ps auxf | sort -nr -k 4 | head -5'
+alias cpu5='ps auxf | sort -nr -k 3 | head -5'
+
+# global change-dir aliases
+alias -g S='~/src'
+alias -g DF='~/dotfiles'
+
+alias l='ls -lFh'     #size,show type,human readable
+alias la='ls -lAFh'   #long list,show almost all,show type,human readable
+alias lr='ls -tRFh'   #sorted by date,recursive,show type,human readable
+alias lt='ls -ltFh'   #long list,sorted by date,show type,human readable
+alias ll='ls -l'      #long list
+alias ldot='ls -ld .*'
+
+# git aliases
+alias g='git'
+
+alias ga='git add'
+alias gaa='git add --all'
+alias gapa='git add --patch'
+
+alias gb='git branch'
+alias gba='git branch --all'
+alias gbd='git branch --delete'
+alias gbD='git branch --delete --force'
+alias gbr='git branch --remote'
+alias gbvv='git branch -vv'
+
+alias gc='git commit --verbose'
+alias gc!='git commit --verbose --amend'
+alias gca='git commit --verbose --all'
+alias gca!='git commit -v -a --amend --no-edit'
+alias gcmsg='git commit --message'
+alias gcamsg='git commit --all --message'
+
+alias gco='git checkout'
+alias gcb='git checkout -b'
+
+alias gcf='git config --list'
+
+alias gcl='git clone --recurse-submodules'
+alias gclean='git clean --interactive -d'
+
+alias gcp='git cherry-pick'
+alias gcpa='git cherry-pick --abort'
+alias gcpc='git cherry-pick --continue'
+
+alias gd='git diff'
+alias gdca='git diff --cached'
+
+alias gf='git fetch'
+alias gfo='git fetch origin'
+
+alias glg='git log --stat'
+alias glgp='git log --stat --patch'
+alias glgg='git log --graph'
+alias glgga='git log --graph --decorate --all'
+alias glgm='git log --graph --max-count=10'
+alias glo='git log --oneline --decorate'
+alias glol="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset'"
+alias glols="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset' --stat"
+alias glod="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset'"
+alias glods="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset' --date=short"
+alias glola="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset' --all"
+alias glog='git log --oneline --decorate --graph'
+alias gloga='git log --oneline --decorate --graph --all'
+
+alias gpull='git pull'
+alias gpush='git push'
+alias gpushf='git push -f'
+
+alias gsh='git show'
+alias gss='git status --short'
+alias gst='git status'
+
+alias gstaa='git stash apply'
+alias gstc='git stash clear'
+alias gstd='git stash drop'
+alias gstl='git stash list'
+alias gstp='git stash pop'
+alias gsts='git stash show --text'
+
+alias grb='git rebase'
+alias grba='git rebase --abort'
+alias grbc='git rebase --continue'
+alias grbi='git rebase --interactive'
+
+alias gr='git remote'
+alias grvv='git remote -vv'
+
+alias gwt='git worktree'
+alias gwta='git worktree add'
+alias gwtl='git worktree list'
+alias gwtp='git worktree prune'
+
+# git log graph with dates and branches
+alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
