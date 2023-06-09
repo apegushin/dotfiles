@@ -18,9 +18,11 @@ export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
 # BIN PATH
 export GOBIN="/usr/local/go/bin"
 export USERBIN="$HOME/bin"
+export LOCALBIN="$HOME/.local/bin"
 
 # PATH
 export PATH="$USERBIN:$PATH"
 export PATH="$GOBIN:$PATH"
+export PATH="$LOCALBIN:$PATH"
 
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
