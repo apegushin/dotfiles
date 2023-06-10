@@ -11,17 +11,15 @@ sudo apt install zsh git tmux xclip htop vim terminator openconnect weechat curl
 # rdp
 sudo apt install remmina remmina-common remmina-plugin-rdp
 
+sudo apt install ripgrep
+sudo apt install fd-find
+
 # dev
-sudo apt install python clang g++ binutils build-essential meld
+sudo apt install build-essential meld python clang g++ binutils 
 
 # statview/statgen dependencies
 sudo apt install bison flex libcurl4-openssl-dev libjsoncpp-dev libncurses5-dev libsnmp-dev libreadline-dev postgresql libpq-dev postgresql-contrib sqlite3 libsqlite3-dev python-nose
 
-# generate docs
-sudo apt install doxygen texlive latexmk
-
-# are there fonts that I *need*?
-sudo apt install fonts-noto-mono
 
 # media and misc
 sudo apt install vlc
