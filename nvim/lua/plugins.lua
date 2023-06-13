@@ -35,20 +35,22 @@ packer.init({
 return packer.startup(function(use)
   -- My plugins here
   use "wbthomason/packer.nvim" -- Have packer manage itself
-  use "nvim-lua/popup.nvim" -- An implementation of the Popup API from vim in Neovim
-  use "nvim-lua/plenary.nvim" -- Useful lua functions used ny lots of plugins
-  use "nvim-lua/telescope.nvim"
-  use "BurntSushi/ripgrep" -- required by telescope for live_grep
-  use "sharkdp/fd" -- optional requirement for telescope
   use "yorik1984/newpaper.nvim"
-  use {
-    "nvim-lualine/lualine.nvim",
-    requires = { "nvim-tree/nvim-web-devicons", opt = true }
-  }
 
   use "nvim-tree/nvim-tree.lua"
   use "nvim-tree/nvim-web-devicons"
+  use "nvim-lualine/lualine.nvim"
+
+  use "nvim-lua/popup.nvim"
   use "nvim-treesitter/nvim-treesitter"
+  use {
+    "nvim-lua/telescope.nvim",
+    tag = "0.1.0",
+    requires = { { "nvim-lua/plenary.nvim" }}
+  }
+
+  use "BurntSushi/ripgrep" -- required by telescope for live_grep
+  use "sharkdp/fd" -- optional requirement for telescope
 
   use {
     "williamboman/mason.nvim",
@@ -62,4 +64,3 @@ return packer.startup(function(use)
     require("packer").sync()
   end
 end)
-
