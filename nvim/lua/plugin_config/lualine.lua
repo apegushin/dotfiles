@@ -1,7 +1,7 @@
 require("lualine").setup({
   options = {
     icons_enabled = true,
-    theme = "onelight"
+    theme = "Tomorrow"
   },
   -- example config of sections
   sections = {

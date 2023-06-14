@@ -1,3 +1,11 @@
 vim.keymap.set("i", "jj", "<ESC>")
 vim.keymap.set("n", "<leader>\\", ":nohlsearch<CR>")
+vim.keymap.set("n", "<C-s>", ":update<CR>")
+vim.keymap.set("i", "<C-s>", "<C-O>:update<CR>")
+vim.keymap.set("v", "<C-s>", "<C-C>:update<CR>")
+vim.keymap.set("n", "<leader>v", ":vsplit<CR>")
+vim.keymap.set("n", "<leader>s", ":split<CR>")
+vim.keymap.set("n", "<leader>b", ":bd<CR>")
+vim.keymap.set("n", "<leader>q", ":q<CR>")
+vim.keymap.set("n", "<leader>Q", ":qall<CR>")
 

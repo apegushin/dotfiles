@@ -27,6 +27,7 @@ function mkcd {
 alias v="nvim"
 alias nv="nvim"
 alias b="byobu"
+alias tmux="TERM=screen-256color-bce tmux"
 alias t="tmux"
 alias tls="tmux ls"
 alias ta="tmux attach"

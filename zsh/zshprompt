@@ -126,7 +126,7 @@ prompt_purification_setup() {
     ZSH_THEME_GIT_PROMPT_AHEAD="%B%F{green}%f%b "
 
     prompt_git_branch
-    PROMPT=$'%F{green}%n%f%F{yellow}@%f%F{green}%m%f %F{yellow}%~$(prompt_git_info)$(git_prompt_status)%f %F{blue}»%f '
+    PROMPT=$'%F{yellow}%n%f%F{green}@%f%F{yellow}%m%f %F{yellow}%~$(prompt_git_info)$(git_prompt_status)%f %F{blue}»%f '
 }
 
 prompt_purification_setup

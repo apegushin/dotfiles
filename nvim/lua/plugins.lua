@@ -35,7 +35,7 @@ packer.init({
 return packer.startup(function(use)
   -- My plugins here
   use "wbthomason/packer.nvim" -- Have packer manage itself
-  use "yorik1984/newpaper.nvim"
+  use "ramojus/mellifluous.nvim"
 
   use "nvim-tree/nvim-tree.lua"
   use "nvim-tree/nvim-web-devicons"
@@ -51,6 +51,15 @@ return packer.startup(function(use)
 
   use "BurntSushi/ripgrep" -- required by telescope for live_grep
   use "sharkdp/fd" -- optional requirement for telescope
+
+  use "christoomey/vim-tmux-navigator"
+  use "tpope/vim-fugitive"
+  use "tpope/vim-commentary"
+
+  -- Rust tooling
+  use "mfussenegger/nvim-dap"
+  use "rcarriga/nvim-dap-ui"
+  use "simrat39/rust-tools.nvim"
 
   use {
     "williamboman/mason.nvim",

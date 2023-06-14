@@ -20,6 +20,7 @@ vim.o.splitright = true
 vim.o.splitbelow = true
 vim.o.ignorecase = true
 vim.o.smartcase = true
+vim.o.hlsearch = true
 vim.o.incsearch = true
 
 vim.o.tabstop = 2
@@ -27,6 +28,8 @@ vim.o.softtabstop = 2
 vim.o.shiftwidth = 2
 vim.o.shiftround = true
 vim.o.expandtab = true
+
+vim.o.background = "light"
 
 vim.bo.autoindent = true
 vim.bo.smartindent = true
