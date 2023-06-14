@@ -1,5 +1,7 @@
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
+alias sshag='eval "$(ssh-agent -s)"'
+alias sshad='ssh-add'
 
 # make file ops interactive and verbose
 alias cp='cp -iv'
