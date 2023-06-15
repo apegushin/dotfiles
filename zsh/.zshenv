@@ -6,7 +6,9 @@ export SRC="$HOME/src"
 export EDITOR="nvim"
 export VISUAL="nvim"
 
-export MANPAGER="less"
+export MANPAGER="nvim +Man!"
+# in case nvim does not work as man pager, uncomment the 'less' option
+#export MANPAGER="less"
 
 export HISTFILE=~/.zsh_histfile
 export HISTSIZE=10000
