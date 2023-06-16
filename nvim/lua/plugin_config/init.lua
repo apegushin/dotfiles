@@ -5,4 +5,5 @@ require("plugin_config.telescope")
 require("plugin_config.treesitter")
 require("plugin_config.lsp_config")
 require("plugin_config.completions")
+require("plugin_config.git_tools")
 

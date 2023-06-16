@@ -52,8 +52,10 @@ return packer.startup(function(use)
   use "BurntSushi/ripgrep" -- required by telescope for live_grep
   use "sharkdp/fd" -- optional requirement for telescope
 
-  use "christoomey/vim-tmux-navigator"
   use "tpope/vim-fugitive"
+  use "lewis6991/gitsigns.nvim"
+
+  use "christoomey/vim-tmux-navigator"
   use "tpope/vim-commentary"
 
   -- Rust tooling
