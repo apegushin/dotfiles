@@ -35,7 +35,7 @@ packer.init({
 return packer.startup(function(use)
   -- My plugins here
   use "wbthomason/packer.nvim" -- Have packer manage itself
-  use "ramojus/mellifluous.nvim"
+  use "apegushin/mellifluous.nvim"
 
   use "nvim-tree/nvim-tree.lua"
   use "nvim-tree/nvim-web-devicons"
