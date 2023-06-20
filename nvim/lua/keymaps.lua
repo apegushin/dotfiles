@@ -1,5 +1,5 @@
 vim.keymap.set("i", "jj", "<ESC>")
-vim.keymap.set("n", "<leader>\\", ":nohlsearch<CR>")
+vim.keymap.set("n", "<leader>n", ":nohlsearch<CR>")
 vim.keymap.set("n", "<C-s>", ":update<CR>")
 vim.keymap.set("i", "<C-s>", "<C-O>:update<CR>")
 vim.keymap.set("v", "<C-s>", "<C-C>:update<CR>")
