@@ -8,4 +8,4 @@ vim.keymap.set("n", "<leader>-", ":split<CR>")
 vim.keymap.set("n", "<leader>x", ":bd<CR>")
 vim.keymap.set("n", "<leader>c", ":close<CR>")
 vim.keymap.set("n", "<leader>q", ":qall<CR>")
-
+vim.keymap.set("n", "<leader>r", ":source ~/.config/nvim/init.lua<CR>")
