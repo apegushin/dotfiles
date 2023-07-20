@@ -17,8 +17,13 @@ export SAVEHIST=10000
 export XDG_CONFIG_HOME=$HOME/.config
 export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
 
+# GOLANG dev
+export GOOS="linux"
+export GOPATH="$HOME/go"
+export GOPRIVATE=github.com/microsoft/*,dev.azure.com/*,msazure.visualstudio.com/*,github.com/anpegush*
+
 # BIN PATH
-export GOBIN="/usr/local/go/bin"
+export GOBIN="$GOPATH/bin"
 export USERBIN="$HOME/bin"
 export LOCALBIN="$HOME/.local/bin"
 
