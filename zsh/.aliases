@@ -1,7 +1,25 @@
+# utility functions
+function mkcd {
+  if [ ! -n "$1" ]; then
+    echo "Enter a directory name"
+  elif [ -d $1 ]; then
+    echo "\`$1' already exists"
+  else
+    mkdir $1 && cd $1
+  fi
+}
+
+function add_ssh_keys {
+  keys=`ls -I "*.pub" -I "authorized_keys" -I "config" -I "known_hosts*"`
+  for key in $keys; do
+    ssh-add $key
+  done
+}
+
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
 alias sshag='eval "$(ssh-agent -s)"'
-alias sshad='ssh-add'
+alias sshad=add_ssh_keys
 
 # make file ops interactive and verbose
 alias cp='cp -iv'
@@ -14,18 +32,9 @@ alias f1='fg %1'
 alias f2='fg %2'
 alias f3='fg %3'
 
-# utility functions
-function mkcd {
-  if [ ! -n "$1" ]; then
-    echo "Enter a directory name"
-  elif [ -d $1 ]; then
-    echo "\`$1' already exists"
-  else
-    mkdir $1 && cd $1
-  fi
-}
-
 # development related aliases
+alias lg="lazygit"
+alias top="btm"
 alias v="nvim"
 alias nv="nvim"
 alias b="byobu"

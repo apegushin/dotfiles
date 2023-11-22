@@ -38,6 +38,9 @@ return packer.startup(function(use)
   use "apegushin/mellifluous.nvim"
   use "apegushin/edge"
   use "apegushin/vim-hybrid-material"
+  use "loliee/vim-patatetoy"
+  use "luckydev/150colors"
+  use "flazz/vim-colorschemes"
 
   use "nvim-tree/nvim-tree.lua"
   use "nvim-tree/nvim-web-devicons"
