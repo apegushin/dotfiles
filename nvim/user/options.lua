@@ -12,6 +12,7 @@ return {
     shiftwidth = 4,
     shiftround = true,
     expandtab = false,
+    background = "light",
   },
   g = {
     mapleader = " ", -- sets vim.g.mapleader

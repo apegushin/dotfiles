@@ -33,6 +33,9 @@ return {
     -- quick save
     -- ["<C-s>"] = { ":w!<cr>", desc = "Save File" },  -- change description but the same command
   },
+  i = {
+    ["<C-s>"] = { "<ESC>:w!<cr>a", desc = "Save File and return to Insert mode" },
+  },
   t = {
     -- setting a mapping to false will disable it
     -- ["<esc>"] = false,

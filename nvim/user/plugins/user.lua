@@ -9,7 +9,5 @@ return {
   --     require("lsp_signature").setup()
   --   end,
   -- },
-  {
-    "luckydev/150colors"
-  }
+    "apegushin/onedark.nvim",
 }

@@ -18,8 +18,8 @@ export XDG_CONFIG_HOME=$HOME/.config
 export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
 
 # GOLANG dev
-export GOOS="windows"
-#export GOOS="linux"
+#export GOOS="windows"
+export GOOS="linux"
 export GOPATH="$HOME/go"
 export GOBIN="$GOPATH/bin"
 export GOPRIVATE=github.com/microsoft/*,dev.azure.com/*,msazure.visualstudio.com/*,github.com/anpegush*
