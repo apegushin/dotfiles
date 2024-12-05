@@ -1,2 +1,2 @@
 TODOs:
-# setup NTP
+- setup NTP
