@@ -1,4 +1,5 @@
-oh-my-posh init pwsh --config $env:POSH_THEMES_PATH/rudolfs-light.omp.json | Invoke-Expression
+#oh-my-posh init pwsh --config $env:POSH_THEMES_PATH/rudolfs-light.omp.json | Invoke-Expression
+oh-my-posh init pwsh --config $env:POSH_THEMES_PATH/pure.omp.json | Invoke-Expression
 
 # cd aliases
 Function Set-AthenaTestsLocation { Set-Location -Path ~\src\os\src\sdktools\srvperf\PerfBAGs\Tests }
