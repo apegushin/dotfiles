@@ -1,9 +1,14 @@
 # Enable colors and load up the prompt
 autoload -U colors && colors
 
-fpath=("$HOME/dotfiles/zsh" $fpath)
-autoload -Uz zshprompt; zshprompt
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="tjkirch"
+plugins=(git)
+source $ZSH/oh-my-zsh.sh
 
+# old manually created zshprompt. uncomment it, when tired of oh-my-zsh
+#fpath=("$HOME/dotfiles/zsh" $fpath)
+#autoload -Uz zshprompt; zshprompt
 
 # Enable autocomplete
 autoload -Uz compinit
