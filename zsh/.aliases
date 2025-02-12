@@ -10,16 +10,22 @@ function mkcd {
 }
 
 function add_ssh_keys {
+  cd ~/.ssh
   keys=`ls -I "*.pub" -I "authorized_keys" -I "config" -I "known_hosts*"`
   for key in $keys; do
     ssh-add $key
   done
+  cd -
 }
 
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
 alias sshag='eval "$(ssh-agent -s)"'
 alias sshad=add_ssh_keys
+
+alias k='kubectl'
+alias kgn='kubectl get nodes -A -o wide'
+alias kgp='kubectl get pods -A'
 
 # make file ops interactive and verbose
 alias cp='cp -iv'

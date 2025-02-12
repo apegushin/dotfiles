@@ -80,3 +80,6 @@ export NVM_DIR="$HOME/.config/nvm"
 
 # Unset the following option to allow paste into terminal without capitalized last letter
 unset zle_bracketed_paste
+
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C /usr/bin/terraform terraform
