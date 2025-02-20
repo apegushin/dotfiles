@@ -9,9 +9,27 @@ function mkcd {
   fi
 }
 
+function sysrefresh {
+  if [ -f /etc/os-release ]; then
+    . /etc/os-release
+    if [ "$ID" = "ubuntu" ]; then
+      echo "Updating Ubuntu system"
+      sudo apt update; sudo apt upgrade -y; sudo apt autoremove -y; sudo apt autoclean -y;
+    elif [ "$ID" = "manjaro"]; then
+      echo "Updating Manjaro system"
+      sudo pacman -Syu
+    else
+      echo "Failed to recognize the OS ID:"
+      echo "$ID"
+    fi
+  else
+    echo "File os-release not found. Can not determine OS ID"
+  fi
+}
+
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
-alias sshag='eval "$(ssh-agent -s)"'
+alias sshagent='eval "$(ssh-agent -s)"'
 
 alias k='kubectl'
 alias kgn='kubectl get nodes -A -o wide'
