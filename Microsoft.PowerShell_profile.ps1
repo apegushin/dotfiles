@@ -140,17 +140,7 @@ Function Invoke-GitCherryPick {
     )
     git cherry-pick $hash0 $hash1 $hash2 $hash3 $hash4 $hash5 $hash6 $hash7 $hash8 $hash9
 }
-Function Invoke-GitDiff {
-    Param (
-        [Parameter(Position = 0)]
-        [string]
-        $hashA,
-        [Parameter(Position = 1)]
-        [string]
-        $hashB
-    )
-    git diff $hashA $hashB
-}
+Function Invoke-GitDiff { git diff }
 Function Invoke-GitDiffCached { git diff --cached }
 Function Invoke-GitFetch {
     Param (
