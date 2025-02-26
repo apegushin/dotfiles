@@ -15,7 +15,7 @@ function sysrefresh {
     if [ "$ID" = "ubuntu" ]; then
       echo "Updating Ubuntu system"
       sudo apt update; sudo apt upgrade -y; sudo apt autoremove -y; sudo apt autoclean -y;
-    elif [ "$ID" = "manjaro"]; then
+    elif [ "$ID" = "manjaro" ]; then
       echo "Updating Manjaro system"
       sudo pacman -Syu
     else
@@ -26,6 +26,8 @@ function sysrefresh {
     echo "File os-release not found. Can not determine OS ID"
   fi
 }
+
+alias sr='sysrefresh'
 
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
