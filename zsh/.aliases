@@ -31,7 +31,12 @@ alias sr='sysrefresh'
 
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
+
 alias sshagent='eval "$(ssh-agent -s)"'
+alias sshaddmsftid='ssh-add ~/.ssh/id_anpegush_msft_rsa'
+alias sshaddgmailid='ssh-add ~/.ssh/id_apegushin_gmail_rsa'
+alias msftsshid='pkill ssh-agent; sshagent; sshaddmsftid'
+alias gmailsshid='pkill ssh-agent; sshagent; sshaddgmailid'
 
 alias k='kubectl'
 alias kgn='kubectl get nodes -A -o wide'
