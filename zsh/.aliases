@@ -42,6 +42,9 @@ alias k='kubectl'
 alias kgn='kubectl get nodes -A -o wide'
 alias kgp='kubectl get pods -A'
 
+# helpful utils
+alias utcnow='date -u +"%D %T"'
+
 # make file ops verbose
 alias cp='cp -v'
 alias mv='mv -v'
