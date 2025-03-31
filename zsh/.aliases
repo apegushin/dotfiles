@@ -17,7 +17,10 @@ function sysrefresh {
       sudo apt update; sudo apt upgrade -y; sudo apt autoremove -y; sudo apt autoclean -y;
     elif [ "$ID" = "manjaro" ]; then
       echo "Updating Manjaro system"
-      sudo pacman -Syu
+      echo "Removing old sync DB first, then re-syncing and updating"
+      sudo rm -rf /var/lib/pacman/sync
+      sudo pacman -Syy
+      sudo pacman -Syyu
     else
       echo "Failed to recognize the OS ID:"
       echo "$ID"
