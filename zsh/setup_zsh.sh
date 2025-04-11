@@ -5,7 +5,7 @@ sudo apt update; sudo apt upgrade -y;
 sudo apt install -y zsh zsh-syntax-highlighting
 
 # Install additional utilities
-sudo apt install -y curl tmux htop xclip git ranger ripgrep build-essential python clang g++ binutils
+sudo apt install -y curl tmux htop xclip git ranger ripgrep build-essential python clang g++ binutils shellcheck
 
 # Create symlinks to zsh dot-files and enjoy
 ln -s ~/dotfiles/zsh/.zshrc ~/.zshrc
