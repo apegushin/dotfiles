@@ -19,8 +19,7 @@ function sysrefresh {
       echo "Updating Manjaro system"
       echo "Removing old sync DB first, then re-syncing and updating"
       sudo rm -rf /var/lib/pacman/sync
-      sudo pacman -Syy
-      sudo pacman -Syyu
+      sudo pacman -Syyu --noconfirm
     else
       echo "Failed to recognize the OS ID:"
       echo "$ID"
