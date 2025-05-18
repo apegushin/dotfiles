@@ -22,11 +22,9 @@ export USERBIN="$HOME/bin"
 export USERLOCALBIN="$HOME/.local/bin"
 
 # GOLANG dev
-#export GOOS="windows"
 export GOOS="linux"
 export GOBIN="$HOME/go/bin"
 export GOPATH=$USERBIN
-export GOPRIVATE=github.com/microsoft/*,dev.azure.com/*,msazure.visualstudio.com/*,github.com/anpegush*
 
 # PATH
 export PATH="$GOBIN:$PATH"

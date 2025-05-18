@@ -2,7 +2,8 @@
 autoload -U colors && colors
 
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="philips"
+ZSH_THEME="flazz"
+#ZSH_THEME="philips"
 plugins=(git)
 source $ZSH/oh-my-zsh.sh
 

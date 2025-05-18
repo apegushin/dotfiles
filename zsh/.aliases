@@ -35,9 +35,7 @@ alias sr='sysrefresh'
 alias ssh='ssh -X -o TCPKeepAlive=yes'
 
 alias sshagent='eval "$(ssh-agent -s)"'
-alias sshaddmsftid='ssh-add ~/.ssh/id_anpegush_msft_rsa'
 alias sshaddgmailid='ssh-add ~/.ssh/id_apegushin_gmail_rsa'
-alias msftsshid='pkill ssh-agent; sshagent; sshaddmsftid'
 alias gmailsshid='pkill ssh-agent; sshagent; sshaddgmailid'
 
 alias k='kubectl'
