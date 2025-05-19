@@ -12,8 +12,8 @@ function mkcd {
 function sysrefresh {
   if [ -f /etc/os-release ]; then
     . /etc/os-release
-    if [ "$ID" = "ubuntu" ]; then
-      echo "Updating Ubuntu system"
+    if [[ "$ID" = "ubuntu" || "$ID" = "linuxmint" ]]; then
+      echo "Updating $ID   system"
       sudo apt update; sudo apt upgrade -y; sudo apt autoremove -y; sudo apt autoclean -y;
     elif [ "$ID" = "manjaro" ]; then
       echo "Updating Manjaro system"
