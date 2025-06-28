@@ -1,4 +1,4 @@
-oh-my-posh init pwsh --config $env:POSH_THEMES_PATH/agnoster.omp.json | Invoke-Expression
+oh-my-posh init pwsh --config ~/dotfiles/robbyrussell-darker.omp.json | Invoke-Expression
 
 # cd aliases
 Function Set-SrcLocation { Set-Location -Path "~\src" }

@@ -50,24 +50,25 @@ set ideajoin
 set ideastatusicon=gray
 
 """ My Mappings -----------------------------
-" map <leader>f <Plug>(easymotion-s)
-" map <leader>e <Plug>(easymotion-f)
 
+" IDE wide
+map <leader>t <Action>(ActivateTerminalToolWindow)
+map <leader>o <Action>(OpenFile)
+map <leader>s <Action>(SelectInProjectView)
+map <leader>a <Action>(Annotate)
+map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
+map <leader>b <Action>(ToggleLineBreakpoint)
+map <S-Space> <Action>(GotoNextError)
+
+" editor/dev
 map <leader>d <Action>(Debug)
 map <leader>r <Action>(RenameElement)
 map <leader>c <Action>(Stop)
 map <leader>z <Action>(ToggleDistractionFreeMode)
 
-map <leader>s <Action>(SelectInProjectView)
-map <leader>a <Action>(Annotate)
-map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
-map <S-Space> <Action>(GotoNextError)
-
 " Reformat the current line only
 map <leader>l V<Action>(ReformatCode)
 
-" map <leader>b <Action>(ToggleLineBreakpoint)
-" map <leader>o <Action>(FileStructurePopup)
 
 " Just makes me nervous
 " map H h
