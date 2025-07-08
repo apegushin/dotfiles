@@ -63,7 +63,7 @@ map <S-Space> <Action>(GotoNextError)
 " editor/dev
 map <leader>d <Action>(Debug)
 map <leader>r <Action>(RenameElement)
-map <leader>c <Action>(Stop)
+map <leader>c <Action>(CommentByLineComment)
 map <leader>z <Action>(ToggleDistractionFreeMode)
 
 " Reformat the current line only
