@@ -24,6 +24,7 @@ set cursorline
 
 set history=500
 set clipboard+=unnamed
+set clipboard+=ideaput
 
 " global is the default for replace
 set gdefault
@@ -52,13 +53,34 @@ set ideastatusicon=gray
 """ My Mappings -----------------------------
 
 " IDE wide
-map <leader>t <Action>(ActivateTerminalToolWindow)
+map <leader>t <Action>(Terminal.OpenInTerminal)
 map <leader>o <Action>(OpenFile)
 map <leader>s <Action>(SelectInProjectView)
 map <leader>a <Action>(Annotate)
 map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
 map <leader>b <Action>(ToggleLineBreakpoint)
 map <S-Space> <Action>(GotoNextError)
+
+map <leader>\ <Action>(SplitVertically)
+map <leader>- <Action>(SplitHorizontally)
+map <leader>= <Action>(Unsplit)
+
+sethandler <c-j> a:vim
+sethandler <c-k> a:vim
+sethandler <c-p> a:vim
+sethandler <c-n> a:vim
+
+nnoremap <c-h> <c-w>h
+nnoremap <c-l> <c-w>l
+nnoremap <c-j> <c-w>j
+nnoremap <c-k> <c-w>k
+
+nnoremap <c-p> <up>
+nnoremap <c-n> <down>
+
+map <S-TAB> <Action>(PreviousTab)
+map <TAB> <Action>(NextTab)
+map <Leader>q <Action>(CloseContent)
 
 " editor/dev
 map <leader>d <Action>(Debug)
