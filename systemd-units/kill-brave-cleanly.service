@@ -1,0 +1,13 @@
+[Unit]
+Description=Close brave browser cleanly at reboot
+DefaultDependencies=no
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=killall brave --wait
+
+[Install]
+WantedBy=halt.target reboot.target shutdown.target

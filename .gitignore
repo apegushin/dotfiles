@@ -3,6 +3,7 @@
 .fonts/.uuid
 icons/clarity/scalable
 icons/clarity/
+.idea/
 
 .saves.*
 .gitignore
