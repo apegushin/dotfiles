@@ -1,0 +1,21 @@
+[global_config]
+  inactive_color_offset = 1.0
+[keybindings]
+[profiles]
+  [[default]]
+    background_color = "#f2f2f2"
+    foreground_color = "#000000"
+    show_titlebar = False
+    scrollbar_position = hidden
+    scrollback_infinite = True
+    palette = "#000000:#a60000:#006800:#6f5500:#0031a9:#721045:#005e8b:#a6a6a6:#595959:#972500:#00663f:#884900:#3548cf:#531ab6:#005f5f:#595959"
+    bold_is_bright = True
+[layouts]
+  [[default]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+    [[[child1]]]
+      type = Terminal
+      parent = window0
+[plugins]
