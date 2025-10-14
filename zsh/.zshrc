@@ -7,7 +7,7 @@ source $ZSH/oh-my-zsh.sh
 zmodload zsh/complist
 autoload -Uz colors && colors
 autoload -Uz compinit && compinit
-autoload -Uz tetris
+autoload -Uz tetriscurses
 
 # cmp opts
 zstyle ':completion:*' menu select
