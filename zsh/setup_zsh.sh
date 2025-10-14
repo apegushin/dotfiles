@@ -2,7 +2,7 @@
 sudo apt update; sudo apt upgrade -y;
 
 # Install zsh with syntax highlighting plugin first
-sudo apt install -y zsh zsh-syntax-highlighting
+sudo apt install -y zsh zsh-syntax-highlighting zsh-autosuggestions
 
 # Install additional utilities
 sudo apt install -y curl tmux htop xclip git ranger ripgrep build-essential python clang g++ binutils shellcheck
