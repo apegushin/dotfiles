@@ -15,8 +15,6 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
 
-export FZF_CTRL_R_OPTS="--style minimal --color 16 --info inline --no-sort --no-preview" # separate opts for history widget
-
 # history opts
 HISTSIZE=1000000
 SAVEHIST=1000000
