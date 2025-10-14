@@ -1,18 +1,31 @@
-# Enable colors and load up the prompt
-autoload -U colors && colors
-
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="flazz"
-#ZSH_THEME="philips"
 plugins=(git)
 source $ZSH/oh-my-zsh.sh
 
-# Enable autocomplete
-autoload -Uz compinit
-zstyle ':completion:*' menu select
+# enable colors and completion
 zmodload zsh/complist
-compinit
-_comp_options+=(globdots)
+autoload -Uz colors && colors
+autoload -Uz compinit && compinit
+autoload -Uz tetris
+
+# cmp opts
+zstyle ':completion:*' menu select
+zstyle ':completion:*' special-dirs true # force . and .. to show in cmp menu
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
+
+# main zsh opts
+setopt append_history inc_append_history share_history # better history
+# on exit, history appends rather than overwrites; history is appended as soon as cmds executed; history shared across sessions
+setopt auto_menu menu_complete # autocmp first menu match
+setopt autocd # type a dir to cd
+setopt auto_param_slash # when a dir is completed, add a / instead of a trailing space
+setopt no_case_glob no_case_match # make cmp case insensitive
+setopt globdots # include dotfiles
+setopt extended_glob # match ~ # ^
+setopt nomatch
+setopt interactive_comments # allow comments in shell
+unsetopt prompt_sp # don't autoclean blanklines
 
 # Set keybindings to vim and use hjkl in autocomplete
 bindkey -v
@@ -44,8 +57,6 @@ zle-line-init() {
 zle -N zle-line-init
 echo -ne '\e[5 q' # Use beam shape cursor on startup.
 preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
-
-setopt appendhistory autocd extendedglob nomatch
 
 # Uncomment the following line to disable auto-setting terminal title.
 DISABLE_AUTO_TITLE="true"
