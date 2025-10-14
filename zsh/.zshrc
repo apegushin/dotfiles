@@ -26,6 +26,23 @@ setopt extended_glob # match ~ # ^
 setopt nomatch
 setopt interactive_comments # allow comments in shell
 unsetopt prompt_sp # don't autoclean blanklines
+unset zle_bracketed_paste # paste into terminal without capitalized last letter
+stty -ixon # ensure Ctrl-S is passed to the app (vim)
+
+DISABLE_AUTO_TITLE="true" # disable auto-setting terminal title
+ENABLE_CORRECTION="true" # enable command auto-correction.
+
+# Source aliases file
+[ -f ~/.aliases ] && source ~/.aliases
+
+source <(fzf --zsh) # integrate fzf into zsh
+
+# Source ZSH highlighting and autosuggestions plugins
+[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+ulimit -c unlimited
+umask 022
 
 # Set keybindings to vim and use hjkl in autocomplete
 bindkey -v
@@ -58,36 +75,4 @@ zle -N zle-line-init
 echo -ne '\e[5 q' # Use beam shape cursor on startup.
 preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 
-# Uncomment the following line to disable auto-setting terminal title.
-DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-ENABLE_CORRECTION="true"
-
-# this is to ensure Ctrl-S is passed to the app (vim)
-stty -ixon
-
-ulimit -c unlimited
-umask 022
-
-# FZF
-[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
-[ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
-
-# Source aliases file
-[ -f ~/.aliases ] && source ~/.aliases
-
-# Source ZSH highlighting plugin
-[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
 cd "$HOME"
-
-export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# Unset the following option to allow paste into terminal without capitalized last letter
-unset zle_bracketed_paste
-
-autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /usr/bin/terraform terraform
