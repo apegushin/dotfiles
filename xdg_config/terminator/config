@@ -1,4 +1,5 @@
 [global_config]
+  geometry_hinting = True
   inactive_color_offset = 1.0
 [keybindings]
 [profiles]
@@ -18,4 +19,5 @@
     [[[child1]]]
       type = Terminal
       parent = window0
+      profile = default
 [plugins]
