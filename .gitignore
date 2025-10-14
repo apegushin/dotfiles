@@ -3,6 +3,7 @@
 .fonts/.uuid
 icons/clarity/scalable
 icons/clarity/
+xdg_config/nvim/plugin/
 .idea/
 
 .saves.*
