@@ -35,29 +35,41 @@ packer.init({
 return packer.startup(function(use)
   -- My plugins here
   use "wbthomason/packer.nvim" -- Have packer manage itself
+
+  -- modus-operandi is my theme of choice
   use "apegushin/modus-themes.nvim"
-  use "loliee/vim-patatetoy"
+
+  -- file explorer
   use "nvim-tree/nvim-tree.lua"
+
+  -- set of text icons
   use "nvim-tree/nvim-web-devicons"
+
+  -- status line and tab-bar
   use "nvim-lualine/lualine.nvim"
   use "romgrk/barbar.nvim"
+
+  -- the claim is that fzf-lua is faster than telescope. test, confirm and choose one
   use "ibhagwan/fzf-lua"
 
   use "nvim-lua/popup.nvim"
   use "nvim-treesitter/nvim-treesitter"
   use {
-    "nvim-lua/telescope.nvim",
-    tag = "0.1.0",
-    requires = { { "nvim-lua/plenary.nvim" }}
+    'nvim-telescope/telescope.nvim', tag = '0.1.8',
+    requires = { {'nvim-lua/plenary.nvim'} }
   }
 
-  use "BurntSushi/ripgrep" -- required by telescope for live_grep
+  -- required by telescope for live_grep
+  use "BurntSushi/ripgrep"
 
+  -- I used to use these in vim, see if they're still useful now. tmux - unlikely
   use "tpope/vim-fugitive"
   use "tpope/vim-commentary"
   use "lewis6991/gitsigns.nvim"
-
   use "christoomey/vim-tmux-navigator"
+
+  -- which-key hit space and follow hints
+  use "folke/which-key.nvim"
 
   -- Automatically set up your configuration after cloning packer.nvim
   -- Put this at the end after all plugins
