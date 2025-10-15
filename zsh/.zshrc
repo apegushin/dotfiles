@@ -15,8 +15,6 @@ zstyle ':completion:*' special-dirs true # force . and .. to show in cmp menu
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
 
 # main zsh opts
-setopt append_history inc_append_history share_history # better history
-# on exit, history appends rather than overwrites; history is appended as soon as cmds executed; history shared across sessions
 setopt auto_menu menu_complete # autocmp first menu match
 setopt autocd # type a dir to cd
 setopt auto_param_slash # when a dir is completed, add a / instead of a trailing space
@@ -28,6 +26,18 @@ setopt interactive_comments # allow comments in shell
 unsetopt prompt_sp # don't autoclean blanklines
 unset zle_bracketed_paste # paste into terminal without capitalized last letter
 stty -ixon # ensure Ctrl-S is passed to the app (vim)
+
+# history opts
+HISTSIZE=1000000
+SAVEHIST=$HISTSIZE
+HISTDUP=erase
+HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space are not saved
+setopt appendhistory # on exit, history appends rather than overwrites
+setopt sharehistory # history shared across sessions
+setopt incappendhistory # history is appended as soon as cmds executed
+setopt histfindnodups
+setopt histignorealldups
+setopt histsavenodups
 
 DISABLE_AUTO_TITLE="true" # disable auto-setting terminal title
 ENABLE_CORRECTION="true" # enable command auto-correction.
