@@ -15,11 +15,6 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
 
-# history opts
-HISTSIZE=1000000
-SAVEHIST=1000000
-HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space are not saved
-
 # history files
 HISTFILE="$XDG_CACHE_HOME/zsh_history" # move histfile to cache
 export LESSHISTFILE="$XDG_CACHE_HOME/less_history"
