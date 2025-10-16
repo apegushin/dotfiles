@@ -1,9 +1,15 @@
+# oh-my-zsh setup (theme and plugins)
 export ZSH="$HOME/.oh-my-zsh"
-export ZSH_CUSTOM="${ZSH:-~/.oh-my-zsh}/custom}"
-fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
+export ZSH_CUSTOM="${ZSH:-~/.oh-my-zsh}/custom"
+
 ZSH_THEME="flazz"
 plugins=(git)
+
+fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
+fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/fzf-tab
+
 source "$ZSH/oh-my-zsh.sh"
+source "$ZSH_CUSTOM/plugins/fzf-tab/fzf-tab.plugin.zsh"
 
 # enable colors and completion
 zmodload zsh/complist
@@ -12,9 +18,10 @@ autoload -Uz compinit && compinit
 autoload -Uz tetriscurses
 
 # cmp opts
-zstyle ':completion:*' menu select
+zstyle ':completion:*' menu no # for fzf-tab to work correctly
 zstyle ':completion:*' special-dirs true # force . and .. to show in cmp menu
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
+zstyle ':fzf-tab:*' use-fzf-default-opts yes # for fzf-tab to pick up fzf colors
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # use ls-colors in completion menus
 
 # main zsh opts
 setopt auto_menu menu_complete # autocmp first menu match

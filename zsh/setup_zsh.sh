@@ -15,8 +15,13 @@ ln -s ~/dotfiles/zsh/.zshenv ~/.zshenv
 # Install oh-my-zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
+# install zsh completion plugin for zsh
 git clone https://github.com/zsh-users/zsh-completions.git \
 	${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions
+
+# install fzf-completion plugin that improves completions for fzf
+git clone https://github.com/Aloxaf/fzf-tab \
+	${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
 
 # Install rustup, rust and tooling
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
