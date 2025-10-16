@@ -15,5 +15,8 @@ ln -s ~/dotfiles/zsh/.zshenv ~/.zshenv
 # Install oh-my-zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
+git clone https://github.com/zsh-users/zsh-completions.git \
+	${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions
+
 # Install rustup, rust and tooling
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh

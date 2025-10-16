@@ -1,7 +1,9 @@
 export ZSH="$HOME/.oh-my-zsh"
+export ZSH_CUSTOM="${ZSH:-~/.oh-my-zsh}/custom}"
+fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 ZSH_THEME="flazz"
 plugins=(git)
-source $ZSH/oh-my-zsh.sh
+source "$ZSH/oh-my-zsh.sh"
 
 # enable colors and completion
 zmodload zsh/complist
