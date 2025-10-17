@@ -30,8 +30,8 @@ vim.o.shiftround = true
 vim.o.expandtab = false
 
 vim.o.encoding = "utf-8"
---vim.opt.listchars = { space = '.', tab = '| ' }
---vim.opt.list = true
+vim.opt.listchars = { space = '⋅', tab = '→ ' }
+vim.opt.list = true
 
 vim.o.background = "light"
 
