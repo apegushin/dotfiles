@@ -38,10 +38,6 @@ alias sshagent='eval "$(ssh-agent -s)"'
 alias sshaddgmailid='ssh-add ~/.ssh/id_apegushin_gmail_rsa'
 alias gmailsshid='pkill ssh-agent; sshagent; sshaddgmailid'
 
-alias k='kubectl'
-alias kgn='kubectl get nodes -A -o wide'
-alias kgp='kubectl get pods -A'
-
 # helpful utils
 alias utcnow='date -u +"%D %T"'
 

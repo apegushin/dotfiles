@@ -13,6 +13,7 @@ vim.o.showcmd = true
 vim.o.autoread = true
 vim.o.autowrite = true
 vim.o.cursorline = true
+vim.o.nu = true
 vim.o.relativenumber = true
 
 vim.o.showmatch = true

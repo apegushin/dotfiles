@@ -2,6 +2,7 @@
   geometry_hinting = True
   inactive_color_offset = 1.0
 [keybindings]
+  layout_launcher = ""
 [profiles]
   [[default]]
     background_color = "#f2f2f2"
