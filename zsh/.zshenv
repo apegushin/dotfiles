@@ -10,7 +10,7 @@ export MANPAGER="nvim +Man!"
 # in case nvim does not work as man pager, uncomment the 'less' option
 #export MANPAGER="less"
 
-export FZF_DEFAULT_OPTS="--color=bg+:#C2D1DC,fg+:#000000,gutter:-1"
+export FZF_DEFAULT_OPTS="--color=bg+:#C2D1DC,fg+:#000000,hl+:#721045,hl:#721045,gutter:-1"
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"

@@ -20,7 +20,7 @@ autoload -Uz tetriscurses
 # cmp opts
 zstyle ':completion:*' menu no # for fzf-tab to work correctly
 zstyle ':completion:*' special-dirs true # force . and .. to show in cmp menu
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # use ls-colors in completion menus
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} # use ls-colors in completion menus
 zstyle ':fzf-tab:*' use-fzf-default-opts yes # for fzf-tab to pick up fzf colors
 zstyle ':omz:plugins:alias-finder' autoload yes # disabled by default
 zstyle ':omz:plugins:alias-finder' longer yes # disabled by default
