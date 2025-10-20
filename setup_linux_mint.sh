@@ -20,6 +20,11 @@ sudo apt install -y git vim jq xclip python3 g++ clang binutils build-essential 
 sudo apt install -y bison flex postgresql postgresql-contrib sqlite3
 sudo apt install -y libjsoncpp-dev libsnmp-dev libsqlite3-dev
 
+LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | \grep -Po '"tag_name": *"v\K[^"]*')
+curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+tar xf lazygit.tar.gz lazygit
+sudo install lazygit -D -t /usr/local/bin/
+
 # Create symlinks to zsh dot-files and enjoy
 if [ -e ~/.zshenv ]; then
 	mv ~/.zshenv ~/.zshenv.bak
