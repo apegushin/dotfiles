@@ -1,192 +1,73 @@
-" Ignore indents caused by parentheses in FreeBSD style.
-function! IgnoreParenIndent()
-    let indent = cindent(v:lnum)
+" ============================================================================
+" general settings:
+set nocompatible
+set nobackup
+set noswapfile
+set nowrap
 
-    if indent > 4000
-        if cindent(v:lnum - 1) > 4000
-            return indent(v:lnum - 1)
-        else
-            return indent(v:lnum - 1) + 4
-        endif
-    else
-        return (indent)
-    endif
-endfun
+set lazyredraw
+set ttyfast
 
-set cindent
-set cinoptions=(4200,u4200,+0.5s,*500,:0,t0,U4200
-set indentexpr=IgnoreParenIndent()
-set indentkeys=0{,0},0),:,0#,!^F,o,O,e
 set noexpandtab
 set shiftwidth=8
 set tabstop=8
 
-set cursorline
-
-set mouse=a
-
-syntax on
-syntax enable
-
-" get vundle to install plugins
-filetype off
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-
-Plugin 'gmarik/Vundle.vim'
-Plugin 'scrooloose/nerdtree'
-Plugin 'christoomey/vim-tmux-navigator'
-Plugin 'octol/vim-cpp-enhanced-highlight'
-Plugin 'majutsushi/tagbar.git'
-Plugin 'moll/vim-bbye'
-Plugin 'tpope/vim-fugitive'
-Plugin 'junegunn/fzf'
-Plugin 'junegunn/fzf.vim'
-Plugin 'rking/ag.vim'
-Plugin 'tpope/vim-surround'
-Plugin 'tpope/vim-repeat'
-Plugin 'xolox/vim-misc'
-Plugin 'flazz/vim-colorschemes'
-Plugin 'morhetz/gruvbox'
-Plugin 'vimwiki/vimwiki'
-Plugin 'vim-airline/vim-airline'
-Plugin 'vim-airline/vim-airline-themes'
-"Plugin 'xolox/vim-colorscheme-switcher'
-
-call vundle#end()
-filetype plugin on
-filetype plugin indent on
-
-if has("gui_running")
-    set guioptions-=m  "remove menu bar
-    set guioptions-=T  "remove toolbar
-    set guioptions-=r  "remove right-hand scroll bar
-    set guioptions-=L  "remove left-hand scroll bar
-    set guifont=Droid\ Sans\ Mono\ for\ Powerline\ 9
-    colorscheme morning
-    let g:airline_theme='sol'
-    let g:airline_powerline_fonts = 1
-else
-    colorscheme reliable
-    let g:airline_theme='molokai'
-endif
-
-" highlight the active split/window
-augroup BgHighlight
-    autocmd!
-    autocmd WinEnter * set cursorline
-    autocmd WinEnter * set cc=80
-    autocmd WinLeave * set nocursorline
-    autocmd WinLeave * set cc=0
-augroup END
-
-" for when there are no splits - just show the 80 column
-set cc=80
-
-" highlight system.types/stat files as C-files
-augroup StatTypesHighlight
-	au BufRead,BufNewFile *.stat setfiletype cpp
-	au BufRead,BufNewFile *.types setfiletype cpp
-augroup END
-
-" general settings
-set nobackup
-set nocompatible
-set ttyfast
-set lazyredraw
-set noswapfile
 set history=500
+set autowrite
+set splitright
+set splitbelow
 
-" Always show the status bar, and use a particular format.
-set laststatus=2
-set ruler
-
-" global is the default for replace
+" ============================================================================
+" search settings:
 set gdefault
-
-" ignore case during search, but not if one of the letters is upper case
 set ignorecase
 set smartcase
-
-" highlight all strings that match search pattern
 set hlsearch
-" to move to the first occurence of search pattern
 set incsearch
+
+" ============================================================================
+" UI settings:
+colorscheme morning
+set background=light
+syntax on
+syntax enable
+set number
+set relativenumber
+set cursorline
+set cc=80
+set showtabline=2
+set laststatus=2
+set ruler
+set nohidden
+set mouse=a
+set backspace=indent,eol,start
+" Show tabs and trailing whitespace.
+set list
+set listchars=tab:»\ ,extends:#,nbsp:.
+" possible tab symbols: → ⇢ → ↦ ⤏ ⇢
+" Use the below highlight group when displaying bad whitespace is desired.
+highlight BadWhitespace ctermbg=red guibg=#A70606
 
 " make quickfix window occupy the whole width
 au FileType qf wincmd K
 
-" autosave on :make, etc.
-set autowrite
-set splitright
-set splitbelow
-set nowrap
-
-" when closing tab, remove the buffer
-set nohidden
-
-set backspace=indent,eol,start
-
-" vimwiki settings - markdown and ~/notes for the path
-let g:vimwiki_list = [{'path': '~/notes/',
-                     \ 'syntax': 'markdown', 'ext': '.md'}]
-
-" key bindings
-nnoremap <c-t> :Files<CR>
-nnoremap <c-b> :Buffers<CR>
-
+" ============================================================================
+" key bindings:
+" jj == ESC, leader - SPACE
 inoremap jj <ESC>
 
-" NERDtree options
-let NERDTreeWinSize = 28
-let NERDTreeIgnore = ['\.o$', '\.d$']
-
-" netrw hide .d and .o files from the explorer
-let g:netrw_list_hide= '.*\.d$,.*\.o$'
-
-" tabline settings (always show, format)
-set showtabline=2
-
-" vim airline status line settings
-let g:airline_left_sep=''
-let g:airline_right_sep=''
-let g:airline_section_warning = 0
-let g:airline_section_c = '%t'
-let g:airline#extensions#branch#enabled = 1
-let g:airline#extensions#tabline#enabled = 1
-let g:airline#extensions#tabline#buffer_nr_show = 0
-" configure the formatting of filenames (see |filename-modifiers|)
-let g:airline#extensions#tabline#fnamemod = ':t'
-let g:airline#extensions#tabline#show_buffers = 1
-" tab_nr_type 0 is for #splits and >0 for tab-number
-let g:airline#extensions#tabline#tab_nr_type = 1
-" so ask for tab number but then specify that you don't want it :)
-let g:airline#extensions#tabline#show_tab_nr = 0
-let g:airline#extensions#tabline#left_sep = ' '
-let g:airline#extensions#tabline#left_alt_sep = '|'
-" don't want a function name at expense of a git branch or filename
-let g:airline#extensions#tagbar#enabled = 0
+" break a line by hitting K in normal mode.
+nnoremap K i<CR><Esc>
 
 " Save/save and close buffer/save and close vim shortcuts
 noremap <C-s> :update<CR>
 vnoremap <C-s> <C-C>:update<CR>
 inoremap <C-s> <C-O>:update<CR>
 
-nnoremap <M-p> "0p
-vnoremap <M-p> "0p
-
 map <C-h> <C-w>h
 map <C-j> <C-w>j
 map <C-k> <C-w>k
 map <C-l> <C-w>l
-
-" break a line by hitting K in normal mode.
-nnoremap K i<CR><Esc>
-
-" Show tabs and trailing whitespace.
-set list
-set listchars=tab:»\ ,extends:#,nbsp:.
-" possible tab symbols: → ⇢ → ↦ ⤏ ⇢
 
 " Automatically insert a closing brace if {<cr> is typed.
 inoremap {<cr> {<cr>}<esc>O
@@ -198,22 +79,13 @@ map <silent> \ :let @/=""<cr>
 let mapleader=" "
 
 " common leader usages: window splits, sizes, etc.
-nnoremap <leader>a :Ag 
 nnoremap <leader>f :file<CR>
 nnoremap <leader>l /\%>80v.\+<CR>
 nnoremap <leader>q :q<CR>
-nnoremap <leader>v :vsplit<CR>
-nnoremap <leader>s :split<CR>
+nnoremap <leader>\ :vsplit<CR>
+nnoremap <leader>- :split<CR>
 nnoremap <leader>c :copen 6<CR>
 nnoremap <leader>C :cclose<CR>
-nnoremap <leader>n :set number! relativenumber!<CR>
-nnoremap <leader>N :NERDTreeToggle<CR>
-nnoremap <leader>g :TagbarOpen fj<CR>
-
-nnoremap <leader>o :Explore<CR>
-nnoremap <leader>so :Se.<CR>
-nnoremap <leader>vo :Vex.<CR>
-nnoremap <leader>b :Bdelete<CR>
 
 nnoremap <leader><Up> <C-w>-
 nnoremap <leader><Down> <C-w>+
@@ -224,31 +96,9 @@ nnoremap <leader>= <C-w>=
 " remove trailing whitespaces with leader+rw
 nnoremap <silent> <leader>rw :let _s=@/<Bar>:%s/\s\+$//e<Bar>:let @/=_s<Bar>:nohl<CR>
 
-" git/fugitive related bindings
-nnoremap <leader>gs :Gstatus<CR>
-nnoremap <leader>gd :Gdiff<CR>
-
 " Open my vimrc file to quickly edit it
 nnoremap <silent> <leader>ev :e $MYVIMRC<CR>
 nnoremap <silent> <leader>sv :source $MYVIMRC<CR>
-
-nnoremap <leader>icc i/*  */<ESC>hhi
-nnoremap <leader>ic iclass  {<CR>public:<CR><CR>};<ESC>kkxkelli
-nnoremap <leader>it itemplate<typename T><CR>class  {<CR>public:<CR><CR>};<ESC>kkxkelli
-nnoremap <leader>i" i#include ""<ESC>i
-nnoremap <leader>ii i#include <><ESC>i
-nnoremap <leader>is i#include <string><CR>
-nnoremap <leader>im i#include <map><CR>
-nnoremap <leader>iv i#include <vector><CR>
-nnoremap <leader>iio i#include <iostream><CR>
-
-set cscopequickfix=s-,g-,t-,f-,i-,c-,d-,e-
-
-" buffer and Tagbar navigation
-let g:tagbar_compact = 1
-let g:tagbar_right = 1
-let g:tagbar_vertical = 0
-let g:tagbar_width = 28
 
 " 'quote' a word
 nnoremap '' :silent! normal mpea'<Esc>bi'<Esc>`pl<Esc><Esc>
@@ -263,35 +113,3 @@ set wildmode=list:longest,full
 nnoremap <tab> %
 vnoremap <tab> %
 
-" Use the below highlight group when displaying bad whitespace is desired.
-highlight BadWhitespace ctermbg=red guibg=#A70606
-
-" Display tabs at the beginning of a line in Python mode as bad.
-au BufRead,BufNewFile *.py,*.pyw match BadWhitespace /^\t\+/
-" Make trailing whitespace be flagged as bad.
-au BufRead,BufNewFile *.py,*.pyw,*.c,*.cxx,*.cpp,*.h match BadWhitespace /\s\+$/
-
-if has("gui_running")
-    hi ColorColumn guibg=#DADADA
-    hi VertSplit guibg=#B0B0B0 guifg=#333333
-    hi CursorLine guibg=#FFFFD7
-else
-" light background schemes additional settings
-    hi Normal ctermfg=238 ctermbg=none
-    hi ColorColumn ctermbg=186
-    hi CursorLine ctermbg=230 ctermfg=none cterm=none
-    hi Special ctermfg=13
-    hi SpecialKey ctermfg=244
-    hi VertSplit ctermbg=238 ctermfg=230
-    hi Search ctermbg=150 ctermfg=239
-    hi Visual ctermbg=148
-" dark backgrounds use the following settings:
-   "hi Normal ctermfg=250
-"   hi ColorColumn ctermbg=239
-"   hi CursorLine ctermbg=242 ctermfg=none cterm=none
-"   hi Special ctermfg=13
-"   hi SpecialKey ctermfg=244
-"   hi VertSplit ctermbg=7 ctermfg=239
-"   hi Search ctermbg=180 ctermfg=239
-   "hi Normal ctermbg=none
-endif
