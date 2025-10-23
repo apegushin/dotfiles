@@ -1,5 +1,3 @@
-require("options")
-require("keymaps")
-
-require("plugins")
-require("plugin_config")
+require("config.lazy")
+require("config.options")
+require("config.keymaps")
