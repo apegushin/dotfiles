@@ -58,7 +58,9 @@ ENABLE_CORRECTION="true" # enable command auto-correction.
 # Source aliases file
 [ -f ~/.aliases ] && source ~/.aliases
 
+# Integrate utils: fzf, uv
 source <(fzf --zsh) # integrate fzf into zsh
+[ -f "$HOME/.local/share/../bin/env" ] && source "$HOME/.local/share/../bin/env" && eval "$(uv generate-shell-completion zsh)"
 
 ulimit -c unlimited
 umask 022

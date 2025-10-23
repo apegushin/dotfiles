@@ -37,4 +37,3 @@ export PATH="$USERBIN:$PATH"
 export PATH="$USERLOCALBIN:$PATH"
 
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
-. "$HOME/.cargo/env"
