@@ -53,12 +53,17 @@ set ideastatusicon=gray
 """ My Mappings -----------------------------
 
 " IDE wide
-map <leader>t <Action>(Terminal.OpenInTerminal)
+map c-t <Action>(ActivateTerminalToolWindow)
 map <leader>o <Action>(OpenFile)
 map <leader>s <Action>(SelectInProjectView)
 map <leader>a <Action>(Annotate)
 map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
 map <leader>b <Action>(ToggleLineBreakpoint)
+map <leader>\ <Action>(SplitVertically)
+map <leader>- <Action>(SplitHorizontally)
+map <leader>x <Action>(Unsplit)
+map <leader>sv :source ~/.ideavimrc<CR>
+
 map <S-Space> <Action>(GotoNextError)
 
 map <leader>\ <Action>(SplitVertically)

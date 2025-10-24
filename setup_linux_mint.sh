@@ -81,10 +81,10 @@ if [ -d ~/.config/ranger ]; then
 fi
 ln -s ~/dotfiles/xdg_config/ranger ~/.config/ranger
 
-if [ -e ~/.ideavimrc ]; then
-	mv ~/.ideavimrc ~/.ideavimrc.bak
+if [ -d ~/.config/ideavim ]; then
+	mv ~/.config/ideavim ~/.config/ideavim.bak
 fi
-ln -s ~/dotfiles/jetbrains/.ideavimrc ~/.ideavimrc
+ln -s ~/dotfiles/xdg_config/ideavim ~/.config/ideavim
 
 
 # install Brave Browser
