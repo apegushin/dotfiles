@@ -38,9 +38,6 @@ set hlsearch
 " to move to the first occurence of search pattern
 set incsearch
 
-set splitright
-set splitbelow
-
 set number
 set relativenumber
 
@@ -62,7 +59,7 @@ map <leader>b <Action>(ToggleLineBreakpoint)
 map <leader>\ <Action>(SplitVertically)
 map <leader>- <Action>(SplitHorizontally)
 map <leader>x <Action>(Unsplit)
-map <leader>sv :source ~/.ideavimrc<CR>
+map <leader>sv :source ~/.config/ideavim/ideavimrc<CR>
 
 map <S-Space> <Action>(GotoNextError)
 
