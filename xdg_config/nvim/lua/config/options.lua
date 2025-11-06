@@ -40,6 +40,7 @@ vim.bo.autoindent = true
 vim.bo.smartindent = true
 
 -- TODO: see if any of these are needed/valid
+vim.cmd 'colorscheme modus_operandi'
 vim.o.termguicolors = true
 vim.g.nvim_tree_respect_buf_cwd = 1
 
