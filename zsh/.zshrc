@@ -61,6 +61,7 @@ ENABLE_CORRECTION="true" # enable command auto-correction.
 # Integrate utils: fzf, uv
 source <(fzf --zsh) # integrate fzf into zsh
 [ -f "$HOME/.local/share/../bin/env" ] && source "$HOME/.local/share/../bin/env" && eval "$(uv generate-shell-completion zsh)"
+[ -f "/opt/homebrew/bin/brew" ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 ulimit -c unlimited
 umask 022
