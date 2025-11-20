@@ -1,4 +1,8 @@
 -- all neovim/vim options go here
+if vim.g.neovide then
+    vim.o.guifont = "Hack Nerd Font:h12.5"
+end
+
 vim.o.clipboard = "unnamedplus"
 
 vim.g.mapleader = " "
