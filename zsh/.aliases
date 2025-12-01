@@ -54,6 +54,7 @@ alias f2='fg %2'
 alias f3='fg %3'
 
 # development related aliases
+alias rg="rg -S"
 alias lg="lazygit"
 alias top="btm"
 alias v="nvim"
