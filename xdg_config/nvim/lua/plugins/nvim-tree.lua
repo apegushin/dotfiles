@@ -13,7 +13,7 @@ return {
                 },
             },
             view = {
-                width = 30,
+                width = 50,
                 side = 'right',
             },
             sync_root_with_cwd = true, --fix to open cwd with tree
