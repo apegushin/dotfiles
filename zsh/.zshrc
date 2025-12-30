@@ -2,7 +2,11 @@
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM="${ZSH:-~/.oh-my-zsh}/custom"
 
-ZSH_THEME="flazz"
+#ZSH_THEME="flazz"
+#ZSH_THEME="aussiegeek"
+#ZSH_THEME="awesomepanda"
+#ZSH_THEME="candy"
+ZSH_THEME="gnzh"
 plugins=(aliases alias-finder command-not-found git kubectl minikube)
 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
