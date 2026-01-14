@@ -12,6 +12,9 @@ return {
                     },
                 },
             },
+            git = {
+                ignore = false
+            },
             view = {
                 width = 50,
                 side = 'right',
