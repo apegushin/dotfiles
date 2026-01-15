@@ -10,22 +10,34 @@ function mkcd {
 }
 
 function sysrefresh {
-  if [ -f /etc/os-release ]; then
-    . /etc/os-release
-    if [[ "$ID" = "ubuntu" || "$ID" = "linuxmint" ]]; then
-      echo "Updating $ID   system"
-      sudo apt update; sudo apt upgrade -y; sudo apt autoremove -y; sudo apt autoclean -y;
-    elif [ "$ID" = "manjaro" ]; then
-      echo "Updating Manjaro system"
-      echo "Removing old sync DB first, then re-syncing and updating"
-      sudo rm -rf /var/lib/pacman/sync
-      sudo pacman -Syyu --noconfirm
+  if [[ "$(uname)" == "Darwin" ]]; then
+    echo "Updating macOS system with Homebrew"
+    brew update
+    brew upgrade
+    brew upgrade --cask
+    brew cleanup
+  elif [[ "$(uname)" == "Linux" ]]; then
+    if [ -f /etc/os-release ]; then
+      . /etc/os-release
+      if [[ "$ID" = "ubuntu" || "$ID" = "linuxmint" ]]; then
+        echo "Updating $ID system"
+        sudo apt update
+        sudo apt upgrade -y
+        sudo apt autoremove -y
+        sudo apt autoclean -y
+      elif [ "$ID" = "manjaro" ]; then
+        echo "Updating Manjaro system"
+        echo "Removing old sync DB first, then re-syncing and updating"
+        sudo rm -rf /var/lib/pacman/sync
+        sudo pacman -Syyu --noconfirm
+      else
+        echo "Failed to recognize the OS ID: $ID"
+      fi
     else
-      echo "Failed to recognize the OS ID:"
-      echo "$ID"
+      echo "File os-release not found. Can not determine OS ID"
     fi
   else
-    echo "File os-release not found. Can not determine OS ID"
+    echo "Unsupported operating system: $(uname)"
   fi
 }
 
