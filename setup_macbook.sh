@@ -1,4 +1,66 @@
-# TODO: install dev software using homebrew to follow the setup from the Linux Mint script
+#!/bin/bash
+
+# Install Homebrew if not already installed
+if ! command -v brew &> /dev/null; then
+    echo "Installing Homebrew..."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+else
+    echo "Homebrew already installed"
+fi
+
+# Update Homebrew
+brew update
+
+# Install formulas
+echo "Installing Homebrew formulas..."
+brew install \
+    abseil \
+    aws-login \
+    aws-session-manager-plugin \
+    awsappleconnect \
+    awscli \
+    bash-completion \
+    certificatemanager \
+    coreutils \
+    docker \
+    docker-buildx \
+    docker-completion \
+    docker-compose \
+    docker-credential-helper \
+    fd \
+    fzf \
+    gh \
+    gnupg \
+    gradle \
+    gradle-completion \
+    htop \
+    jq \
+    k9s \
+    kcli \
+    kubernetes-cli \
+    lazygit \
+    neovim \
+    node \
+    openjdk \
+    ranger \
+    ripgrep \
+    rubix \
+    shellcheck \
+    sops \
+    ugab-cli \
+    whisperctl \
+    xclip \
+    zoxide
+
+# Install casks
+echo "Installing Homebrew casks..."
+brew install --cask \
+    applejdk-11 \
+    applejdk-17 \
+    applejdk-21 \
+    iterm2
+
+echo "Homebrew installations complete!"
 
 # Create symlinks to zsh dot-files and enjoy
 if [ -e ~/.zshenv ]; then
