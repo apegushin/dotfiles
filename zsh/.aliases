@@ -58,7 +58,8 @@ function sync_github_repos {
       echo "Origin: $origin_url"
 
       # Extract repo name from URL (e.g., from git@github.pie.apple.com:apegushin/repo-name.git)
-      repo_name=$(echo "$origin_url" | sed -E 's/.*[:/]apegushin\/([^/]+)(\.git)?$/\1/')
+      repo_name=$(echo "$origin_url" | sed -E 's/.*[:/]apegushin\/([^/]+)$/\1/')
+      repo_name="${repo_name%.git}"  # Remove .git suffix if present
 
       # Change to repo directory and run commands
       (
