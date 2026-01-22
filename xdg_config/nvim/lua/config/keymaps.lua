@@ -9,8 +9,12 @@ vim.keymap.set("n", "<leader>\\", ":vsplit<CR>")
 vim.keymap.set("n", "<leader>-", ":split<CR>")
 vim.keymap.set("n", "<leader>q", ":qall<CR>")
 vim.keymap.set("n", "<leader>sv", ":source ~/.config/nvim/init.lua<CR>")
+vim.keymap.set("n", "<leader>u", ":Lazy update<CR>")
 -- remove trailing whitespaces with leader+rw
 vim.keymap.set("n", "<leader>rw", ":let _s=@/<Bar>:%s/\\s\\+$//e<Bar>:let @/=_s<Bar>:nohl<CR>")
+-- commentary
+vim.keymap.set("n", "<leader>c", "gcc", { remap = true })
+vim.keymap.set("v", "<leader>c", "gc", { remap = true })
 
 -- buffer position nav + reorder
 vim.keymap.set("n", "<leader>1", "<Cmd>BufferGoto 1<CR>")
