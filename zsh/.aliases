@@ -41,43 +41,7 @@ function sysrefresh {
   fi
 }
 
-function sync_github_repos {
-  echo "Scanning ~/src for GitHub repositories..."
-
-  # Find all .git directories in ~/src
-  find ~/src -name .git -type d 2>/dev/null | while read -r git_dir; do
-    repo_dir="${git_dir%/.git}"
-
-    # Get the origin URL
-    origin_url=$(git -C "$repo_dir" remote get-url origin 2>/dev/null)
-
-    # Check if origin points to github.pie.apple.com with apegushin
-    if [[ "$origin_url" =~ github\.pie\.apple\.com.*apegushin ]]; then
-      echo ""
-      echo "Found repo: $repo_dir"
-      echo "Origin: $origin_url"
-
-      # Extract repo name from URL (e.g., from git@github.pie.apple.com:apegushin/repo-name.git)
-      repo_name=$(echo "$origin_url" | sed -E 's/.*[:/]apegushin\/([^/]+)$/\1/')
-      repo_name="${repo_name%.git}"  # Remove .git suffix if present
-
-      # Change to repo directory and run commands
-      (
-        cd "$repo_dir" || return
-        echo "Running: gh repo sync apegushin/$repo_name"
-        gh repo sync "apegushin/$repo_name"
-        echo "Running: git fetch origin"
-        git fetch origin
-      )
-    fi
-  done
-
-  echo ""
-  echo "Sync complete!"
-}
-
 alias sr='sysrefresh'
-alias sgh='sync_github_repos'
 
 # this is commented out due to ForwardX11Trusted gives out vim error.
 alias ssh='ssh -X -o TCPKeepAlive=yes'
@@ -202,6 +166,7 @@ alias grb='git rebase'
 alias grba='git rebase --abort'
 alias grbc='git rebase --continue'
 alias grbi='git rebase --interactive'
+alias grbiom='git rebase --interactive origin/main'
 
 alias gr='git remote'
 alias grvv='git remote -vv'
