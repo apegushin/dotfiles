@@ -106,7 +106,7 @@ preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # JAVA dev at Apple
-export JAVA_HOME="$(/usr/libexec/java_home -v 11)"
-export PATH="$JAVA_HOME/bin:$PATH"
+export PATH="$HOME/.jenv/bin:$PATH"
+eval "$(jenv init -)"
 
 cd "$HOME"
