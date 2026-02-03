@@ -20,6 +20,7 @@ brew install \
     awsappleconnect \
     awscli \
     bash-completion \
+    bottom \
     certificatemanager \
     coreutils \
     docker \
@@ -34,6 +35,7 @@ brew install \
     gradle \
     gradle-completion \
     htop \
+    jenv \
     jq \
     k9s \
     kcli \
@@ -58,7 +60,8 @@ brew install --cask \
     applejdk-11 \
     applejdk-17 \
     applejdk-21 \
-    iterm2
+    iterm2 \
+    sky
 
 echo "Homebrew installations complete!"
 
