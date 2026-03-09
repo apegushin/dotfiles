@@ -176,5 +176,17 @@ alias gwta='git worktree add'
 alias gwtl='git worktree list'
 alias gwtp='git worktree prune'
 
+# ugab lucky-duck environment management
+function ugab-lucky-duck-create {
+  ugab env create --name lucky-duck
+}
+
+function ugab-lucky-duck-erase {
+  ugab env delete --name lucky-duck
+}
+
+alias uldc='ugab-lucky-duck-create'
+alias ulde='ugab-lucky-duck-erase'
+
 # git log graph with dates and branches
 alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
