@@ -185,6 +185,7 @@ alias uecbld="ugab env create --fallback-env='icloud3' --service-groups='[]' --n
 alias ued='ugab env delete'
 alias uecld='ugab env create --name lucky-duck'
 alias uedld='ugab env delete --name lucky-duck'
+alias uel='ugab env list'
 
 # git log graph with dates and branches
 alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
