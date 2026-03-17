@@ -186,7 +186,10 @@ alias ued='ugab env delete'
 alias uecld='ugab env create --name lucky-duck'
 alias uedld='ugab env delete --name lucky-duck'
 alias uel='ugab env list'
+alias uedesc='ugab env describe'
+alias uedescld='ugab env describe --name lucky-duck'
 alias uukc='ugab update-kubeconfig'
+alias uukcld='ugab update-kubeconfig lucky-duck'
 
 # git log graph with dates and branches
 alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
