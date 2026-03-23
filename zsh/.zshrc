@@ -7,7 +7,7 @@ export ZSH_CUSTOM="${ZSH:-~/.oh-my-zsh}/custom"
 #ZSH_THEME="awesomepanda"
 #ZSH_THEME="candy"
 ZSH_THEME="gnzh"
-plugins=(aliases alias-finder command-not-found git kubectl minikube)
+plugins=(aliases alias-finder command-not-found git kubectl minikube docker)
 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/fzf-tab
@@ -25,11 +25,17 @@ autoload -Uz tetriscurses
 zstyle ':completion:*' menu no # for fzf-tab to work correctly
 zstyle ':completion:*' special-dirs true # force . and .. to show in cmp menu
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} # use ls-colors in completion menus
+
 zstyle ':fzf-tab:*' use-fzf-default-opts yes # for fzf-tab to pick up fzf colors
+
 zstyle ':omz:plugins:alias-finder' autoload yes # disabled by default
 zstyle ':omz:plugins:alias-finder' longer yes # disabled by default
 zstyle ':omz:plugins:alias-finder' exact yes # disabled by default
 zstyle ':omz:plugins:alias-finder' cheaper yes # disabled by default
+
+zstyle ':completion:*:*:docker:*' option-stacking yes
+zstyle ':completion:*:*:docker-*:*' option-stacking yes
+zstyle ':omz:plugins:docker' legacy-completion yes
 
 # main zsh opts
 setopt auto_menu menu_complete # autocmp first menu match

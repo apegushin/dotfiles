@@ -180,17 +180,52 @@ alias gwta='git worktree add'
 alias gwtl='git worktree list'
 alias gwtp='git worktree prune'
 
+# ── ugab: (ephemeral dev environments) ─────────────────────────
+alias uel='ugab env list'
 alias uec='ugab env create'
 alias uecb="ugab env create --fallback-env='icloud3' --service-groups='[]'"
 alias uecbld="ugab env create --fallback-env='icloud3' --service-groups='[]' --name=lucky-duck"
-alias ued='ugab env delete'
 alias uecld='ugab env create --name lucky-duck'
-alias uedld='ugab env delete --name lucky-duck'
-alias uel='ugab env list'
-alias uedesc='ugab env describe'
+alias uedel='ugab env delete --name'
+alias uedelld='ugab env delete --name lucky-duck'
+alias uedesc='ugab env describe --name'
 alias uedescld='ugab env describe --name lucky-duck'
 alias uukc='ugab update-kubeconfig'
 alias uukcld='ugab update-kubeconfig lucky-duck'
+alias ueext='ugab env extend-lease'
+
+# ── devtools build script (Apple) ───────────────────────────────
+alias bpu='devtools/ugab/build-publish-update.sh'
+alias urt='devtools/ugab/run_tests.sh'
 
 # git log graph with dates and branches
 alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold red)%d%C(reset)%n''         %C(black)%s%C(reset) %C(dim black)- %an%C(reset)' --all"
+
+# ── Find files (Dev/Java) ─────────────────────────────────────
+alias ffprop='find . -type f -name "*.properties"'
+alias ffjava='find . -type f -name "*.java"'
+
+# ── Gradle (./gradlew) ────────────────────────────────────────
+alias gw='./gradlew'
+alias gwb='./gradlew build'
+alias gwbx='./gradlew build -x test'
+alias gwtest='./gradlew test'
+alias gwti='./gradlew test --info'
+alias gwc='./gradlew clean'
+alias gwcb='./gradlew clean build'
+alias gwcbx='./gradlew clean build -x test'
+alias gwck='./gradlew clean check'
+alias gwct='./gradlew clean test --info'
+
+# ── uv (Python package manager) ───────────────────────────────
+alias uvv='uv venv'
+alias uvvp='uv venv --python'
+alias uvpi='uv pip install'
+alias uvpiu='uv pip install --upgrade'
+
+# ── vessel ────────────────────────────────────────────────────
+alias vst='vessel compat status'
+alias vstart='vessel compat start'
+alias vstop='vessel compat stop'
+alias vrestart='vessel compat stop; vessel compat start'
+
