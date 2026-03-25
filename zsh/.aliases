@@ -43,7 +43,7 @@ function sysrefresh {
 
 alias sr='sysrefresh'
 
-# this is commented out due to ForwardX11Trusted gives out vim error.
+# -X enables X11 forwarding (not -Y/ForwardX11Trusted, which caused vim errors)
 alias ssh='ssh -X -o TCPKeepAlive=yes'
 
 alias sshagent='eval "$(ssh-agent -s)"'

@@ -1,6 +1,6 @@
 # oh-my-zsh setup (theme and plugins)
 export ZSH="$HOME/.oh-my-zsh"
-export ZSH_CUSTOM="${ZSH:-~/.oh-my-zsh}/custom"
+export ZSH_CUSTOM="$ZSH/custom"
 
 #ZSH_THEME="flazz"
 #ZSH_THEME="aussiegeek"
@@ -9,8 +9,11 @@ export ZSH_CUSTOM="${ZSH:-~/.oh-my-zsh}/custom"
 ZSH_THEME="gnzh"
 plugins=(aliases alias-finder command-not-found git kubectl minikube docker)
 
-fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
-fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/fzf-tab
+DISABLE_AUTO_TITLE="true" # disable auto-setting terminal title
+ENABLE_CORRECTION="true" # enable command auto-correction.
+
+fpath+=${ZSH_CUSTOM}/plugins/zsh-completions/src
+fpath+=${ZSH_CUSTOM}/plugins/fzf-tab
 
 source "$ZSH/oh-my-zsh.sh"
 source "$ZSH_CUSTOM/plugins/fzf-tab/fzf-tab.plugin.zsh"
@@ -53,24 +56,17 @@ stty -ixon # ensure Ctrl-S is passed to the app (vim)
 # history opts
 HISTSIZE=1000000
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
-HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space are not saved
-setopt appendhistory # on exit, history appends rather than overwrites
-setopt sharehistory # history shared across sessions
-setopt incappendhistory # history is appended as soon as cmds executed
+setopt sharehistory # history shared across sessions; implies appendhistory + incappendhistory
 setopt histfindnodups
 setopt histignorealldups
 setopt histsavenodups
-
-DISABLE_AUTO_TITLE="true" # disable auto-setting terminal title
-ENABLE_CORRECTION="true" # enable command auto-correction.
 
 # Source aliases file
 [ -f ~/.aliases ] && source ~/.aliases
 
 # Integrate utils: fzf, uv
 source <(fzf --zsh) # integrate fzf into zsh
-[ -f "$HOME/.local/share/../bin/env" ] && source "$HOME/.local/share/../bin/env" && eval "$(uv generate-shell-completion zsh)"
+[ -f "$HOME/.local/bin/env" ] && source "$HOME/.local/bin/env" && eval "$(uv generate-shell-completion zsh)"
 [ -f "/opt/homebrew/bin/brew" ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 ulimit -c unlimited
@@ -112,7 +108,6 @@ preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # JAVA dev at Apple
-export PATH="$HOME/.jenv/bin:$PATH"
-eval "$(jenv init -)"
+[ -d "$HOME/.jenv" ] && export PATH="$HOME/.jenv/bin:$PATH" && eval "$(jenv init -)"
 
 cd "$HOME"
