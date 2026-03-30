@@ -43,6 +43,8 @@ function sysrefresh {
 
 alias sr='sysrefresh'
 
+alias falias='alias | rg'
+
 # -X enables X11 forwarding (not -Y/ForwardX11Trusted, which caused vim errors)
 alias ssh='ssh -X -o TCPKeepAlive=yes'
 
@@ -192,7 +194,7 @@ alias uedesc='ugab env describe --name'
 alias uedescld='ugab env describe --name lucky-duck'
 alias uukc='ugab update-kubeconfig'
 alias uukcld='ugab update-kubeconfig lucky-duck'
-alias ueext='ugab env extend-lease'
+alias ueext5d='ugab env extend-lease --days 5 --name'
 
 # ── devtools build script (Apple) ───────────────────────────────
 alias bpu='devtools/ugab/build-publish-update.sh'
