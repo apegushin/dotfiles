@@ -15,33 +15,39 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Make sure to setup `mapleader` and `maplocalleader` before
--- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
-vim.g.mapleader = " "
+-- Must be set before lazy loads so all plugin keymaps use the right leader
+vim.g.mapleader      = " "
 vim.g.maplocalleader = " "
 
--- Setup lazy.nvim
 require("lazy").setup({
     spec = {
-        -- import your plugins
+        -- All plugin files under lua/plugins/ are imported automatically
         { import = "plugins" },
+
+        -- Colorscheme (priority = 1000 ensures it loads before everything else)
         { "apegushin/modus-themes.nvim", priority = 1000 },
+
+        -- Seamless <C-h/j/k/l> navigation between nvim splits and tmux panes
         { "christoomey/vim-tmux-navigator" },
-        { "ibhagwan/fzf-lua", dependencies = { "nvim-tree/nvim-web-devicons" } },
-        { "lewis6991/gitsigns.nvim" },
-        { "nvim-lua/popup.nvim" },
+
+        -- Shared icon set (required by many plugins)
         { "nvim-tree/nvim-web-devicons" },
-        { "folke/which-key.nvim" },
-        { "tpope/vim-commentary" },
-        { "BurntSushi/ripgrep" },
-        { "folke/ts-comments.nvim", event = "VeryLazy", opts = {}, },
+
+        -- Treesitter-aware commenting: gcc / gc{motion} / gbc
+        { "folke/ts-comments.nvim", event = "VeryLazy", opts = {} },
+
+        -- Auto-detect indentation (tabstop, expandtab) from file content
         { "tpope/vim-sleuth" },
-        { "nvim-treesitter/nvim-treesitter" },
     },
-    -- Configure any other settings here. See the documentation for more details.
-    -- colorscheme that will be used when installing plugins.
-    install = { colorscheme = { "habamax" } },
-    -- automatically check for plugin updates
-    checker = { enabled = true },
+    install  = { colorscheme = { "habamax" } },
+    checker  = { enabled = true },
 })
+
+-- Removed from this file (were duplicates or wrong):
+--   lewis6991/gitsigns.nvim    → configured in lua/plugins/gitsigns.lua
+--   nvim-treesitter            → configured in lua/plugins/treesitter.lua
+--   folke/which-key.nvim       → configured in lua/plugins/which-key.lua
+--   BurntSushi/ripgrep         → not a Neovim plugin; install via: brew install ripgrep
+--   nvim-lua/popup.nvim        → obsolete; modern Telescope does not need it
+--   ibhagwan/fzf-lua           → unused alongside Telescope
+--   tpope/vim-commentary       → replaced by folke/ts-comments.nvim

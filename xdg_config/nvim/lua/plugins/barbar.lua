@@ -13,7 +13,7 @@ return {
             -- Hide inactive buffers and file extensions. Other options are `alternate`, `current`, and `visible`.
             hide = {extensions = false, inactive = false},
             icons = {
-                buffer_index = false,
+                buffer_index = true,
                 buffer_number = false,
                 button = "",
                 diagnostics = {
@@ -43,18 +43,10 @@ return {
                 visible = {modified = {buffer_number = false}},
             },
 
-            sidebar_filetypes = {     -- Set the filetypes which barbar will offset itself for
-                -- Use the default values: {event = "BufWinLeave", text = "", align = "left"}
-                NvimTree = true,
-                -- Or, specify the text used for the offset:
-                undotree = {
-                    text = "undotree",
-                    align = "left", -- *optionally* specify an alignment (either "left", "center", or "right")
-                },
-                -- Or, specify the event which the sidebar executes when leaving:
-                ["neo-tree"] = {event = "BufWipeout"},
-                -- Or, specify all three
-                Outline = {event = "BufWinLeave", text = "symbols-outline", align = "right"},
+            sidebar_filetypes = {
+                undotree = { text = "undotree", align = "left" },
+                ["neo-tree"] = { event = "BufWipeout" },
+                aerial = { event = "BufWinLeave", text = "symbols", align = "right" },
             },
             maximum_length = 25, -- Sets the maximum buffer name length.
             -- A buffer to this direction will be focused (if it exists) when closing the current buffer.

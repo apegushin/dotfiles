@@ -1,0 +1,6 @@
+-- Python filetype settings
+-- Ensures PEP 8 compliance regardless of the global expandtab = false default.
+vim.bo.expandtab   = true
+vim.bo.tabstop     = 4
+vim.bo.softtabstop = 4
+vim.bo.shiftwidth  = 4

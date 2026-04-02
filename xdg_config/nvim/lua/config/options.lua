@@ -1,53 +1,150 @@
 -- all neovim/vim options go here
+
+-- Filetype detection for Gradle/Groovy files
+vim.filetype.add({
+    extension = {
+        gradle = "groovy",
+    },
+    filename = {
+        ["build.gradle"]          = "groovy",
+        ["settings.gradle"]       = "groovy",
+        ["build.gradle.kts"]      = "kotlin",
+        ["settings.gradle.kts"]   = "kotlin",
+    },
+})
+
 if vim.g.neovide then
-    vim.o.guifont = "Hack Nerd Font:h12.5"
+    vim.o.guifont = "RobotoMono Nerd Font:h13"
 end
 
 vim.o.clipboard = "unnamedplus"
 
-vim.g.mapleader = " "
+-- mapleader is also set in lazy.lua (must be before lazy loads);
+-- repeated here for clarity / standalone sourcing.
+vim.g.mapleader      = " "
 vim.g.maplocalleader = " "
 
 vim.o.errorbells = false
-vim.o.swapfile = false
+vim.o.swapfile   = false
 
-vim.o.syntax = "on"
-vim.o.mouse = "a"
-vim.o.showcmd = true
+-- encoding is always UTF-8 in Neovim and cannot be changed; omitted.
+-- syntax = "on" is redundant when treesitter highlight is enabled; omitted.
+
+vim.o.mouse    = "a"
+vim.o.showcmd  = true
 vim.o.autoread = true
 vim.o.autowrite = true
 vim.o.cursorline = true
-vim.o.nu = true
+vim.o.nu             = true
 vim.o.relativenumber = true
+vim.o.wrap           = false
 
-vim.o.showmatch = true
+vim.o.showmatch  = true
 vim.o.splitright = true
 vim.o.splitbelow = true
 vim.o.ignorecase = true
-vim.o.smartcase = true
-vim.o.hlsearch = true
-vim.o.incsearch = true
+vim.o.smartcase  = true
+vim.o.hlsearch   = true
+vim.o.incsearch  = true
 
-vim.o.tabstop = 4
+-- Reduce CursorHold delay (affects LSP hover, gitsigns, etc.)
+vim.o.updatetime = 250
+
+-- Persistent undo across sessions
+vim.o.undofile = true
+
+-- Keep cursor away from screen edges while scrolling
+vim.o.scrolloff     = 8
+vim.o.sidescrolloff = 8
+
+vim.o.tabstop     = 4
 vim.o.softtabstop = 4
-vim.o.shiftwidth = 4
-vim.o.shiftround = true
-vim.o.expandtab = false
+vim.o.shiftwidth  = 4
+vim.o.shiftround  = true
+vim.o.expandtab   = false
 
-vim.o.encoding = "utf-8"
-vim.opt.listchars = { space = "⋅", tab = "→ " }
+-- Use vim.o (global) not vim.bo (buffer-local) so all future buffers inherit these
+vim.o.autoindent  = true
+vim.o.smartindent = true
+
+vim.opt.listchars = { space = "⋅", tab = "→ ", trail = "•" }
 vim.opt.list = true
 
+-- Highlight trailing whitespace in red (off by default, toggle with <leader>tw).
+local tw_group = vim.api.nvim_create_augroup("TrailingWhitespace", { clear = true })
+vim.g.show_trailing_whitespace = false
+
+local function apply_tw_hl()
+    vim.api.nvim_set_hl(0, "ExtraWhitespace", { bg = "#ff5555" })
+end
+
+local function clear_tw_matches()
+    -- Remove all ExtraWhitespace matches from the current window.
+    for _, m in ipairs(vim.fn.getmatches()) do
+        if m.group == "ExtraWhitespace" then
+            vim.fn.matchdelete(m.id)
+        end
+    end
+end
+
+local function apply_tw_match()
+    if vim.bo.buftype == "" then
+        vim.fn.matchadd("ExtraWhitespace", [[\s\+$]])
+    end
+end
+
+local function enable_tw()
+    vim.g.show_trailing_whitespace = true
+    apply_tw_hl()
+    -- Add match to every visible window.
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+        vim.api.nvim_win_call(win, apply_tw_match)
+    end
+    -- Ensure new buffers also get the match.
+    vim.api.nvim_create_autocmd("BufWinEnter", {
+        group    = tw_group,
+        pattern  = "*",
+        callback = apply_tw_match,
+    })
+end
+
+local function disable_tw()
+    vim.g.show_trailing_whitespace = false
+    -- Clear the BufWinEnter autocmd so new buffers stay clean.
+    vim.api.nvim_clear_autocmds({ group = tw_group, event = "BufWinEnter" })
+    -- Remove matches from every visible window.
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+        vim.api.nvim_win_call(win, clear_tw_matches)
+    end
+end
+
+local function toggle_tw()
+    if vim.g.show_trailing_whitespace then
+        disable_tw()
+        vim.notify("Trailing whitespace highlight OFF")
+    else
+        enable_tw()
+        vim.notify("Trailing whitespace highlight ON")
+    end
+end
+
+-- Keep highlight definition in sync after colorscheme changes.
+vim.api.nvim_create_autocmd("ColorScheme", {
+    group    = tw_group,
+    pattern  = "*",
+    callback = apply_tw_hl,
+})
+
+-- Expose toggle for keymaps.
+vim.g.toggle_trailing_whitespace = toggle_tw
+
+-- Always show sign column so text doesn't shift when diagnostics/gitsigns appear
+vim.o.signcolumn = "yes"
+
 vim.o.background = "light"
-
-vim.bo.autoindent = true
-vim.bo.smartindent = true
-
--- TODO: see if any of these are needed/valid
-vim.cmd 'colorscheme modus_operandi'
+vim.cmd("colorscheme modus_operandi")
 vim.o.termguicolors = true
-vim.g.nvim_tree_respect_buf_cwd = 1
 
--- which-key required options
---vim.o.timeout = true
---vim.o.timeoutlen = 300
+-- Nvim 0.12: global border for all floating windows (LSP hover, signature
+-- help, diagnostic float, etc.) — no more per-plugin border config needed.
+vim.o.winborder = "rounded"

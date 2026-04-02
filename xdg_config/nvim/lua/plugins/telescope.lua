@@ -2,7 +2,7 @@ return {
     "nvim-telescope/telescope.nvim",
     event = "VimEnter",
     -- branch = "0.1.x",
-    branch = "master",
+    branch = "0.1.x",
     dependencies = {
         "nvim-lua/plenary.nvim",
         { -- If encountering errors, see telescope-fzf-native README for installation instructions
@@ -19,6 +19,7 @@ return {
             end,
         },
         { "nvim-telescope/telescope-ui-select.nvim" },
+        { "nvim-telescope/telescope-live-grep-args.nvim" },
 
         -- Useful for getting pretty icons, but requires a Nerd Font.
         { "nvim-tree/nvim-web-devicons", enabled = vim.g.have_nerd_font },
@@ -49,6 +50,13 @@ return {
             -- You can put your default mappings / updates / etc. in here
             --  All the info you"re looking for is in `:help telescope.setup()`
             defaults = {
+                layout_strategy = "vertical",
+                layout_config   = {
+                    vertical = {
+                        preview_cutoff = 20,    -- show preview even in short terminals
+                        preview_height = 0.5,   -- preview takes 50% of the window height
+                    },
+                },
                 mappings = {
                     i = {
                         ["<C-k>"] = require("telescope.actions").move_selection_previous, -- move to prev result
@@ -64,16 +72,15 @@ return {
                 },
                 live_grep = {
                     file_ignore_patterns = { "node_modules", "%.git", "%.venv" },
-                    additional_args = function(_)
-                        return { "--hidden",
-                                 "--no-ignore"
-                        }
-                    end,
+                    additional_args = { "--hidden" },   -- search dotfiles; --no-ignore removed (too slow on large repos)
                 },
             },
             extensions = {
                 ["ui-select"] = {
                     require("telescope.themes").get_dropdown(),
+                },
+                live_grep_args = {
+                    default_mappings = {},
                 },
             },
         }
@@ -81,15 +88,19 @@ return {
         -- Enable Telescope extensions if they are installed
         pcall(require("telescope").load_extension, "fzf")
         pcall(require("telescope").load_extension, "ui-select")
+        pcall(require("telescope").load_extension, "live_grep_args")
 
         -- See `:help telescope.builtin`
         local builtin = require "telescope.builtin"
+        -- Route LSP list results through Telescope instead of quickfix
+        local builtin = require("telescope.builtin")
+
         vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "[F]ind [H]elp" })
         vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "[F]ind [K]eymaps" })
         vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "[F]ind [F]iles" })
-        vim.keymap.set("n", "<leader>ss", builtin.builtin, { desc = "[S]earch [S]elect Telescope" })
+        vim.keymap.set("n", "<leader>ft", builtin.builtin, { desc = "[F]ind [T]elescope pickers" })
         vim.keymap.set("n", "<leader>fw", builtin.grep_string, { desc = "[F]ind current [W]ord" })
-        vim.keymap.set("n", "<leader>fs", builtin.live_grep, { desc = "[F]ind by [S]tring by live-grep" })
+        vim.keymap.set("n", "<leader>fs", require("telescope").extensions.live_grep_args.live_grep_args, { desc = "[F]ind by [S]tring (with args)" })
         vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "[F]ind [D]iagnostics" })
         vim.keymap.set("n", "<leader>fn", builtin.resume, { desc = "[F]ind [N]ext" })
         vim.keymap.set("n", "<leader>fr", builtin.oldfiles, { desc = "[F]ind [R]ecent Files" })
@@ -112,5 +123,11 @@ return {
                 prompt_title = "Live Grep in Open Files",
             }
         end, { desc = "[F]ind [/] in Open Files" })
+
+        -- Git pickers
+        vim.keymap.set("n", "<leader>gc", builtin.git_commits,  { desc = "Git: Commits (repo)" })
+        vim.keymap.set("n", "<leader>gC", builtin.git_bcommits, { desc = "Git: Commits (buffer)" })
+        vim.keymap.set("n", "<leader>gt", builtin.git_status,   { desc = "Git: Status" })
+        vim.keymap.set("n", "<leader>gn", builtin.git_branches, { desc = "Git: Branches" })
     end,
 }
