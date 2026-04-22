@@ -22,6 +22,7 @@ return {
                 { "<leader>dp", group = "Debug Python" },
                 { "<leader>j",  group = "Java" },
                 { "<leader>t",  group = "Terminal" },
+                { "<leader>m",  group = "Bookmarks" },
                 { "<leader>s",  group = "Search / Replace" },
                 { "<leader>w",  group = "Window" },
 

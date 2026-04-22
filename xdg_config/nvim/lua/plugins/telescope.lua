@@ -59,9 +59,11 @@ return {
                 },
                 mappings = {
                     i = {
-                        ["<C-k>"] = require("telescope.actions").move_selection_previous, -- move to prev result
-                        ["<C-j>"] = require("telescope.actions").move_selection_next, -- move to next result
-                        ["<C-l>"] = require("telescope.actions").select_default, -- open file
+                        ["<C-k>"]  = require("telescope.actions").move_selection_previous, -- move to prev result
+                        ["<C-j>"]  = require("telescope.actions").move_selection_next, -- move to next result
+                        ["<C-l>"]  = require("telescope.actions").select_default, -- open file
+                        ["<C-\\>"] = require("telescope.actions").select_vertical,
+                        ["<C-->"]  = require("telescope.actions").select_horizontal,
                     },
                 },
             },
@@ -69,6 +71,12 @@ return {
                 find_files = {
                     file_ignore_patterns = { "node_modules", "%.git", "%.venv" },
                     hidden = true,
+                },
+                buffers = {
+                    mappings = {
+                        i = { ["<C-x>"] = require("telescope.actions").delete_buffer },
+                        n = { ["x"]     = require("telescope.actions").delete_buffer },
+                    },
                 },
                 live_grep = {
                     file_ignore_patterns = { "node_modules", "%.git", "%.venv" },

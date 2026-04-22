@@ -57,6 +57,9 @@ vim.o.undofile = true
 vim.o.scrolloff     = 8
 vim.o.sidescrolloff = 8
 
+-- Show all context in diff mode (don't fold identical lines)
+vim.opt.diffopt:append("context:99999")
+
 vim.o.tabstop     = 4
 vim.o.softtabstop = 4
 vim.o.shiftwidth  = 4

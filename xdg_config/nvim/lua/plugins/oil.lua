@@ -23,6 +23,10 @@ return {
                 end,
             },
 
+            -- Show file/directory preview on the right
+            preview_win = {
+                update_on_cursor_moved = true,
+            },
             -- Open oil as a floating window rather than taking over the buffer
             float = {
                 padding        = 2,
@@ -30,14 +34,17 @@ return {
                 max_height     = 0,
                 border         = "rounded",
                 win_options    = { winblend = 0 },
+                preview_split  = "right",
             },
 
             -- Keymaps inside the oil buffer
             keymaps = {
                 ["g?"]    = "actions.show_help",
                 ["<CR>"]  = "actions.select",
-                ["<C-v>"] = "actions.select_vsplit",
-                ["<C-x>"] = "actions.select_split",   -- <C-s> reserved for global save
+                ["<C-v>"] = { "actions.select", opts = { vertical = true } },
+                ["<C-\\>"] = { "actions.select", opts = { vertical = true } },
+                ["<C-x>"] = { "actions.select", opts = { horizontal = true } },
+                ["<C-->"] = { "actions.select", opts = { horizontal = true } },
                 ["<C-t>"] = "actions.select_tab",
                 ["<C-p>"] = "actions.preview",
                 ["<C-c>"] = "actions.close",
@@ -58,5 +65,18 @@ return {
             { "-", function() require("oil").open() end,
               desc = "Explorer: Open parent dir" },
         },
+        config = function(_, opts)
+            require("oil").setup(opts)
+            -- Auto-open preview whenever an oil buffer is entered
+            vim.api.nvim_create_autocmd("User", {
+                pattern = "OilEnter",
+                callback = vim.schedule_wrap(function(args)
+                    local oil = require("oil")
+                    if vim.api.nvim_get_current_buf() == args.data.buf and oil.get_current_dir() then
+                        oil.open_preview()
+                    end
+                end),
+            })
+        end,
     },
 }

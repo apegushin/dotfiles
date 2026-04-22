@@ -7,7 +7,19 @@ vim.keymap.set("v", "<C-s>",      "<C-C>:update<CR>",         { silent = true, d
 -- <leader>e and - are defined in lua/plugins/oil.lua (oil.nvim)
 vim.keymap.set("n", "<leader>\\", ":vsplit<CR>",              { silent = true, desc = "Vertical split" })
 vim.keymap.set("n", "<leader>-",  ":split<CR>",               { silent = true, desc = "Horizontal split" })
-vim.keymap.set("n", "<leader>q",  ":qall<CR>",                { silent = true, desc = "Quit all" })
+vim.keymap.set("n", "<leader>q", function()
+    -- Force-wipe scratch/unnamed buffers so they don't block quit
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.api.nvim_buf_is_loaded(buf) then
+            local bt = vim.bo[buf].buftype
+            local name = vim.api.nvim_buf_get_name(buf)
+            if bt ~= "" or name == "" then
+                vim.bo[buf].modified = false
+            end
+        end
+    end
+    vim.cmd("confirm qall")
+end, { silent = true, desc = "Quit all" })
 vim.keymap.set("n", "<leader>sv", ":source ~/.config/nvim/init.lua<CR>",
                                                                { silent = true, desc = "Source config" })
 vim.keymap.set("n", "<leader>u",  ":Lazy update<CR>",         { silent = true, desc = "Lazy update" })
@@ -31,6 +43,10 @@ vim.keymap.set("n", "<leader>wk", "<C-w>k", { silent = true, desc = "Window: Foc
 vim.keymap.set("n", "<leader>wl", "<C-w>l", { silent = true, desc = "Window: Focus right" })
 vim.keymap.set("n", "<leader>w=", "<C-w>=", { silent = true, desc = "Window: Equalize sizes" })
 vim.keymap.set("n", "<leader>wd", "<C-w>c", { silent = true, desc = "Window: Close" })
+
+-- Diff visible buffers
+vim.keymap.set("n", "<leader>wD", ":windo diffthis<CR>",  { silent = true, desc = "Window: Diff on" })
+vim.keymap.set("n", "<leader>wO", ":windo diffoff<CR>",   { silent = true, desc = "Window: Diff off" })
 
 -- buffer position nav + reorder
 vim.keymap.set("n", "<leader>1", "<Cmd>BufferGoto 1<CR>", { silent = true })

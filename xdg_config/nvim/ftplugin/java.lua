@@ -9,7 +9,9 @@
 
 local jdtls = require("jdtls")
 
--- ── Paths ─────────────────────────────────────────────────────────────────────
+-- jdtls requires Java 21+; resolve via jenv so we don't hardcode the JDK path.
+local java21_home = vim.fn.system("jenv prefix 21"):gsub("%s+$", "")
+local java21_bin  = java21_home .. "/bin/java"
 
 local mason_packages = vim.fn.stdpath("data") .. "/mason/packages"
 local jdtls_path     = mason_packages .. "/jdtls"
@@ -80,7 +82,7 @@ end
 
 local config = {
     cmd = {
-        "java",
+        java21_bin,
         "-Declipse.application=org.eclipse.jdt.ls.core.id1",
         "-Dosgi.bundles.defaultStartLevel=4",
         "-Declipse.product=org.eclipse.jdt.ls.core.product",
