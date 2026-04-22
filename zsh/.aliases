@@ -140,7 +140,8 @@ alias glgp='git log --stat --patch'
 alias glgg='git log --graph'
 alias glgga='git log --graph --decorate --all'
 alias glgm='git log --graph --max-count=10'
-alias glo='git log --oneline --decorate'
+alias glo="git log --graph --pretty='%Cred%h%Creset %Cgreen%ad %C(auto)-%d%Creset %s %C(bold blue)<%ae>%Creset' --date=short"
+#alias glo='git log --oneline --decorate'
 alias glol="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset'"
 alias glols="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset' --stat"
 alias glod="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset'"
@@ -200,6 +201,7 @@ alias glg2="git log --graph --abbrev-commit --decorate --format=format:'%C(bold 
 # ── Find files (Dev/Java) ─────────────────────────────────────
 alias ffprop='find . -type f -name "*.properties"'
 alias ffjava='find . -type f -name "*.java"'
+alias ffclass='find . -type f -name "*.class"'
 
 # ── Gradle (./gradlew) ────────────────────────────────────────
 alias gw='./gradlew'

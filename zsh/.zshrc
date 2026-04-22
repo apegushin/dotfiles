@@ -110,4 +110,7 @@ preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 # JAVA dev at Apple
 [ -d "$HOME/.jenv" ] && export PATH="$HOME/.jenv/bin:$PATH" && eval "$(jenv init -)"
 
+# source Ugab CLI completion for zsh
+source <(ugab --show-completion zsh)
+
 cd "$HOME"
