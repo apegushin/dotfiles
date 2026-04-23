@@ -113,6 +113,16 @@ return {
                     -- deprecated vim.lsp.util.jump_to_location.
                     -- Single result  → jump directly via nvim_win_set_cursor.
                     -- Multiple results → open Telescope picker for fuzzy navigation.
+                    local lsp_telescope_opts = {
+                        path_display = function(_, path)
+                            local tail = require("telescope.utils").path_tail(path)
+                            local rel = vim.fn.fnamemodify(path, ":.")
+                            return string.format("%s (%s)", tail, rel)
+                        end,
+                        fname_width = 60,
+                        show_line = false,
+                    }
+
                     local function lsp_goto(method, telescope_picker)
                         return function()
                             local on_list = function(result)
@@ -124,7 +134,7 @@ return {
                                     end
                                     vim.api.nvim_win_set_cursor(0, { item.lnum, (item.col or 1) - 1 })
                                 else
-                                    require("telescope.builtin")[telescope_picker]()
+                                    require("telescope.builtin")[telescope_picker](lsp_telescope_opts)
                                 end
                             end
                             -- references(context, opts) has a different signature from the
@@ -161,13 +171,13 @@ return {
                             end,
                         })
                     end,                                                          "LSP: Format file")
-                    map("<leader>ci",  function() require("telescope.builtin").lsp_incoming_calls() end, "LSP: Incoming calls")
-                    map("<leader>co",  function() require("telescope.builtin").lsp_outgoing_calls() end, "LSP: Outgoing calls")
+                    map("<leader>ci",  function() require("telescope.builtin").lsp_incoming_calls(lsp_telescope_opts) end, "LSP: Incoming calls")
+                    map("<leader>co",  function() require("telescope.builtin").lsp_outgoing_calls(lsp_telescope_opts) end, "LSP: Outgoing calls")
                     map("<leader>cs",  function()
-                        require("telescope.builtin").lsp_document_symbols()
+                        require("telescope.builtin").lsp_document_symbols(lsp_telescope_opts)
                     end,                                                          "LSP: Document symbols")
                     map("<leader>cS",  function()
-                        require("telescope.builtin").lsp_workspace_symbols()
+                        require("telescope.builtin").lsp_workspace_symbols(lsp_telescope_opts)
                     end,                                                          "LSP: Workspace symbols")
                     map("[d",          vim.diagnostic.goto_prev,                  "LSP: Prev diagnostic")
                     map("]d",          vim.diagnostic.goto_next,                  "LSP: Next diagnostic")

@@ -50,6 +50,11 @@ return {
             -- You can put your default mappings / updates / etc. in here
             --  All the info you"re looking for is in `:help telescope.setup()`
             defaults = {
+                path_display = function(_, path)
+                    local tail = require("telescope.utils").path_tail(path)
+                    local rel = vim.fn.fnamemodify(path, ":.")
+                    return string.format("%s (%s)", tail, rel)
+                end,
                 layout_strategy = "vertical",
                 layout_config   = {
                     vertical = {
