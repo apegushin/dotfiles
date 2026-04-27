@@ -2,6 +2,22 @@ return {
     -- Core DAP client
     {
         "mfussenegger/nvim-dap",
+        config = function()
+            local dap = require("dap")
+            vim.fn.sign_define("DapBreakpoint",          { text = "●", texthl = "DiagnosticError" })
+            vim.fn.sign_define("DapBreakpointCondition", { text = "●", texthl = "DiagnosticWarn" })
+            vim.fn.sign_define("DapBreakpointRejected",  { text = "●", texthl = "DiagnosticHint" })
+            vim.fn.sign_define("DapStopped",             { text = "→", texthl = "DiagnosticInfo", linehl = "CursorLine" })
+
+            dap.configurations.java = dap.configurations.java or {}
+            table.insert(dap.configurations.java, {
+                type = "java",
+                request = "attach",
+                name = "Attach to JVM (port 5005)",
+                hostName = "localhost",
+                port = 5005,
+            })
+        end,
         keys = {
             { "<leader>db", function() require("dap").toggle_breakpoint() end,
               desc = "DAP: Toggle breakpoint" },

@@ -60,14 +60,22 @@ if debug_jar ~= "" then
     table.insert(bundles, debug_jar)
 end
 
--- java-test ships multiple jars; collect them all
 local test_jars = vim.fn.glob(
     mason_packages .. "/java-test/extension/server/*.jar",
-    true, -- nosuf
-    true  -- return list
+    true,
+    true
 )
 for _, jar in ipairs(test_jars) do
-    table.insert(bundles, jar)
+    local name = vim.fn.fnamemodify(jar, ":t")
+    if name:match("^com%.microsoft%.java%.test%.plugin")
+        or name:match("^org%.eclipse%.jdt%.junit")
+        or name:match("^junit%-platform%-launcher")
+        or name:match("^junit%-platform%-engine")
+        or name:match("^junit%-platform%-commons")
+        or name:match("^org%.opentest4j")
+    then
+        table.insert(bundles, jar)
+    end
 end
 
 -- ── LSP capabilities (enhanced by nvim-cmp when available) ───────────────────
@@ -178,6 +186,11 @@ map("<leader>jT", jdtls.test_class,          "Java: Test class")
 map("<leader>jd", function()
     jdtls.test_nearest_method({ config_overrides = { noDebug = false } })
 end, "Java: Debug nearest method")
+
+-- Debug test class (discovers inherited @Test methods)
+map("<leader>jD", function()
+    jdtls.test_class({ config_overrides = { noDebug = false } })
+end, "Java: Debug test class")
 
 -- Visual-mode refactoring variants
 local function vmap(lhs, rhs, desc)
