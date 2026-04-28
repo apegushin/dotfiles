@@ -10,7 +10,6 @@ ZSH_THEME="gnzh"
 plugins=(aliases alias-finder command-not-found git kubectl minikube docker)
 
 DISABLE_AUTO_TITLE="true" # disable auto-setting terminal title
-ENABLE_CORRECTION="true" # enable command auto-correction.
 
 fpath+=${ZSH_CUSTOM}/plugins/zsh-completions/src
 fpath+=${ZSH_CUSTOM}/plugins/fzf-tab
