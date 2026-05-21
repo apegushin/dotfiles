@@ -21,19 +21,3 @@ export VIMCONFIG="$XDG_CONFIG_HOME/nvim"
 HISTFILE="$XDG_CACHE_HOME/zsh_history" # move histfile to cache
 export LESSHISTFILE="$XDG_CACHE_HOME/less_history"
 export PYTHON_HISTORY="$XDG_DATA_HOME/python_history"
-
-# BIN PATH
-export USERBIN="$HOME/bin"
-export USERLOCALBIN="$HOME/.local/bin"
-
-# GOLANG dev
-export GOOS="linux"
-export GOBIN="$HOME/go/bin"
-export GOPATH=$USERBIN
-
-# PATH
-export PATH="$GOBIN:$PATH"
-export PATH="$USERBIN:$PATH"
-export PATH="$USERLOCALBIN:$PATH"
-
-[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"

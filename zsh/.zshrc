@@ -112,4 +112,22 @@ preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 # source Ugab CLI completion for zsh
 source <(ugab --show-completion zsh)
 
+[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+
+# BIN PATH
+export USERBIN="$HOME/bin"
+export USERLOCALBIN="$HOME/.local/bin"
+export USRLOCALBIN="/usr/local/bin"
+
+# GOLANG dev
+export GOOS="linux"
+export GOBIN="$HOME/go/bin"
+export GOPATH=$USERBIN
+
+# PATH
+export PATH="$GOBIN:$PATH"
+export PATH="$USERBIN:$PATH"
+export PATH="$USERLOCALBIN:$PATH"
+export PATH="$USRLOCALBIN:$PATH"
+
 cd "$HOME"

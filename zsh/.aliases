@@ -86,6 +86,13 @@ alias avenv='source .venv/bin/activate'
 # global change-dir aliases
 alias -g S='~/src'
 alias -g DF='~/dotfiles'
+alias -g mi4c='~/src/icloud-monorepo-main'
+alias -g mliver='~/src/liverpool-main'
+alias -g mmls='~/src/mls-main'
+alias -g mugab='~/src/ugab-main'
+alias -g mugabcli='~/src/ugab-cli-main'
+alias -g mum='~/src/usermover-master'
+alias -g mumqual='~/src/usermover-qualification-master'
 
 alias l='ls -lFh'     #size,show type,human readable
 alias la='ls -lAFh'   #long list,show almost all,show type,human readable
@@ -171,6 +178,9 @@ alias grbiom='git rebase --interactive origin/main'
 
 alias gr='git remote'
 alias grvv='git remote -vv'
+alias grp='git remote prune'
+alias grpo='git remote prune origin'
+alias grpa='git remote prune apegushin'
 
 alias gwt='git worktree'
 alias gwta='git worktree add'

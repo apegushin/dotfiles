@@ -15,6 +15,7 @@ local java21_bin  = java21_home .. "/bin/java"
 
 local mason_packages = vim.fn.stdpath("data") .. "/mason/packages"
 local jdtls_path     = mason_packages .. "/jdtls"
+local lombok_jar     = jdtls_path .. "/lombok.jar"
 
 -- Launcher JAR (version-agnostic glob)
 local launcher_jar = vim.fn.glob(
@@ -97,6 +98,7 @@ local config = {
         "-Dlog.protocol=true",
         "-Dlog.level=ALL",
         "-Xmx2g",
+        "-javaagent:" .. lombok_jar,
         "--add-modules=ALL-SYSTEM",
         "--add-opens", "java.base/java.util=ALL-UNNAMED",
         "--add-opens", "java.base/java.lang=ALL-UNNAMED",

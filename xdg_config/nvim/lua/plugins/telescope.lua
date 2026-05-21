@@ -138,6 +138,7 @@ return {
         end, { desc = "[F]ind [/] in Open Files" })
 
         -- Git pickers
+        vim.keymap.set("n", "<leader>gf", builtin.git_files,    { desc = "Git: Files (tracked)" })
         vim.keymap.set("n", "<leader>gc", builtin.git_commits,  { desc = "Git: Commits (repo)" })
         vim.keymap.set("n", "<leader>gC", builtin.git_bcommits, { desc = "Git: Commits (buffer)" })
         vim.keymap.set("n", "<leader>gt", builtin.git_status,   { desc = "Git: Status" })
