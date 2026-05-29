@@ -20,7 +20,8 @@ source "$ZSH_CUSTOM/plugins/fzf-tab/fzf-tab.plugin.zsh"
 # enable colors and completion
 zmodload zsh/complist
 autoload -Uz colors && colors
-autoload -Uz compinit && compinit
+autoload -Uz compinit
+if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then compinit; else compinit -C; fi
 autoload -Uz tetriscurses
 
 # cmp opts
@@ -63,11 +64,6 @@ setopt histsavenodups
 # Source aliases file
 [ -f ~/.aliases ] && source ~/.aliases
 
-# Integrate utils: fzf, uv
-source <(fzf --zsh) # integrate fzf into zsh
-[ -f "$HOME/.local/bin/env" ] && source "$HOME/.local/bin/env" && eval "$(uv generate-shell-completion zsh)"
-[ -f "/opt/homebrew/bin/brew" ] && eval "$(/opt/homebrew/bin/brew shellenv)"
-
 ulimit -c unlimited
 umask 022
 
@@ -102,12 +98,28 @@ zle -N zle-line-init
 echo -ne '\e[5 q' # Use beam shape cursor on startup.
 preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 
+# Integrate utils: fzf, uv
+source <(fzf --zsh) # integrate fzf into zsh
+[ -f "$HOME/.local/bin/env" ] && source "$HOME/.local/bin/env" && eval "$(uv generate-shell-completion zsh)"
+[ -f "/opt/homebrew/bin/brew" ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
 # Source ZSH highlighting and autosuggestions plugins
 [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# JAVA dev at Apple
-[ -d "$HOME/.jenv" ] && export PATH="$HOME/.jenv/bin:$PATH" && eval "$(jenv init -)"
+# JAVA dev at Apple — lazy-load jenv on first use to keep shell startup fast
+if [ -d "$HOME/.jenv" ]; then
+    export PATH="$HOME/.jenv/bin:$PATH"
+    _jenv_lazy_init() {
+        unfunction jenv java javac mvn gradle 2>/dev/null
+        eval "$(command jenv init -)"
+    }
+    jenv()   { _jenv_lazy_init && jenv "$@" }
+    java()   { _jenv_lazy_init && java "$@" }
+    javac()  { _jenv_lazy_init && javac "$@" }
+    mvn()    { _jenv_lazy_init && mvn "$@" }
+    gradle() { _jenv_lazy_init && gradle "$@" }
+fi
 
 # source Ugab CLI completion for zsh
 source <(ugab --show-completion zsh)
@@ -129,5 +141,3 @@ export PATH="$GOBIN:$PATH"
 export PATH="$USERBIN:$PATH"
 export PATH="$USERLOCALBIN:$PATH"
 export PATH="$USRLOCALBIN:$PATH"
-
-cd "$HOME"

@@ -54,7 +54,6 @@ brew install \
     neovim \
     node \
     openjdk \
-    ranger \
     ripgrep \
     rubix \
     shellcheck \
@@ -64,7 +63,7 @@ brew install \
     vessel \
     whisperctl \
     xclip \
-    zoxide
+    yazi
 
 # Install casks
 echo "Installing Homebrew casks..."
@@ -125,7 +124,7 @@ mkdir -p ~/.config
 link_it ~/dotfiles/xdg_config/nvim ~/.config/nvim
 link_it ~/dotfiles/xdg_config/neovide ~/.config/neovide
 link_it ~/dotfiles/xdg_config/k9s ~/.config/k9s
-link_it ~/dotfiles/xdg_config/ranger ~/.config/ranger
+link_it ~/dotfiles/xdg_config/yazi ~/.config/yazi
 link_it ~/dotfiles/xdg_config/ideavim ~/.config/ideavim
 
 # Setup tmux

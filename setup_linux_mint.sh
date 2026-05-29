@@ -19,7 +19,7 @@ sudo apt upgrade -y
 ## CLI utils
 
 # essentials
-sudo apt install -y zsh fzf ssh curl tmux htop ranger ripgrep fd-find 7zip zoxide
+sudo apt install -y zsh fzf ssh curl tmux htop ripgrep fd-find 7zip
 sudo apt install -y debianutils diffutils debconf spellcheck hardinfo
 
 # dev tools and libraries
@@ -57,6 +57,9 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 if ! command -v rustup &> /dev/null; then
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 fi
+
+# yazi (file manager — not packaged in apt, install via cargo)
+cargo install --locked yazi-fm yazi-cli
 
 # Install oh-my-zsh
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
@@ -100,7 +103,7 @@ mkdir -p ~/.config
 link_it ~/dotfiles/xdg_config/nvim ~/.config/nvim
 link_it ~/dotfiles/xdg_config/neovide ~/.config/neovide
 link_it ~/dotfiles/xdg_config/k9s ~/.config/k9s
-link_it ~/dotfiles/xdg_config/ranger ~/.config/ranger
+link_it ~/dotfiles/xdg_config/yazi ~/.config/yazi
 link_it ~/dotfiles/xdg_config/ideavim ~/.config/ideavim
 link_it ~/dotfiles/xdg_config/terminator ~/.config/terminator
 

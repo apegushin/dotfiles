@@ -1,5 +1,3 @@
-export TERM=xterm-256color
-
 export DOTFILES="$HOME/dotfiles"
 export SRC="$HOME/src"
 
