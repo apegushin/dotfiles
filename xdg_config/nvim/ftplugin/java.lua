@@ -163,6 +163,26 @@ local config = {
     init_options = {
         bundles = bundles,
     },
+
+    -- Drop the severity of deprecation diagnostics (LSP DiagnosticTag.Deprecated = 2)
+    -- from Warning to Hint so they don't pollute the warning count.
+    handlers = {
+        ["textDocument/publishDiagnostics"] = function(err, result, ctx, cfg)
+            if result and result.diagnostics then
+                for _, d in ipairs(result.diagnostics) do
+                    if d.tags then
+                        for _, t in ipairs(d.tags) do
+                            if t == 2 then
+                                d.severity = 4  -- LSP DiagnosticSeverity.Hint
+                                break
+                            end
+                        end
+                    end
+                end
+            end
+            return vim.lsp.handlers["textDocument/publishDiagnostics"](err, result, ctx, cfg)
+        end,
+    },
 }
 
 -- Start (or re-attach to an existing) JDTLS server for this project

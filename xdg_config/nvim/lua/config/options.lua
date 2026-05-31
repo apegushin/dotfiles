@@ -27,6 +27,9 @@ vim.g.maplocalleader = " "
 vim.o.errorbells = false
 vim.o.swapfile   = false
 
+-- Don't auto-add a trailing newline; preserve the file's existing eol state.
+vim.o.fixendofline = false
+
 -- encoding is always UTF-8 in Neovim and cannot be changed; omitted.
 -- syntax = "on" is redundant when treesitter highlight is enabled; omitted.
 
@@ -147,6 +150,18 @@ vim.o.signcolumn = "yes"
 vim.o.background = "light"
 vim.cmd("colorscheme modus_operandi")
 vim.o.termguicolors = true
+
+-- Drop strikethrough styling on deprecated symbols (LSP semantic tokens
+-- and diagnostic tag).
+local function clear_deprecated_strikethrough()
+    vim.api.nvim_set_hl(0, "@lsp.mod.deprecated", { strikethrough = false })
+    vim.api.nvim_set_hl(0, "DiagnosticDeprecated", { strikethrough = false })
+end
+clear_deprecated_strikethrough()
+vim.api.nvim_create_autocmd("ColorScheme", {
+    pattern  = "*",
+    callback = clear_deprecated_strikethrough,
+})
 
 -- Nvim 0.12: global border for all floating windows (LSP hover, signature
 -- help, diagnostic float, etc.) — no more per-plugin border config needed.
