@@ -25,7 +25,16 @@ require("lazy").setup({
         { import = "plugins" },
 
         -- Colorscheme (priority = 1000 ensures it loads before everything else)
-        { "apegushin/modus-themes.nvim", priority = 1000 },
+        {
+            "apegushin/modus-themes.nvim",
+            priority = 1000,
+            opts = {
+                variants = { modus_operandi = "tinted" },
+                on_highlights = function(highlights, _colors)
+                    highlights.CursorLine = { bg = "#D9DADC" }
+                end,
+            },
+        },
 
         -- Seamless <C-h/j/k/l> navigation between nvim splits and tmux panes
         { "christoomey/vim-tmux-navigator" },
