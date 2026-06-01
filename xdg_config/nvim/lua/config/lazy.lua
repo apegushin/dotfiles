@@ -30,8 +30,11 @@ require("lazy").setup({
             priority = 1000,
             opts = {
                 variants = { modus_operandi = "tinted" },
-                on_highlights = function(highlights, _colors)
-                    highlights.CursorLine = { bg = "#D9DADC" }
+                on_highlights = function(highlights, colors)
+                    highlights.CursorLine    = { bg = "#D9DADC" }
+                    highlights.NormalFloat   = { fg = colors.fg_main, bg = colors.bg_main }
+                    highlights.Pmenu         = { fg = colors.fg_main, bg = colors.bg_main }
+                    highlights.WhichKeyFloat = { bg = colors.bg_main }
                 end,
             },
         },
