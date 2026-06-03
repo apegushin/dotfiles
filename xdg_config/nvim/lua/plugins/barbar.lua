@@ -49,6 +49,13 @@ return {
                 aerial = { event = "BufWinLeave", text = "symbols", align = "right" },
             },
             maximum_length = 25, -- Sets the maximum buffer name length.
+            name_formatter = function(buffer)
+                local full = vim.api.nvim_buf_get_name(buffer.bufnr)
+                local stage, file = full:match(":([123]):(.+)$")
+                if stage == "2" then return "OURS: "   .. vim.fn.fnamemodify(file, ":t") end
+                if stage == "3" then return "THEIRS: " .. vim.fn.fnamemodify(file, ":t") end
+                if stage == "1" then return "BASE: "   .. vim.fn.fnamemodify(file, ":t") end
+            end,
             -- A buffer to this direction will be focused (if it exists) when closing the current buffer.
             -- Valid options are "left" (the default), "previous", and "right"
             focus_on_close = "left",

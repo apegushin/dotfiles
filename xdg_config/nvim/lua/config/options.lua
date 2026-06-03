@@ -40,7 +40,8 @@ vim.o.autowrite = true
 vim.o.cursorline = true
 vim.o.nu             = true
 vim.o.relativenumber = true
-vim.o.wrap           = false
+vim.o.wrap           = true
+vim.o.linebreak      = true
 
 vim.o.showmatch  = true
 vim.o.splitright = true
@@ -150,6 +151,21 @@ vim.o.signcolumn = "yes"
 vim.o.background = "light"
 vim.cmd("colorscheme modus_operandi")
 vim.o.termguicolors = true
+
+local function apply_visual_hl()
+    vim.api.nvim_set_hl(0, "Visual", { bg = "#fbd7a3", fg = "NONE" })
+    -- Search match colors:
+    --   CurSearch/IncSearch: intense orange (kin to Visual's #fbd7a3, more saturated).
+    --   Search: light blue derived from the dark navy used elsewhere (#0e2a44).
+    vim.api.nvim_set_hl(0, "CurSearch", { bg = "#f5a04a", fg = "#000000", bold = true })
+    vim.api.nvim_set_hl(0, "IncSearch", { bg = "#f5a04a", fg = "#000000", bold = true })
+    vim.api.nvim_set_hl(0, "Search",    { bg = "#bcd4e6", fg = "NONE" })
+end
+apply_visual_hl()
+vim.api.nvim_create_autocmd("ColorScheme", {
+    pattern  = "*",
+    callback = apply_visual_hl,
+})
 
 -- Drop strikethrough styling on deprecated symbols (LSP semantic tokens
 -- and diagnostic tag).

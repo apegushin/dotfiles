@@ -11,10 +11,10 @@ k9s:
   ui:
     skin: modus
     enableMouse: false
-    headless: false
-    logoless: false
-    crumbsless: false
-    splashless: false
+    headless: true
+    logoless: true
+    crumbsless: true
+    splashless: true
     reactive: true
     noIcons: false
     defaultsToFullScreen: false
