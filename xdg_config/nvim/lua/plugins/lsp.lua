@@ -155,7 +155,7 @@ return {
                     map("gt", lsp_goto("type_definition",  "lsp_type_definitions"), "LSP: Go to type definition")
                     map("gD",          vim.lsp.buf.declaration,                     "LSP: Go to declaration")
                     map("K",           vim.lsp.buf.hover,                         "LSP: Hover docs")
-                    map("<C-k>",       vim.lsp.buf.signature_help,                "LSP: Signature help")
+                    map("<leader>k",   vim.lsp.buf.signature_help,                "LSP: Signature help")
                     map("<leader>ca",  vim.lsp.buf.code_action,                   "LSP: Code action")
                     map("<leader>cr",  vim.lsp.buf.rename,                        "LSP: Rename symbol")
                     map("grx",         vim.lsp.codelens.run,                      "LSP: Run code lens")

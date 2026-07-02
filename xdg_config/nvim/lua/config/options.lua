@@ -14,7 +14,7 @@ vim.filetype.add({
 })
 
 if vim.g.neovide then
-    vim.o.guifont = "RobotoMono Nerd Font:h13"
+    vim.o.guifont = "BitstromWera Nerd Font Mono:h12.5"
 end
 
 vim.o.clipboard = "unnamedplus"
@@ -26,6 +26,22 @@ vim.g.maplocalleader = " "
 
 vim.o.errorbells = false
 vim.o.swapfile   = false
+
+-- Opt into kitty's keyboard protocol (mode 1: "disambiguate escape codes") so
+-- <C-j>/<C-i>/<C-h>/<C-m> are distinguishable from <CR>/<Tab>/<BS>/<CR>.
+-- nvim 0.10+ should auto-negotiate this, but it doesn't here, so push the
+-- sequence ourselves on UI attach and pop it on detach.
+if vim.env.KITTY_WINDOW_ID or vim.env.TERM == "xterm-kitty" then
+    local grp = vim.api.nvim_create_augroup("KittyKeyboardProtocol", { clear = true })
+    vim.api.nvim_create_autocmd("UIEnter", {
+        group = grp,
+        callback = function() io.write("\27[>1u") end,
+    })
+    vim.api.nvim_create_autocmd("UILeave", {
+        group = grp,
+        callback = function() io.write("\27[<u") end,
+    })
+end
 
 -- Don't auto-add a trailing newline; preserve the file's existing eol state.
 vim.o.fixendofline = false
@@ -151,6 +167,52 @@ vim.o.signcolumn = "yes"
 vim.o.background = "light"
 vim.cmd("colorscheme modus_operandi")
 vim.o.termguicolors = true
+
+-- Mark the 160-character line with a faint stripe slightly darker than the bg.
+vim.o.colorcolumn = "160"
+local function apply_colorcolumn_hl()
+    vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#ececec" })
+end
+apply_colorcolumn_hl()
+vim.api.nvim_create_autocmd("ColorScheme", {
+    pattern  = "*",
+    callback = apply_colorcolumn_hl,
+})
+
+-- Darker gray for split dividers so they're more visible (theme default is #9f9f9f).
+local function apply_winseparator_hl()
+    vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#5a5a5a", bg = "NONE", bold = true })
+    vim.api.nvim_set_hl(0, "VertSplit",    { fg = "#5a5a5a", bg = "NONE", bold = true })
+end
+apply_winseparator_hl()
+vim.api.nvim_create_autocmd("ColorScheme", {
+    pattern  = "*",
+    callback = apply_winseparator_hl,
+})
+
+-- Inactive-window statuslines act as horizontal split dividers; modus's default
+-- (#e6e6e6) is nearly invisible. Darken StatusLineNC + every lualine_*_inactive
+-- group lualine generates so all inactive bars get a uniform readable gray.
+local function apply_inactive_statusline_hl()
+    local bg, fg = "#b0b0b0", "#1a1a1a"
+    vim.api.nvim_set_hl(0, "StatusLineNC", { bg = bg, fg = fg })
+    for name, _ in pairs(vim.api.nvim_get_hl(0, {})) do
+        if name:match("^lualine_.*inactive") then
+            vim.api.nvim_set_hl(0, name, { bg = bg, fg = fg })
+        end
+    end
+end
+-- VimEnter runs after lualine's setup creates its groups; ColorScheme is
+-- scheduled so lualine's own ColorScheme autocmd (which rebuilds groups) runs
+-- first and we re-stamp our override on top.
+vim.api.nvim_create_autocmd("VimEnter", {
+    pattern  = "*",
+    callback = apply_inactive_statusline_hl,
+})
+vim.api.nvim_create_autocmd("ColorScheme", {
+    pattern  = "*",
+    callback = function() vim.schedule(apply_inactive_statusline_hl) end,
+})
 
 local function apply_visual_hl()
     vim.api.nvim_set_hl(0, "Visual", { bg = "#fbd7a3", fg = "NONE" })

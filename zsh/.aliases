@@ -45,9 +45,7 @@ alias sr='sysrefresh'
 
 alias falias='alias | rg'
 
-# -X enables X11 forwarding (not -Y/ForwardX11Trusted, which caused vim errors)
-alias ssh='ssh -X -o TCPKeepAlive=yes'
-
+alias ssh='ssh -X -o TCPKeepAlive=yes' # -X enables X11 forwarding (not -Y/ForwardX11Trusted, which caused vim errors)
 alias sshagent='eval "$(ssh-agent -s)"'
 alias sshaddgmailid='ssh-add ~/.ssh/id_apegushin_gmail_rsa'
 alias gmailsshid='pkill ssh-agent; sshagent; sshaddgmailid'
@@ -94,12 +92,16 @@ alias -g mugabcli='~/src/ugab-cli-main'
 alias -g mum='~/src/usermover-master'
 alias -g mumqual='~/src/usermover-qualification-master'
 
-alias l='ls -lFh'     #size,show type,human readable
-alias la='ls -lAFh'   #long list,show almost all,show type,human readable
-alias lr='ls -tRFh'   #sorted by date,recursive,show type,human readable
-alias lt='ls -ltFh'   #long list,sorted by date,show type,human readable
-alias ll='ls -l'      #long list
-alias ldot='ls -ld .*'
+# better ls
+alias ls='eza --icons'
+alias l='eza -lF --icons --git'                  # Size, classify, long list
+alias ll='eza -lh --icons --git'                 # Long list
+alias la='eza -lah --icons --git'                # Long list including hidden files
+alias lt='eza -lF --sort=modified --icons --git' # Long list, sorted by modification time
+alias lr='eza -RF --sort=modified --icons'       # Recursive, sorted by modification time
+alias ldot='eza -ld --icons .*'                  # List dotfile dirs themselves (not their contents)
+alias tree='eza --tree --icons'                  # Tree view
+compdef eza=ls                                   # Reuse ls completions for eza (avoids defining a separate completion function)
 
 # git aliases
 alias g='git'
@@ -148,7 +150,6 @@ alias glgg='git log --graph'
 alias glgga='git log --graph --decorate --all'
 alias glgm='git log --graph --max-count=10'
 alias glo="git log --graph --pretty='%Cred%h%Creset %Cgreen%ad %C(auto)-%d%Creset %s %C(bold blue)<%ae>%Creset' --date=short"
-#alias glo='git log --oneline --decorate'
 alias glol="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset'"
 alias glols="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset' --stat"
 alias glod="git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset'"

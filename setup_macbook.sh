@@ -38,6 +38,7 @@ brew install \
     docker-completion \
     docker-compose \
     docker-credential-helper \
+    eza \
     fd \
     fzf \
     gh \

@@ -29,7 +29,6 @@ require("lazy").setup({
             "apegushin/modus-themes.nvim",
             priority = 1000,
             opts = {
-                variants = { modus_operandi = "tinted" },
                 on_highlights = function(highlights, colors)
                     highlights.CursorLine    = { bg = "#D9DADC" }
                     highlights.NormalFloat   = { fg = colors.fg_main, bg = colors.bg_main }

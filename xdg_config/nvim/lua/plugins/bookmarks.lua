@@ -12,6 +12,7 @@ return {
                 mark = { icon = "󰃃", color = "#0031a9", line_bg = "#c4d5e8" },
             },
             picker = {
+                picker_backend = "telescope",
                 entry_display = function(bookmark, bookmarks)
                     local max_name = 15
                     local max_filename = 20

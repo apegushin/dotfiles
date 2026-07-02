@@ -46,7 +46,7 @@ return {
             sidebar_filetypes = {
                 undotree = { text = "undotree", align = "left" },
                 ["neo-tree"] = { event = "BufWipeout" },
-                aerial = { event = "BufWinLeave", text = "symbols", align = "right" },
+                aerial = { text = "symbols", align = "right" },
             },
             maximum_length = 25, -- Sets the maximum buffer name length.
             name_formatter = function(buffer)

@@ -19,7 +19,7 @@ sudo apt upgrade -y
 ## CLI utils
 
 # essentials
-sudo apt install -y zsh fzf ssh curl tmux htop ripgrep fd-find 7zip
+sudo apt install -y zsh fzf ssh curl tmux htop ripgrep fd-find 7zip eza
 sudo apt install -y debianutils diffutils debconf spellcheck hardinfo
 
 # dev tools and libraries
