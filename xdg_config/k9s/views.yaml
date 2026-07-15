@@ -1,0 +1,17 @@
+views:
+  v1/pods:
+    columns:
+      - NAME
+      - PF
+      - READY
+      - STATUS
+      - RESTARTS
+      - CPU
+      - "%CPU/R|H"
+      - "%CPU/L|H"
+      - MEM
+      - AGE
+      - "%MEM/R|H"
+      - "%MEM/L|H"
+      - IP|H
+      - NODE|H
