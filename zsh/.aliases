@@ -163,6 +163,8 @@ alias gpush='git push'
 alias gpushf='git push -f'
 alias gpushah='git push apegushin HEAD'
 alias gpushfah='git push -f apegushin HEAD'
+alias gpushoh='git push origin HEAD'
+alias gpushfoh='git push -f origin HEAD'
 
 alias gsh='git show'
 alias gss='git status --short'

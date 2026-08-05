@@ -214,6 +214,9 @@ map("<leader>jD", function()
     jdtls.test_class({ config_overrides = { noDebug = false } })
 end, "Java: Debug test class")
 
+-- Wipe the jdtls workspace data dir and restart the server (prompts for confirmation)
+map("<leader>jW", jdtls.setup.wipe_data_and_restart, "Java: Wipe workspace and restart")
+
 -- Visual-mode refactoring variants
 local function vmap(lhs, rhs, desc)
     vim.keymap.set("v", lhs, rhs, { buffer = true, silent = true, desc = desc })
