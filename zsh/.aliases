@@ -186,9 +186,41 @@ alias grpo='git remote prune origin'
 alias grpa='git remote prune apegushin'
 
 alias gwt='git worktree'
-alias gwta='git worktree add'
 alias gwtl='git worktree list'
 alias gwtp='git worktree prune'
+
+# git_worktree_add <new-branch> [base-branch]: create a worktree at
+# ../<repo>-<new-branch>-wt, branching from origin's default branch unless a
+# base branch is given.
+function git_worktree_add {
+  if [[ -z "$1" ]]; then
+    echo "Usage: git_worktree_add <new-branch> [base-branch]"
+    return 1
+  fi
+
+  local new_branch="$1"
+  local base_branch="$2"
+
+  if [[ -z "$base_branch" ]]; then
+    git fetch origin || return 1
+
+    local default_branch="$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null)"
+    default_branch="${default_branch##*/}"
+    if [[ -z "$default_branch" ]]; then
+      default_branch="$(git remote show origin | awk '/HEAD branch/ {print $NF}')"
+    fi
+    base_branch="origin/${default_branch}"
+  fi
+
+  local origin_url="$(git remote get-url origin)"
+  local repo_name="${origin_url:t}"
+  repo_name="${repo_name%.git}"
+  repo_name="${repo_name:l}"
+
+  git worktree add "../${repo_name}-${new_branch}-wt" -b "$new_branch" "$base_branch"
+}
+
+alias gwta='git_worktree_add'
 
 # ── ugab: (ephemeral dev environments) ─────────────────────────
 alias uel='ugab env list'
