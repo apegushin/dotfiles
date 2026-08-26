@@ -169,7 +169,7 @@ vim.cmd("colorscheme modus_operandi")
 vim.o.termguicolors = true
 
 -- Mark the 160-character line with a faint stripe slightly darker than the bg.
-vim.o.colorcolumn = "160"
+vim.o.colorcolumn = "140"
 local function apply_colorcolumn_hl()
     vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#ececec" })
 end
