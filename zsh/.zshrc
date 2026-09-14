@@ -17,11 +17,9 @@ fpath+=${ZSH_CUSTOM}/plugins/fzf-tab
 source "$ZSH/oh-my-zsh.sh"
 source "$ZSH_CUSTOM/plugins/fzf-tab/fzf-tab.plugin.zsh"
 
-# enable colors and completion
+# enable colors
 zmodload zsh/complist
 autoload -Uz colors && colors
-autoload -Uz compinit
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then compinit; else compinit -C; fi
 autoload -Uz tetriscurses
 
 # cmp opts
