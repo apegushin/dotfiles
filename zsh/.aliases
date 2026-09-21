@@ -191,7 +191,7 @@ alias gwtp='git worktree prune'
 
 # git_worktree_add <new-branch> [base-branch]: create a worktree at
 # ../<repo>-<new-branch>-wt, branching from origin's default branch unless a
-# base branch is given.
+# base branch is given, then cd into it.
 function git_worktree_add {
   if [[ -z "$1" ]]; then
     echo "Usage: git_worktree_add <new-branch> [base-branch]"
@@ -217,7 +217,9 @@ function git_worktree_add {
   repo_name="${repo_name%.git}"
   repo_name="${repo_name:l}"
 
-  git worktree add "../${repo_name}-${new_branch}-wt" -b "$new_branch" "$base_branch"
+  local worktree_path="../${repo_name}-${new_branch}-wt"
+  git worktree add "$worktree_path" -b "$new_branch" "$base_branch" || return 1
+  cd "$worktree_path"
 }
 
 alias gwta='git_worktree_add'
