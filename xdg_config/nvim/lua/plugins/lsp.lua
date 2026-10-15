@@ -184,6 +184,10 @@ return {
                     map("<leader>cd",  vim.diagnostic.open_float,                 "LSP: Line diagnostics")
                     map("<leader>cq",  vim.diagnostic.setloclist,                 "LSP: Diagnostics list")
                     map("<leader>cw",  vim.lsp.buf.workspace_diagnostics,         "LSP: Workspace diagnostics")
+                    map("<leader>ct",  function()
+                        local bufnr = vim.api.nvim_get_current_buf()
+                        vim.diagnostic.enable(not vim.diagnostic.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
+                    end,                                                          "LSP: Toggle diagnostics (buffer)")
                 end,
             })
 
