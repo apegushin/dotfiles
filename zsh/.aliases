@@ -219,7 +219,19 @@ function git_worktree_add {
 
   local worktree_path="../${repo_name}-${new_branch}-wt"
   git worktree add "$worktree_path" -b "$new_branch" "$base_branch" || return 1
-  cd "$worktree_path"
+  cd "$worktree_path" || return 1
+
+  # gradle repos: align jenv with the JDK gradle expects, then suggest the full build.
+  if [[ -f build.gradle || -f build.gradle.kts ]]; then
+    check_jenv_java_version
+    local build_args
+    if build_args=$(gradle_full_build_task); then
+      echo "Full build for jdtls: ${build_args}"
+      read -q "REPLY?Run it now? [y/N] "
+      echo
+      [[ $REPLY == y ]] && eval "$build_args"
+    fi
+  fi
 }
 
 alias gwta='git_worktree_add'
@@ -250,7 +262,7 @@ alias ffprop='find . -type f -name "*.properties"'
 alias ffjava='find . -type f -name "*.java"'
 alias ffclass='find . -type f -name "*.class"'
 
-# ── Gradle (./gradlew) ────────────────────────────────────────
+# ── gradle (./gradlew) ────────────────────────────────────────
 alias gw='./gradlew'
 alias gwb='./gradlew build'
 alias gwbx='./gradlew build -x test'
@@ -274,3 +286,51 @@ alias vstart='vessel compat start'
 alias vstop='vessel compat stop'
 alias vrestart='vessel compat stop; vessel compat start'
 
+# ── Java: gradle vs jenv ──────────────────────────────────────
+# Prints the JDK (11, 17 or 21) the gradle build in $PWD expects: message to stderr, number to stdout.
+expected_java_version() {
+    local f v
+    for f in build.gradle.kts build.gradle; do
+        [[ -f $f ]] || continue
+        v=$(rg -v '^\s*//' "$f" \
+            | rg -o -r '$1' '(?:JavaLanguageVersion\.of\(|jvmToolchain\(|JavaVersion\.VERSION_|(?:source|target)Compatibility\s*=\s*[^0-9\n]*|release(?:\.set\()?\s*=?\s*)\W?(11|17|21)\b' \
+            | head -1)
+        [[ -n $v ]] && break
+    done
+    if [[ -z $v ]]; then
+        echo "Could not find expected JDK in gradle build file in $PWD" >&2
+        return 1
+    fi
+    print -P "gradle expects JDK: %F{green}${v}%f" >&2
+    echo "$v"
+}
+
+# Compares gradle's expected JDK with the one jenv selects here; sets jenv local if they differ.
+check_jenv_java_version() {
+    local expected current
+    expected=$(expected_java_version) || return 1
+    current=$(jenv version-name 2>/dev/null | rg -o '^\d+')
+    print -P "jenv in cwd sets: %F{green}${current:-none}%f"
+    if [[ $current == $expected ]]; then
+        print -P "jenv and gradle %F{green}match%f"
+    else
+        print -P "jenv and gradle %F{red}DO NOT match%f"
+        print -P "setting jenv local to: %F{green}${expected}%f"
+        jenv local "$expected"
+    fi
+}
+
+# Prints the gradle command that does a full (not minimal) build of $PWD: compiles main and test
+# sources (and any other *TestClasses source sets) so generated sources exist for jdtls, skipping
+# only test execution. Queries gradle for its tasks, so run it after the right JDK is selected.
+gradle_full_build_task() {
+    local all test_tasks gradle=./gradlew
+    [[ -x ./gradlew ]] || gradle=gradle
+    all=$($gradle tasks --all -q 2>/dev/null)
+    if ! echo "$all" | rg -q '^build\b'; then
+        echo "Could not determine a gradle build task in $PWD" >&2
+        return 1
+    fi
+    test_tasks=$(echo "$all" | rg -o '^\w*[tT]estClasses\b' | sort -u | tr '\n' ' ')
+    echo "$gradle build -x test ${test_tasks}--continue"
+}
