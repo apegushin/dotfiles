@@ -127,6 +127,7 @@ link_it ~/dotfiles/xdg_config/neovide ~/.config/neovide
 link_it ~/dotfiles/xdg_config/k9s ~/.config/k9s
 link_it ~/dotfiles/xdg_config/yazi ~/.config/yazi
 link_it ~/dotfiles/xdg_config/ideavim ~/.config/ideavim
+link_it ~/dotfiles/xdg_config/lazygit ~/.config/lazygit
 
 # Setup tmux
 echo "Setting up tmux..."
