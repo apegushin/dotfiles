@@ -106,10 +106,10 @@ link_it ~/dotfiles/xdg_config/k9s ~/.config/k9s
 link_it ~/dotfiles/xdg_config/yazi ~/.config/yazi
 link_it ~/dotfiles/xdg_config/ideavim ~/.config/ideavim
 link_it ~/dotfiles/xdg_config/lazygit ~/.config/lazygit
-link_it ~/dotfiles/xdg_config/terminator ~/.config/terminator
+link_it ~/dotfiles/xdg_config/kitty ~/.config/kitty
 
 # Install and configure GUI apps
-sudo apt install -y terminator meld vlc
+sudo apt install -y kitty meld vlc
 
 # Install Brave Browser
 curl -fsS https://dl.brave.com/install.sh | sh
