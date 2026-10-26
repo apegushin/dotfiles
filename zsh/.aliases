@@ -236,6 +236,71 @@ function git_worktree_add {
 
 alias gwta='git_worktree_add'
 
+# cd_main_worktree: cd into the worktree whose branch is main or master (last field of `git worktree list`).
+function cd_main_worktree {
+  local line dir
+  line=$(git worktree list 2>/dev/null | rg '\[(main|master)\]$' | head -n 1)
+  if [[ -z $line ]]; then
+    echo "No worktree for main branch found"
+    return 1
+  fi
+  # Line is "<path>  <sha> [<branch>]"; strip everything after the path.
+  dir=$(echo "$line" | sed -E 's/[[:space:]]+[0-9a-f]+[[:space:]]+\[[^]]+\]$//')
+  cd "$dir" || return 1
+}
+
+alias M='cd_main_worktree'
+
+# delete_git_worktree <worktree-path>: remove a worktree (prompting if it has uncommitted changes), prune,
+# then delete its branch locally with a non-forced `git branch -d`.
+function delete_git_worktree {
+  if [[ -z $1 ]]; then
+    echo "Usage: delete_git_worktree <worktree-path>"
+    return 1
+  fi
+  local wt_path main_wt branch
+  # Resolve symlinks/relative parts so it matches the canonical paths `git worktree list` prints.
+  wt_path=$(cd -P "$1" 2>/dev/null && pwd -P) || wt_path="${1%/}"
+  # First entry of the porcelain list is always the main worktree.
+  main_wt=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+  if [[ -z $main_wt ]]; then
+    echo "Not in a git repository"
+    return 1
+  fi
+  if [[ $wt_path == "$main_wt" ]]; then
+    echo "Refusing to delete the main worktree: $main_wt"
+    return 1
+  fi
+  if ! git worktree list --porcelain | rg -qxF "worktree $wt_path"; then
+    echo "Not a worktree: $wt_path"
+    return 1
+  fi
+
+  branch=$(git -C "$wt_path" symbolic-ref --short -q HEAD)
+
+  local force=()
+  if [[ -n $(git -C "$wt_path" status --porcelain --untracked-files=all) ]]; then
+    read -q "REPLY?There are uncommitted changes in the worktree, force delete? [y/N] "
+    echo
+    [[ $REPLY == y ]] || return 1
+    force=(--force)
+  fi
+
+  # Don't leave the shell inside a directory that's about to be removed.
+  [[ $PWD == "$wt_path" || $PWD == "$wt_path"/* ]] && cd "$main_wt"
+
+  git worktree remove "${force[@]}" "$wt_path" || return 1
+  git worktree prune
+
+  if [[ -z $branch ]]; then
+    echo "Worktree had a detached HEAD, no branch to delete"
+    return 0
+  fi
+  git branch -d "$branch" || echo "Branch '$branch' not deleted; inspect it and use 'git branch -D $branch' if appropriate"
+}
+
+alias gwtd='delete_git_worktree'
+
 # ── ugab: (ephemeral dev environments) ─────────────────────────
 alias uel='ugab env list'
 alias uec='ugab env create'
@@ -321,16 +386,11 @@ check_jenv_java_version() {
 }
 
 # Prints the gradle command that does a full (not minimal) build of $PWD: compiles main and test
-# sources (and any other *TestClasses source sets) so generated sources exist for jdtls, skipping
-# only test execution. Queries gradle for its tasks, so run it after the right JDK is selected.
+# sources so generated sources exist for jdtls, skipping only test execution. Does not invoke
+# gradle itself; run the printed command after the right JDK is selected.
 gradle_full_build_task() {
-    local all test_tasks gradle=./gradlew
+    local gradle=./gradlew
     [[ -x ./gradlew ]] || gradle=gradle
-    all=$($gradle tasks --all -q 2>/dev/null)
-    if ! echo "$all" | rg -q '^build\b'; then
-        echo "Could not determine a gradle build task in $PWD" >&2
-        return 1
-    fi
-    test_tasks=$(echo "$all" | rg -o '^\w*[tT]estClasses\b' | sort -u | tr '\n' ' ')
-    echo "$gradle build -x test ${test_tasks}--continue"
+    # Unqualified task names run in every project that has them, so no slow `tasks --all` query.
+    echo "$gradle build -x test testClasses --continue"
 }
