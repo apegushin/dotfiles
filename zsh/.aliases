@@ -251,14 +251,29 @@ function cd_main_worktree {
 
 alias M='cd_main_worktree'
 
+# _gwtd_merged_prs <branch> <repo-dir>: print "<number> <head-sha>" for each merged PR whose head branch is
+# <branch> in origin's repo. Prints nothing if gh is missing or fails. The repo is passed to gh explicitly
+# because with several remotes (origin + a fork) it would otherwise ask which one to use.
+function _gwtd_merged_prs {
+  local url slug
+  command -v gh >/dev/null || return 0
+  url=$(git -C "$2" remote get-url origin 2>/dev/null) || return 0
+  # git@host:owner/repo, ssh://git@host/owner/repo and https://host/owner/repo -> host/owner/repo
+  slug=$(sed -E 's#^(ssh://|https://)?([^@/]+@)?([^:/]+)[:/]+(.+/[^/]+)$#\3/\4#' <<< "${url%.git}")
+  gh pr list -R "$slug" --head "$1" --state merged --json number,headRefOid \
+    --jq '.[] | "\(.number) \(.headRefOid)"' 2>/dev/null
+}
+
 # delete_git_worktree <worktree-path>: remove a worktree (prompting if it has uncommitted changes), prune,
-# then delete its branch locally with a non-forced `git branch -d`.
+# then delete its branch locally with `git branch -d`. If git says it isn't merged, ask GitHub: a merged PR
+# whose head matches the local tip is deleted outright, otherwise you're offered `-D`. Then prune the
+# origin/apegushin remotes and offer to delete the worktree's Claude data.
 function delete_git_worktree {
   if [[ -z $1 ]]; then
     echo "Usage: delete_git_worktree <worktree-path>"
     return 1
   fi
-  local wt_path main_wt branch
+  local wt_path main_wt branch tip
   # Resolve symlinks/relative parts so it matches the canonical paths `git worktree list` prints.
   wt_path=$(cd -P "$1" 2>/dev/null && pwd -P) || wt_path="${1%/}"
   # First entry of the porcelain list is always the main worktree.
@@ -277,6 +292,7 @@ function delete_git_worktree {
   fi
 
   branch=$(git -C "$wt_path" symbolic-ref --short -q HEAD)
+  tip=$(git -C "$wt_path" rev-parse -q --verify HEAD)
 
   local force=()
   if [[ -n $(git -C "$wt_path" status --porcelain --untracked-files=all) ]]; then
@@ -294,9 +310,43 @@ function delete_git_worktree {
 
   if [[ -z $branch ]]; then
     echo "Worktree had a detached HEAD, no branch to delete"
-    return 0
+  else
+    # `-d` refuses unless the branch is merged into HEAD/upstream; squash- and rebase-merged PRs look unmerged
+    # to it, so fall back to asking GitHub whether a PR for this branch was merged.
+    if ! git branch -d "$branch" 2>/dev/null; then
+      local prs pr_match pr_any
+      prs=$(_gwtd_merged_prs "$branch" "$main_wt")
+      pr_match=$(awk -v t="$tip" '$2 == t {print $1; exit}' <<< "$prs")
+      pr_any=$(awk 'NR == 1 {print $1}' <<< "$prs")
+      if [[ -n $pr_match ]]; then
+        echo "PR #$pr_match was merged and matches the local branch tip"
+        git branch -D "$branch"
+      else
+        if [[ -n $pr_any ]]; then
+          echo "PR #$pr_any for '$branch' was merged, but the local branch has different commits"
+        else
+          echo "No merged PR found for '$branch'"
+        fi
+        read -q "REPLY?Branch '$branch' is not fully merged, force delete? [y/N] "
+        echo
+        [[ $REPLY == y ]] && git branch -D "$branch"
+      fi
+    fi
   fi
-  git branch -d "$branch" || echo "Branch '$branch' not deleted; inspect it and use 'git branch -D $branch' if appropriate"
+
+  # The PR is normally merged by now; drop stale remote-tracking branches.
+  grpo && grpa
+
+  # Offer to drop the Claude transcripts/state for this worktree (see ~/.claude/scripts/prune-claude-projects.sh).
+  local claude_prune=~/.claude/scripts/prune-claude-projects.sh plan
+  if [[ -x $claude_prune ]] && plan=$("$claude_prune" --path "$wt_path") && [[ -n $plan ]]; then
+    echo "Claude data for this worktree:"
+    echo "$plan"
+    read -q "REPLY?Delete it? [y/N] "
+    echo
+    [[ $REPLY == y ]] && "$claude_prune" --path "$wt_path" --apply
+  fi
+  return 0
 }
 
 alias gwtd='delete_git_worktree'
