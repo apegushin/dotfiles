@@ -229,7 +229,8 @@ function git_worktree_add {
       echo "Full build for jdtls: ${build_args}"
       read -q "REPLY?Run it now? [y/N] "
       echo
-      [[ $REPLY == y ]] && eval "$build_args"
+      # JAVA_HOME: gradlew runs under sh and can't see jenv's zsh shim, so give it the JDK jenv just selected.
+      [[ $REPLY == y ]] && JAVA_HOME="$(jenv javahome 2>/dev/null)" eval "$build_args"
     fi
   fi
 }
@@ -378,16 +379,25 @@ alias ffjava='find . -type f -name "*.java"'
 alias ffclass='find . -type f -name "*.class"'
 
 # ── gradle (./gradlew) ────────────────────────────────────────
-alias gw='./gradlew'
-alias gwb='./gradlew build'
-alias gwbx='./gradlew build -x test'
-alias gwtest='./gradlew test'
-alias gwti='./gradlew test --info'
-alias gwc='./gradlew clean'
-alias gwcb='./gradlew clean build'
-alias gwcbx='./gradlew clean build -x test'
-alias gwck='./gradlew clean check'
-alias gwct='./gradlew clean test --info'
+# gw: run ./gradlew with JAVA_HOME set to the JDK jenv selects for $PWD. ./gradlew is a #!/bin/sh script, so it
+# never sees the zsh `java` function that jenv's lazy init defines; without JAVA_HOME it falls back to
+# /usr/bin/java, which picks the newest installed JDK. JAVA_HOME is set for this one command only, so it can't
+# go stale when you cd into a repo that needs another JDK.
+unalias gw 2>/dev/null
+function gw {
+    local java_home
+    java_home=$(jenv javahome 2>/dev/null)
+    JAVA_HOME=${java_home:-$JAVA_HOME} ./gradlew "$@"
+}
+alias gwb='gw build'
+alias gwbx='gw build -x test'
+alias gwtest='gw test'
+alias gwti='gw test --info'
+alias gwc='gw clean'
+alias gwcb='gw clean build'
+alias gwcbx='gw clean build -x test'
+alias gwck='gw clean check'
+alias gwct='gw clean test --info'
 
 # ── uv (Python package manager) ───────────────────────────────
 alias uvv='uv venv'
