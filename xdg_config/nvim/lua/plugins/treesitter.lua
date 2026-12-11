@@ -29,6 +29,33 @@ return {
                 local ft = vim.filetype.match({ filename = "a." .. alias })
                 metadata["injection.language"] = ft or aliases[alias] or alias
             end, { force = true })
+
+            -- Same `all = false` breakage affects these two directives: `downcase!`
+            -- (bash heredoc injections) and `set-lang-from-mimetype!` (html <script type>).
+            vim.treesitter.query.add_directive("downcase!", function(match, _, bufnr, pred, metadata)
+                local id = pred[2]
+                local nodes = match[id]
+                local node = type(nodes) == "table" and nodes[1] or nodes
+                if not node then return end
+                local text = vim.treesitter.get_node_text(node, bufnr, { metadata = metadata[id] }) or ""
+                metadata[id] = metadata[id] or {}
+                metadata[id].text = string.lower(text)
+            end, { force = true })
+
+            local mimetype_langs = {
+                importmap = "json",
+                module = "javascript",
+                ["application/ecmascript"] = "javascript",
+                ["text/ecmascript"] = "javascript",
+            }
+            vim.treesitter.query.add_directive("set-lang-from-mimetype!", function(match, _, bufnr, pred, metadata)
+                local nodes = match[pred[2]]
+                local node = type(nodes) == "table" and nodes[1] or nodes
+                if not node then return end
+                local value = vim.treesitter.get_node_text(node, bufnr)
+                local parts = vim.split(value, "/", {})
+                metadata["injection.language"] = mimetype_langs[value] or parts[#parts]
+            end, { force = true })
         end,
     }
 }
